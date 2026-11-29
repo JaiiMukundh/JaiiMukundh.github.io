@@ -177,7 +177,7 @@
 
               <dl class="case-kpis">
                 <div><dt>Schema JSON</dt><dd>23.3% → 100%</dd></div>
-                <div><dt>Overall F1</dt><dd>46.8% → 69.2%</dd></div>
+                <div><dt>Overall F1</dt><dd>46.8% → 83.7%</dd></div>
                 <div><dt>Inference cost</dt><dd>~17× lower</dd></div>
               </dl>
             </div>
@@ -188,7 +188,7 @@
                 <ul class="case-points">
                   <li>LoRA rank-16 adaptation (18.46M trainable params, 1.2% of 1.54B base) on 175 annotated supply-chain disruption events; optimizer memory dropped from ~12.3 GB to ~147.7 MB on a single 16 GB T4 GPU.</li>
                   <li>DistilBERT triage (92.31% test F1, 100% recall, ~15 ms/chunk vs ~14.32 s for Qwen) routes ~80% of enterprise documents away from generative extraction (~5× less LLM workload).</li>
-                  <li>Outlines constrained decoding raised schema-valid JSON to 100% and Top-Level F1 from 58.40% to 83.97% on the held-out test set; CPU-only inference runs in ~8 GB RAM.</li>
+                  <li>Outlines constrained decoding raised schema-valid JSON to 100% and Top-Level F1 from 58.40% to 89.78% on the held-out test set; CPU-only inference runs in ~8 GB RAM.</li>
                 </ul>
                 <figure class="case-figure">
                   <svg viewBox="0 0 520 350" role="img" aria-labelledby="fig-pipeline-title" class="fig">
@@ -216,9 +216,9 @@
 
                     <line x1="24" y1="276" x2="496" y2="276" class="fig-axis" />
                     <text x="24" y="298" class="fig-kicker">OVERALL F1</text>
-                    <text x="24" y="326" class="fig-value">46.81% <tspan class="fig-value-accent">→</tspan> 69.24%</text>
+                    <text x="24" y="326" class="fig-value">46.81% <tspan class="fig-value-accent">→</tspan> 83.71%</text>
                     <text x="280" y="298" class="fig-kicker">TOP-LEVEL F1</text>
-                    <text x="280" y="326" class="fig-value">58.40% <tspan class="fig-value-accent">→</tspan> 83.97%</text>
+                    <text x="280" y="326" class="fig-value">58.40% <tspan class="fig-value-accent">→</tspan> 89.78%</text>
                   </svg>
                 </figure>
               </div>
@@ -584,7 +584,7 @@
           <figure class="pub-figure">
             <picture>
               <source srcset="paper-page.webp" type="image/webp" />
-              <img src="paper-page.png" width="1000" height="1294" decoding="async" alt="First page preview of the accepted IEEE AIEI 2027 paper" />
+              <img src="paper-page.png" width="1000" height="1295" decoding="async" alt="First page preview of the accepted IEEE AIEI 2027 paper" />
             </picture>
           </figure>
         </div>
