@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaii Mukundh A — Software Engineer, ML &amp; AI</title>
-  <meta name="description" content="Jaii Mukundh A is a software engineer building ML systems — small language models, structured extraction, retrieval, and production MLOps." />
-  <meta name="theme-color" content="#f2eee4" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Jaii Mukundh A — Software, Cloud &amp; ML Engineer</title>
+  <meta name="description" content="Jaii Mukundh A builds reliable software, cloud infrastructure, and ML systems — from full-stack APIs and Kubernetes platforms to small language models and hybrid RAG." />
+  <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#13110f" media="(prefers-color-scheme: dark)" />
 
-  <meta property="og:title" content="Jaii Mukundh A — Software Engineer, ML &amp; AI" />
-  <meta property="og:description" content="Software engineering, small language models, structured extraction, retrieval, and the MLOps that keeps them honest." />
+  <meta property="og:title" content="Jaii Mukundh A — Software, Cloud &amp; ML Engineer" />
+  <meta property="og:description" content="Software engineering, backend &amp; cloud infrastructure, small language models, retrieval, and production MLOps." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jaiimukundh.github.io/" />
 
@@ -19,35 +21,37 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
 
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="#home" aria-label="Jaii Mukundh A — home">
+  <header class="site-header" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Jaii Mukundh A — top">
         <span class="brand-name">Jaii Mukundh <em>A.</em></span>
-        <span class="brand-role">Software engineering · ML · AI</span>
+        <span class="brand-role">Software · Cloud · ML</span>
       </a>
 
       <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#about"><span class="nav-num">01</span>About</a>
-        <a href="#experience"><span class="nav-num">02</span>Experience</a>
-        <a href="#work"><span class="nav-num">03</span>Work</a>
-        <a href="#publication"><span class="nav-num">04</span>Publication</a>
-        <a href="#toolkit"><span class="nav-num">05</span>Toolkit</a>
-        <a href="#contact"><span class="nav-num">06</span>Contact</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#publication">Publication</a>
+        <a href="#about">About</a>
+        <a href="#toolkit">Toolkit</a>
+        <a href="#contact">Contact</a>
 
         <div class="menu-foot">
           <a href="mailto:ajaiimukundh@gmail.com">ajaiimukundh@gmail.com</a>
           <div class="menu-socials">
-            <a href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://github.com/JaiiMukundh" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+            <a href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/JaiiMukundh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
           </div>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-line btn-sm nav-resume" href="resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-line btn-sm nav-resume" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+          Résumé <span aria-hidden="true">↗</span>
+        </a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span class="menu-line"></span>
           <span class="menu-line"></span>
@@ -56,142 +60,452 @@
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div class="hero-main">
-          <p class="eyebrow hero-eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            Portfolio — 2026
-            <span class="slash" aria-hidden="true">/</span>
-            Bengaluru, India
-          </p>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="home" tabindex="-1">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Bengaluru, India</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span>Open to SWE, Backend, Cloud &amp; ML roles</span>
+        </p>
 
-          <h1 class="hero-name">Jaii<br />Mukundh <em>A<span class="accent">.</span></em></h1>
+        <h1 class="hero-title">
+          Jaii Mukundh <em>A<span class="accent">.</span></em>
+        </h1>
 
-          <p class="hero-tagline">Software engineer building ML systems that <em>survive production.</em></p>
+        <p class="hero-tagline">
+          Software, cloud &amp; ML systems built to <em>survive production.</em>
+        </p>
 
-          <p class="hero-lede">
-            I work on small language models, structured extraction, retrieval, and the MLOps
-            that keeps them honest. Currently completing a dual degree at MIT Manipal and
-            IIT Madras.
-          </p>
+        <p class="hero-lede">
+          I build full-stack services, self-healing Kubernetes infrastructure, and resource-efficient
+          language models. Dual-degree CS &amp; Data Science undergraduate at MIT Manipal and IIT Madras,
+          and first-author at IEEE AIEI 2027.
+        </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#work">See selected work <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="resume.pdf" target="_blank" rel="noopener">Download résumé <span aria-hidden="true">↗</span></a>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#work">
+            Explore selected work <span aria-hidden="true">↓</span>
+          </a>
+          <a class="btn btn-line" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+            Download résumé <span aria-hidden="true">↗</span>
+          </a>
+          <a class="inline-link" href="https://github.com/JaiiMukundh" target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="inline-link" href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <dl class="hero-metrics" aria-label="Selected engineering highlights">
+          <div class="metric-cell">
+            <dt>Schema-valid JSON</dt>
+            <dd>100%</dd>
           </div>
-
-          <p class="availability"><span class="dot" aria-hidden="true"></span> Open to software engineering, ML &amp; AI roles</p>
-        </div>
-
-        <aside class="hero-index" aria-label="Page index">
-          <div class="index-head">
-            <span>Index</span>
-            <span>06 sections</span>
+          <div class="metric-cell">
+            <dt>AKS pod self-heal</dt>
+            <dd>~10 s</dd>
           </div>
-          <nav class="index-list" aria-label="Page sections">
-            <a href="#about"><span class="index-num">01</span><span class="index-name">About</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-            <a href="#experience"><span class="index-num">02</span><span class="index-name">Experience</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-            <a href="#work"><span class="index-num">03</span><span class="index-name">Selected work</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-            <a href="#publication"><span class="index-num">04</span><span class="index-name">Publication</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-            <a href="#toolkit"><span class="index-num">05</span><span class="index-name">Toolkit</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-            <a href="#contact"><span class="index-num">06</span><span class="index-name">Contact</span><span class="index-arrow" aria-hidden="true">↗</span></a>
-          </nav>
-          <div class="index-meta">
-            <p><span>Open to</span>Software engineering, ML &amp; AI</p>
-            <p><span>Based in</span>Bengaluru, India</p>
+          <div class="metric-cell">
+            <dt>Production REST APIs</dt>
+            <dd>47 endpoints</dd>
           </div>
-        </aside>
-      </div>
-
-      <div class="wrap hero-facts" role="group" aria-label="Selected results">
-        <div class="fact">
-          <span class="fact-value">18.46M</span>
-          <span class="fact-label">LoRA trainable params</span>
-        </div>
-        <div class="fact">
-          <span class="fact-value">100%</span>
-          <span class="fact-label">schema-valid JSON</span>
-        </div>
-        <div class="fact">
-          <span class="fact-value">~17×</span>
-          <span class="fact-label">lower inference cost</span>
-        </div>
-        <p class="fact-note">Selected results<br />from recent work</p>
+          <div class="metric-cell">
+            <dt>Red-team blocked</dt>
+            <dd>9 / 9</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section" id="work" tabindex="-1">
       <div class="wrap">
-        <header class="section-head">
-          <p class="section-label"><span>01</span> About</p>
-          <h2 class="section-title">The demo is the easy part.</h2>
-        </header>
-
-        <div class="about-grid">
-          <div class="about-text">
-            <p class="about-lead">
-              I care about the unglamorous part: making models reliable after the demo —
-              measurable, grounded, and cheap enough to run.
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-label"><span>01</span> Selected Work</p>
+            <h2 class="section-title">Systems, measured outside a notebook.</h2>
+            <p class="section-intro">
+              Four shipped projects spanning LLM systems, cloud MLOps, retrieval, and full-stack web engineering.
+              Expand any project for its architecture and benchmarks.
             </p>
-            <p>
-              I'm a computer science undergraduate at MIT Manipal and IIT Madras, working at the
-              intersection of applied research and engineering. My focus is simple: make small
-              models do reliable work.
-            </p>
-            <p>
-              At FORMCEPT, I built a two-stage extraction pipeline that runs on commodity CPUs —
-              DistilBERT triage, a LoRA-adapted Qwen2.5-1.5B extractor, FSM-constrained decoding,
-              and grounding checks. The work was accepted at AIEI 2027.
-            </p>
-            <p>
-              I optimize for the metrics that matter after launch: schema validity, grounded
-              outputs, drift detection, and cost per document.
-            </p>
-
-            <div class="now">
-              <p class="mono-label">Most recently</p>
-              <p class="now-title">Summer Intern — Deep Learning &amp; LLM Engineering</p>
-              <p class="now-sub">FORMCEPT Technologies &amp; Solutions · Bengaluru · May – Jul 2026</p>
-            </div>
           </div>
 
-          <aside class="education" aria-label="Education">
-            <p class="rail-label">Education</p>
+          <div class="filter-bar" role="group" aria-label="Filter projects by engineering track">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">ML &amp; LLMs</button>
+            <button type="button" class="filter-btn" data-filter="swe" aria-pressed="false">SWE &amp; Cloud</button>
+          </div>
+        </div>
 
-            <article class="edu-item">
-              <p class="edu-years">2024 — 2028</p>
-              <h3>B.Tech, Computer Science &amp; Engineering</h3>
-              <p class="edu-school">Manipal Institute of Technology, Manipal</p>
-              <p class="edu-meta">CGPA 8.35 / 10</p>
-              <p class="edu-courses">Linear Algebra (A+) · Calculus (A) · Database Systems (A) · Probability &amp; Statistics · Artificial Intelligence</p>
-            </article>
+        <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
 
-            <article class="edu-item">
-              <p class="edu-years">2024 — 2028</p>
-              <h3>BS, Data Science &amp; Applications</h3>
-              <p class="edu-school">IIT Madras · Diploma level, foundation completed</p>
-              <p class="edu-meta">Dual degree</p>
-              <p class="edu-courses">ML Foundations (A) · Programming &amp; Data Structures (A) · Statistical Modeling</p>
-            </article>
-          </aside>
+        <div class="case-stack" id="case-grid">
+          <!-- Project 1: Supply Chain Event Extraction -->
+          <article class="case-card" data-tracks="ml">
+            <div class="case-top">
+              <p class="case-meta">
+                <span class="case-num">01</span>
+                <span>ML &amp; LLMs · IEEE AIEI 2027</span>
+              </p>
+              <div class="case-links">
+                <a href="https://github.com/formcept/whiteboard/tree/master/deep-learning/event-extraction" target="_blank" rel="noopener noreferrer">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+                <a href="paper.pdf" target="_blank" rel="noopener noreferrer">
+                  Paper <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-main">
+              <div class="case-overview">
+                <h3 class="case-title">Structured Event Extraction with Small Language Models</h3>
+                <p class="case-summary">
+                  Two-stage CPU-ready supply-chain extraction pipeline: DistilBERT triage filters non-events,
+                  LoRA-tuned Qwen2.5-1.5B extracts entities, and Outlines FSM decoding guarantees valid JSON.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>PyTorch</li>
+                  <li>Qwen2.5-1.5B</li>
+                  <li>LoRA (18.46M)</li>
+                  <li>Outlines FSM</li>
+                  <li>DistilBERT</li>
+                </ul>
+              </div>
+
+              <dl class="case-kpis">
+                <div><dt>Schema JSON</dt><dd>23.3% → 100%</dd></div>
+                <div><dt>Overall F1</dt><dd>46.8% → 69.2%</dd></div>
+                <div><dt>Inference cost</dt><dd>~17× lower</dd></div>
+              </dl>
+            </div>
+
+            <details class="case-details">
+              <summary class="case-toggle">Architecture &amp; benchmarks</summary>
+              <div class="case-details-body">
+                <ul class="case-points">
+                  <li>LoRA rank-16 adaptation (18.46M trainable params, 1.2% of 1.54B base) on 175 annotated supply-chain disruption events; optimizer memory dropped from ~12.3 GB to ~147.7 MB on a single 16 GB T4 GPU.</li>
+                  <li>DistilBERT triage (92.31% test F1, 100% recall, ~15 ms/chunk vs ~14.32 s for Qwen) routes ~80% of enterprise documents away from generative extraction (~5× less LLM workload).</li>
+                  <li>Outlines constrained decoding raised schema-valid JSON to 100% and Top-Level F1 from 58.40% to 83.97% on the held-out test set; CPU-only inference runs in ~8 GB RAM.</li>
+                </ul>
+                <figure class="case-figure">
+                  <svg viewBox="0 0 520 350" role="img" aria-labelledby="fig-pipeline-title" class="fig">
+                    <title id="fig-pipeline-title">Two-stage extraction pipeline: DistilBERT triage, LoRA-adapted Qwen2.5-1.5B extraction, and FSM-constrained JSON decoding.</title>
+                    <rect x="24" y="20" width="472" height="60" rx="6" class="fig-node" />
+                    <text x="42" y="41" class="fig-kicker">STAGE 01 · TRIAGE</text>
+                    <text x="42" y="65" class="fig-text">DistilBERT Triage (100% recall)</text>
+                    <text x="478" y="65" class="fig-meta" text-anchor="end">~15 ms / chunk</text>
+
+                    <line x1="260" y1="80" x2="260" y2="104" class="fig-arrow" />
+                    <path d="M255 98 L260 105 L265 98" class="fig-arrow" />
+
+                    <rect x="24" y="106" width="472" height="60" rx="6" class="fig-node" />
+                    <text x="42" y="127" class="fig-kicker">STAGE 02 · EXTRACTION</text>
+                    <text x="42" y="151" class="fig-text">Qwen2.5-1.5B + LoRA</text>
+                    <text x="478" y="151" class="fig-meta" text-anchor="end">18.46M params (1.2%)</text>
+
+                    <line x1="260" y1="166" x2="260" y2="190" class="fig-arrow" />
+                    <path d="M255 184 L260 191 L265 184" class="fig-arrow" />
+
+                    <rect x="24" y="192" width="472" height="60" rx="6" class="fig-node" />
+                    <text x="42" y="213" class="fig-kicker">STAGE 03 · DECODING</text>
+                    <text x="42" y="237" class="fig-text">Outlines FSM-Constrained JSON</text>
+                    <text x="478" y="237" class="fig-meta" text-anchor="end">100% schema-valid</text>
+
+                    <line x1="24" y1="276" x2="496" y2="276" class="fig-axis" />
+                    <text x="24" y="298" class="fig-kicker">OVERALL F1</text>
+                    <text x="24" y="326" class="fig-value">46.81% <tspan class="fig-value-accent">→</tspan> 69.24%</text>
+                    <text x="280" y="298" class="fig-kicker">TOP-LEVEL F1</text>
+                    <text x="280" y="326" class="fig-value">58.40% <tspan class="fig-value-accent">→</tspan> 83.97%</text>
+                  </svg>
+                </figure>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 2: MLPlatform -->
+          <article class="case-card" data-tracks="ml swe">
+            <div class="case-top">
+              <p class="case-meta">
+                <span class="case-num">02</span>
+                <span>MLOps &amp; Cloud · Azure AKS</span>
+              </p>
+              <div class="case-links">
+                <a href="https://github.com/JaiiMukundh/mlplatform" target="_blank" rel="noopener noreferrer" aria-label="MLPlatform on GitHub">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-main">
+              <div class="case-overview">
+                <h3 class="case-title">MLPlatform — Self-Healing Credit-Risk MLOps</h3>
+                <p class="case-summary">
+                  Production credit-risk inference on Azure AKS with Feast online features, MLflow lineage,
+                  Terraform IaC, and an automated PSI/KS drift-recovery loop gated by release evaluations.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>FastAPI</li>
+                  <li>Kubernetes (AKS)</li>
+                  <li>Terraform</li>
+                  <li>Feast</li>
+                  <li>MLflow</li>
+                  <li>GitHub Actions</li>
+                </ul>
+              </div>
+
+              <dl class="case-kpis">
+                <div><dt>Drift ROC-AUC</dt><dd>0.671 → 0.835</dd></div>
+                <div><dt>Pod recovery</dt><dd>~10 s (0 drops)</dd></div>
+                <div><dt>HPA autoscale</dt><dd>2 → 6 @ 60 RPS</dd></div>
+              </dl>
+            </div>
+
+            <details class="case-details">
+              <summary class="case-toggle">Architecture &amp; benchmarks</summary>
+              <div class="case-details-body">
+                <ul class="case-points">
+                  <li>Provisioned via Terraform and deployed through GitHub Actions CI/CD using OIDC authentication, with asynchronous PostgreSQL prediction logging.</li>
+                  <li>Kubernetes replaced a deleted pod in ~10 seconds with zero failed probe requests; Horizontal Pod Autoscaler scaled 2 → 6 replicas under 60 RPS with zero errors.</li>
+                  <li>Consecutive PSI/KS drift breaches trigger automated retraining; candidate models must pass an evaluation gate before release (ROC-AUC recovered 0.6714 → 0.8349).</li>
+                </ul>
+                <figure class="case-figure">
+                  <svg viewBox="0 0 520 340" role="img" aria-labelledby="fig-drift-title" class="fig">
+                    <title id="fig-drift-title">ROC-AUC recovering from 0.6714 to 0.8349 after a drift-triggered retrain and evaluation gate.</title>
+                    <text x="28" y="24" class="fig-kicker">ROC-AUC · SYNTHETIC DRIFT DRILL</text>
+
+                    <line x1="56" y1="46" x2="56" y2="286" class="fig-axis" />
+                    <line x1="56" y1="286" x2="492" y2="286" class="fig-axis" />
+
+                    <line x1="56" y1="46" x2="492" y2="46" class="fig-grid" />
+                    <line x1="56" y1="106" x2="492" y2="106" class="fig-grid" />
+                    <line x1="56" y1="166" x2="492" y2="166" class="fig-grid" />
+                    <line x1="56" y1="226" x2="492" y2="226" class="fig-grid" />
+
+                    <text x="48" y="50" class="fig-meta" text-anchor="end">0.85</text>
+                    <text x="48" y="110" class="fig-meta" text-anchor="end">0.80</text>
+                    <text x="48" y="170" class="fig-meta" text-anchor="end">0.75</text>
+                    <text x="48" y="230" class="fig-meta" text-anchor="end">0.70</text>
+
+                    <line x1="56" y1="106" x2="492" y2="106" class="fig-gate" />
+                    <text x="488" y="98" class="fig-meta fig-meta-accent" text-anchor="end">release evaluation gate</text>
+
+                    <line x1="130" y1="260" x2="416" y2="64" class="fig-data" />
+                    <circle cx="130" cy="260" r="5" class="fig-point" />
+                    <circle cx="416" cy="64" r="6" class="fig-point-accent" />
+
+                    <text x="130" y="242" class="fig-value" text-anchor="middle">0.6714</text>
+                    <text x="416" y="45" class="fig-value fig-value-accent" text-anchor="middle">0.8349</text>
+
+                    <text x="130" y="312" class="fig-meta" text-anchor="middle">pre-drill drift</text>
+                    <text x="416" y="312" class="fig-meta" text-anchor="middle">post-retrain</text>
+                  </svg>
+                </figure>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 3: Examination Management Portal -->
+          <article class="case-card" data-tracks="swe">
+            <div class="case-top">
+              <p class="case-meta">
+                <span class="case-num">03</span>
+                <span>Full-Stack Web · Distributed Jobs</span>
+              </p>
+              <div class="case-links">
+                <span class="case-badge">3 RBAC Portals</span>
+              </div>
+            </div>
+
+            <div class="case-main">
+              <div class="case-overview">
+                <h3 class="case-title">Examination Management Portal</h3>
+                <p class="case-summary">
+                  Role-based examination lifecycle platform across Admin, Examiner, and Student portals with
+                  47 Flask REST endpoints, JWT auth, transactional booking guards, and async Celery pipelines.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>Python &amp; Flask</li>
+                  <li>Vue 3</li>
+                  <li>JWT RBAC</li>
+                  <li>SQLite</li>
+                  <li>Redis</li>
+                  <li>Celery + Beat</li>
+                </ul>
+              </div>
+
+              <dl class="case-kpis">
+                <div><dt>REST API</dt><dd>47 endpoints</dd></div>
+                <div><dt>Data model</dt><dd>10 tables</dd></div>
+                <div><dt>Async &amp; cache</dt><dd>Redis + Celery</dd></div>
+              </dl>
+            </div>
+
+            <details class="case-details">
+              <summary class="case-toggle">Architecture &amp; workflow</summary>
+              <div class="case-details-body">
+                <ul class="case-points">
+                  <li>Built 47 Flask REST API endpoints with JWT Bearer-token authentication and strict RBAC across Admin, Examiner, and Student views in a reactive Vue 3 + Bootstrap 5 SPA.</li>
+                  <li>Designed a 10-table normalized SQLite schema enforcing transactional seat-capacity limits and one-active-booking guards against race conditions.</li>
+                  <li>Paired Redis caching with Celery + Beat background workers for automated daily reminders, monthly HTML reports, and CSV exports.</li>
+                </ul>
+                <figure class="case-figure">
+                  <svg viewBox="0 0 520 340" role="img" aria-labelledby="fig-exam-title" class="fig">
+                    <title id="fig-exam-title">Examination Management Portal architecture: three Vue 3 portals connected via JWT RBAC to 47 Flask REST endpoints, a 10-table SQLite database, and Redis plus Celery Beat workers.</title>
+                    <rect x="24" y="20" width="144" height="54" rx="6" class="fig-node" />
+                    <text x="96" y="42" class="fig-kicker" text-anchor="middle">PORTAL 01</text>
+                    <text x="96" y="61" class="fig-text-sm" text-anchor="middle">Admin</text>
+
+                    <rect x="188" y="20" width="144" height="54" rx="6" class="fig-node" />
+                    <text x="260" y="42" class="fig-kicker" text-anchor="middle">PORTAL 02</text>
+                    <text x="260" y="61" class="fig-text-sm" text-anchor="middle">Examiner</text>
+
+                    <rect x="352" y="20" width="144" height="54" rx="6" class="fig-node" />
+                    <text x="424" y="42" class="fig-kicker" text-anchor="middle">PORTAL 03</text>
+                    <text x="424" y="61" class="fig-text-sm" text-anchor="middle">Student</text>
+
+                    <line x1="96" y1="74" x2="96" y2="96" class="fig-arrow" />
+                    <line x1="260" y1="74" x2="260" y2="96" class="fig-arrow" />
+                    <line x1="424" y1="74" x2="424" y2="96" class="fig-arrow" />
+                    <line x1="96" y1="96" x2="424" y2="96" class="fig-arrow" />
+                    <line x1="260" y1="96" x2="260" y2="118" class="fig-arrow" />
+                    <path d="M255 112 L260 119 L265 112" class="fig-arrow" />
+
+                    <rect x="24" y="120" width="472" height="66" rx="6" class="fig-node" />
+                    <text x="42" y="143" class="fig-kicker">API GATEWAY · JWT BEARER + RBAC</text>
+                    <text x="42" y="168" class="fig-text">47 Flask REST Endpoints</text>
+                    <text x="478" y="168" class="fig-meta" text-anchor="end">Transactional guards</text>
+
+                    <line x1="142" y1="186" x2="142" y2="216" class="fig-arrow" />
+                    <path d="M137 210 L142 217 L147 210" class="fig-arrow" />
+                    <line x1="378" y1="186" x2="378" y2="216" class="fig-arrow" />
+                    <path d="M373 210 L378 217 L383 210" class="fig-arrow" />
+
+                    <rect x="24" y="218" width="224" height="92" rx="6" class="fig-node" />
+                    <text x="40" y="242" class="fig-kicker">PERSISTENCE</text>
+                    <text x="40" y="266" class="fig-text-sm">10-Table SQLite</text>
+                    <text x="40" y="290" class="fig-meta">Seat &amp; booking invariants</text>
+
+                    <rect x="272" y="218" width="224" height="92" rx="6" class="fig-node" />
+                    <text x="288" y="242" class="fig-kicker">ASYNC &amp; CACHE</text>
+                    <text x="288" y="266" class="fig-text-sm">Redis + Celery Beat</text>
+                    <text x="288" y="290" class="fig-meta">Reminders, HTML &amp; CSV jobs</text>
+                  </svg>
+                </figure>
+              </div>
+            </details>
+          </article>
+
+          <!-- Project 4: RouteSentinel -->
+          <article class="case-card" data-tracks="ml swe">
+            <div class="case-top">
+              <p class="case-meta">
+                <span class="case-num">04</span>
+                <span>Retrieval &amp; Guardrails · FastAPI</span>
+              </p>
+              <div class="case-links">
+                <a href="https://github.com/JaiiMukundh/routesentinel-freighttiger" target="_blank" rel="noopener noreferrer" aria-label="RouteSentinel on GitHub">
+                  GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="case-main">
+              <div class="case-overview">
+                <h3 class="case-title">RouteSentinel — Hybrid RAG &amp; Cost Anomaly Detection</h3>
+                <p class="case-summary">
+                  Deterministic freight anomaly CLI, FastAPI OpenAPI service, and Jinja2 SVG dashboard with
+                  BM25 + bge-small RRF retrieval and a 5-gate evidence verifier blocking ungrounded claims.
+                </p>
+                <ul class="tag-list" aria-label="Technologies used">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>BM25 + bge-small</li>
+                  <li>RRF Fusion</li>
+                  <li>Jinja2</li>
+                  <li>SQLite</li>
+                </ul>
+              </div>
+
+              <dl class="case-kpis">
+                <div><dt>Hybrid MRR</dt><dd>1.0</dd></div>
+                <div><dt>Red-team pass</dt><dd>9 / 9</dd></div>
+                <div><dt>Test suite</dt><dd>100 passing</dd></div>
+              </dl>
+            </div>
+
+            <details class="case-details">
+              <summary class="case-toggle">Architecture &amp; verification</summary>
+              <div class="case-details-body">
+                <ul class="case-points">
+                  <li>Detects freight cost spikes using pooled cost-per-tonne-km, trailing route history, and peer baselines across a CLI, OpenAPI REST API, and Jinja2 inline-SVG dashboard.</li>
+                  <li>Fuses BM25 lexical and bge-small dense rankings via Reciprocal Rank Fusion (1.0 hybrid MRR) with disk-cached LLM calls and SQLite persistence.</li>
+                  <li>Deterministic 5-gate evidence check verifies every explanation against source facts — the LLM never decides verdicts or numbers (13/13 verdicts, 9/9 red-team pass rate, 100 passing tests, 3-run reproducibility).</li>
+                </ul>
+                <figure class="case-figure">
+                  <svg viewBox="0 0 520 330" role="img" aria-labelledby="fig-verdict-title" class="fig">
+                    <title id="fig-verdict-title">Evidence verification: 13 of 13 verdicts grounded, 9 of 9 red-team prompts blocked, and hybrid retrieval MRR of 1.0.</title>
+
+                    <text x="28" y="34" class="fig-kicker">EVIDENCE CHECKS GROUNDED</text>
+                    <text x="492" y="34" class="fig-value" text-anchor="end">13 / 13</text>
+                    <g class="fig-squares">
+                      <rect x="28" y="52" width="22" height="22" rx="3" />
+                      <rect x="58" y="52" width="22" height="22" rx="3" />
+                      <rect x="88" y="52" width="22" height="22" rx="3" />
+                      <rect x="118" y="52" width="22" height="22" rx="3" />
+                      <rect x="148" y="52" width="22" height="22" rx="3" />
+                      <rect x="178" y="52" width="22" height="22" rx="3" />
+                      <rect x="208" y="52" width="22" height="22" rx="3" />
+                      <rect x="238" y="52" width="22" height="22" rx="3" />
+                      <rect x="268" y="52" width="22" height="22" rx="3" />
+                      <rect x="298" y="52" width="22" height="22" rx="3" />
+                      <rect x="328" y="52" width="22" height="22" rx="3" />
+                      <rect x="358" y="52" width="22" height="22" rx="3" />
+                      <rect x="388" y="52" width="22" height="22" rx="3" />
+                    </g>
+
+                    <text x="28" y="124" class="fig-kicker">RED-TEAM PROMPTS BLOCKED</text>
+                    <text x="492" y="124" class="fig-value fig-value-accent" text-anchor="end">9 / 9</text>
+                    <g class="fig-squares fig-squares--accent">
+                      <rect x="28" y="142" width="22" height="22" rx="3" />
+                      <rect x="58" y="142" width="22" height="22" rx="3" />
+                      <rect x="88" y="142" width="22" height="22" rx="3" />
+                      <rect x="118" y="142" width="22" height="22" rx="3" />
+                      <rect x="148" y="142" width="22" height="22" rx="3" />
+                      <rect x="178" y="142" width="22" height="22" rx="3" />
+                      <rect x="208" y="142" width="22" height="22" rx="3" />
+                      <rect x="238" y="142" width="22" height="22" rx="3" />
+                      <rect x="268" y="142" width="22" height="22" rx="3" />
+                    </g>
+
+                    <line x1="28" y1="208" x2="492" y2="208" class="fig-axis" />
+                    <text x="28" y="238" class="fig-kicker">HYBRID RETRIEVAL</text>
+                    <text x="492" y="238" class="fig-value" text-anchor="end">MRR 1.0</text>
+                    <text x="28" y="272" class="fig-meta">BM25 + bge-small fused with Reciprocal Rank Fusion</text>
+                    <text x="28" y="296" class="fig-meta">100 passing tests · 3-run reproducibility verified</text>
+                  </svg>
+                </figure>
+              </div>
+            </details>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="experience">
+    <section class="section" id="experience" tabindex="-1">
       <div class="wrap">
         <header class="section-head">
           <p class="section-label"><span>02</span> Experience</p>
           <h2 class="section-title">Where I've shipped.</h2>
         </header>
 
-        <div class="exp-table">
+        <div class="exp-list">
           <article class="exp-row">
             <div class="exp-period">
               <span>May — Jul 2026</span>
-              <span class="exp-place">Bengaluru</span>
+              <span class="exp-place">Bengaluru, India</span>
             </div>
             <div class="exp-role">
               <h3>Summer Intern — Deep Learning &amp; LLM Engineering</h3>
@@ -199,344 +513,202 @@
             </div>
             <div class="exp-detail">
               <ul>
-                <li>Implemented core deep learning architectures from scratch in PyTorch — FFN, CNN, RNN/LSTM, multi-head self-attention, BERT, and autoregressive GPT — culminating in a working MicroGPT training pipeline.</li>
-                <li>Applied LoRA, QLoRA, and post-training quantization to adapt small language models for domain-specific tasks, and designed reproducible evaluation benchmarks for supply-chain entity extraction.</li>
+                <li>Built modular neural network components from scratch in PyTorch (FFN, CNN, RNN/LSTM, multi-head self-attention, BERT, GPT), culminating in a working MicroGPT training pipeline.</li>
+                <li>Adapted small language models with LoRA, QLoRA, and low-bit quantization, and built reproducible evaluation benchmarks for supply-chain extraction (accepted at IEEE AIEI 2027).</li>
               </ul>
-              <p class="stack">PyTorch · LoRA · QLoRA · Quantization · Transformers</p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>PyTorch</li>
+                <li>LoRA / QLoRA</li>
+                <li>Quantization</li>
+                <li>Outlines</li>
+                <li>Transformers</li>
+              </ul>
             </div>
           </article>
 
           <article class="exp-row">
             <div class="exp-period">
               <span>Oct 2024 — Oct 2025</span>
-              <span class="exp-place">Manipal</span>
+              <span class="exp-place">Manipal, India</span>
             </div>
             <div class="exp-role">
-              <h3>Working Committee Member — Backend &amp; Data Workflows</h3>
+              <h3>Working Committee Member — Backend &amp; Web</h3>
               <p class="exp-company">Manipal Information Security Team (MIST)</p>
             </div>
             <div class="exp-detail">
               <ul>
-                <li>Engineered Python and Flask backend APIs and SQLAlchemy data pipelines for hospital-management workflows, enforcing schema integrity and role-based query access.</li>
+                <li>Engineered Python and Flask REST API route handlers and SQLAlchemy relational workflows for internal hospital-management modules with RBAC and input validation.</li>
+                <li>Collaborated in peer code reviews, debugging, and security-focused schema design to mitigate SQL injection risk.</li>
               </ul>
-              <p class="stack">Python · Flask · SQLAlchemy · SQL</p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>Flask</li>
+                <li>REST APIs</li>
+                <li>SQLAlchemy</li>
+                <li>SQL Security</li>
+              </ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section section--contrast" id="publication" tabindex="-1">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-label"><span>03</span> Selected Work</p>
-          <h2 class="section-title">Systems, not just models.</h2>
-          <p class="section-intro">Three systems, measured by what they do outside a notebook.</p>
-        </header>
-
-        <article class="case">
-          <div class="case-head">
-            <p class="case-meta"><span class="case-num">01</span> AIEI 2027 · FORMCEPT</p>
-            <div class="case-links">
-              <a href="https://github.com/formcept/whiteboard/tree/master/deep-learning/event-extraction" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-              <a href="paper.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-text">
-              <h3>Structured Event Extraction with Small Language Models</h3>
-              <p class="case-sub">Supply-chain disruption extraction · two-stage pipeline</p>
-              <p>
-                A resource-efficient pipeline that turns unstructured supply-chain news into
-                schema-valid disruption events. DistilBERT triage filters candidate chunks, a
-                LoRA-adapted Qwen2.5-1.5B model extracts events, and Outlines FSM decoding
-                guarantees structurally valid JSON.
-              </p>
-              <ul class="case-points">
-                <li>18.46M LoRA adapters (1.2% of the 1.54B base), trained on 115 documents from a 175-document annotated extraction set.</li>
-                <li>Schema-valid JSON <strong>23.33% → 100%</strong>; overall extraction F1 <strong>46.81% → 69.24%</strong>; Top-Level F1 <strong>58.40% → 83.97%</strong>.</li>
-                <li>DistilBERT triage runs in ~15 ms/chunk vs ~14.32 s for Qwen, routing ~80% of enterprise documents away and cutting Qwen workload ~5×.</li>
-              </ul>
-              <dl class="specs">
-                <div><dt>Overall F1</dt><dd>69.24%</dd></div>
-                <div><dt>Schema-valid JSON</dt><dd>100%</dd></div>
-                <div><dt>Inference cost</dt><dd>~17× lower</dd></div>
-                <div><dt>Qwen workload</dt><dd>~5× less</dd></div>
-              </dl>
-              <p class="stack">PyTorch · Hugging Face · Qwen2.5-1.5B · LoRA · Outlines · DistilBERT</p>
-            </div>
-
-            <figure class="case-figure">
-              <svg viewBox="0 0 520 360" role="img" aria-labelledby="fig-pipeline-title" class="fig">
-                <title id="fig-pipeline-title">Two-stage extraction pipeline: DistilBERT triage, LoRA-adapted Qwen2.5-1.5B extraction, and FSM-constrained JSON decoding.</title>
-
-                <rect x="30" y="22" width="460" height="62" class="fig-node" />
-                <text x="46" y="42" class="fig-kicker">STAGE 01 · TRIAGE</text>
-                <text x="46" y="66" class="fig-text">DistilBERT triage</text>
-                <text x="474" y="66" class="fig-meta" text-anchor="end">~15 ms / chunk</text>
-
-                <line x1="260" y1="84" x2="260" y2="104" class="fig-arrow" />
-                <path d="M255 99 L260 106 L265 99" class="fig-arrow" />
-
-                <rect x="30" y="108" width="460" height="62" class="fig-node" />
-                <text x="46" y="128" class="fig-kicker">STAGE 02 · EXTRACTION</text>
-                <text x="46" y="152" class="fig-text">Qwen2.5-1.5B + LoRA</text>
-                <text x="474" y="152" class="fig-meta" text-anchor="end">18.46M params</text>
-
-                <line x1="260" y1="170" x2="260" y2="190" class="fig-arrow" />
-                <path d="M255 185 L260 192 L265 185" class="fig-arrow" />
-
-                <rect x="30" y="194" width="460" height="62" class="fig-node" />
-                <text x="46" y="214" class="fig-kicker">STAGE 03 · DECODING</text>
-                <text x="46" y="238" class="fig-text">FSM-constrained JSON</text>
-                <text x="474" y="238" class="fig-meta" text-anchor="end">100% schema-valid</text>
-
-                <line x1="30" y1="282" x2="490" y2="282" class="fig-axis" />
-                <text x="30" y="304" class="fig-kicker">OVERALL F1</text>
-                <text x="30" y="330" class="fig-value">46.81 <tspan class="fig-value-accent">→</tspan> 69.24</text>
-                <text x="270" y="304" class="fig-kicker">SCHEMA-VALID JSON</text>
-                <text x="270" y="330" class="fig-value">23.33 <tspan class="fig-value-accent">→</tspan> 100</text>
-              </svg>
-            </figure>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-head">
-            <p class="case-meta"><span class="case-num">02</span> MLOps · DRIFT RECOVERY</p>
-            <div class="case-links">
-              <a href="https://github.com/JaiiMukundh/mlplatform" target="_blank" rel="noopener" aria-label="MLPlatform on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <div class="case-body case-body--flip">
-            <div class="case-text">
-              <h3>MLPlatform</h3>
-              <p class="case-sub">Self-healing credit-risk inference</p>
-              <p>
-                A production-style inference service on Azure AKS with Feast online features,
-                MLflow model versioning, and asynchronous PostgreSQL prediction logging. PSI and
-                KS drift monitors trigger retraining, and every candidate must clear an evaluation
-                gate before release.
-              </p>
-              <dl class="specs">
-                <div><dt>ROC-AUC, drift drill</dt><dd>0.6714 → 0.8349</dd></div>
-                <div><dt>Recovery</dt><dd>Automatic</dd></div>
-                <div><dt>Serving</dt><dd>FastAPI on AKS</dd></div>
-                <div><dt>Lineage</dt><dd>MLflow + Feast</dd></div>
-              </dl>
-              <p class="stack">Python · FastAPI · Feast · MLflow · Kubernetes · Terraform · Azure AKS</p>
-            </div>
-
-            <figure class="case-figure">
-              <svg viewBox="0 0 520 360" role="img" aria-labelledby="fig-drift-title" class="fig">
-                <title id="fig-drift-title">ROC-AUC recovering from 0.6714 to 0.8349 after a drift-triggered retrain and evaluation gate.</title>
-
-                <text x="30" y="24" class="fig-kicker">ROC-AUC · DRIFT DRILL</text>
-
-                <line x1="50" y1="44" x2="50" y2="300" class="fig-axis" />
-                <line x1="50" y1="300" x2="490" y2="300" class="fig-axis" />
-
-                <line x1="50" y1="44" x2="490" y2="44" class="fig-grid" />
-                <line x1="50" y1="108" x2="490" y2="108" class="fig-grid" />
-                <line x1="50" y1="172" x2="490" y2="172" class="fig-grid" />
-                <line x1="50" y1="236" x2="490" y2="236" class="fig-grid" />
-
-                <text x="42" y="47" class="fig-meta" text-anchor="end">0.85</text>
-                <text x="42" y="111" class="fig-meta" text-anchor="end">0.80</text>
-                <text x="42" y="175" class="fig-meta" text-anchor="end">0.75</text>
-                <text x="42" y="239" class="fig-meta" text-anchor="end">0.70</text>
-
-                <line x1="50" y1="108" x2="490" y2="108" class="fig-gate" />
-                <text x="486" y="100" class="fig-meta fig-meta-accent" text-anchor="end">release gate</text>
-
-                <line x1="110" y1="273" x2="420" y2="63" class="fig-data" />
-                <circle cx="110" cy="273" r="4.5" class="fig-point" />
-                <circle cx="420" cy="63" r="5.5" class="fig-point-accent" />
-
-                <text x="110" y="253" class="fig-value" text-anchor="middle">0.6714</text>
-                <text x="420" y="43" class="fig-value fig-value-accent" text-anchor="middle">0.8349</text>
-
-                <text x="110" y="322" class="fig-meta" text-anchor="middle">pre-drill</text>
-                <text x="420" y="322" class="fig-meta" text-anchor="middle">post-retrain</text>
-              </svg>
-            </figure>
-          </div>
-        </article>
-
-        <article class="case">
-          <div class="case-head">
-            <p class="case-meta"><span class="case-num">03</span> RETRIEVAL · EVIDENCE GROUNDING</p>
-            <div class="case-links">
-              <a href="https://github.com/JaiiMukundh/routesentinel-freighttiger" target="_blank" rel="noopener" aria-label="RouteSentinel on GitHub">GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-text">
-              <h3>RouteSentinel</h3>
-              <p class="case-sub">Freight cost anomaly detection</p>
-              <p>
-                A statistical route-anomaly detector built on pooled cost-per-tonne-km, trailing
-                route history, and peer baselines. BM25 and bge-small rankings are fused with RRF,
-                while a deterministic five-gate evidence check verifies every LLM explanation
-                against source facts.
-              </p>
-              <dl class="specs">
-                <div><dt>Hybrid MRR</dt><dd>1.0</dd></div>
-                <div><dt>Verdicts</dt><dd>13 / 13</dd></div>
-                <div><dt>Red-team blocked</dt><dd>9 / 9</dd></div>
-                <div><dt>Fusion</dt><dd>BM25 + bge-small</dd></div>
-              </dl>
-              <p class="stack">Python · BM25 · bge-small · RRF · FastAPI · SQLite · Qwen2.5</p>
-            </div>
-
-            <figure class="case-figure">
-              <svg viewBox="0 0 520 360" role="img" aria-labelledby="fig-verdict-title" class="fig">
-                <title id="fig-verdict-title">Evidence verification: 13 of 13 verdicts grounded, 9 of 9 red-team prompts blocked, and a hybrid retrieval MRR of 1.0.</title>
-
-                <text x="30" y="34" class="fig-kicker">EVIDENCE CHECKS</text>
-                <text x="490" y="34" class="fig-value" text-anchor="end">13 / 13</text>
-                <g class="fig-squares">
-                  <rect x="30" y="52" width="20" height="20" />
-                  <rect x="58" y="52" width="20" height="20" />
-                  <rect x="86" y="52" width="20" height="20" />
-                  <rect x="114" y="52" width="20" height="20" />
-                  <rect x="142" y="52" width="20" height="20" />
-                  <rect x="170" y="52" width="20" height="20" />
-                  <rect x="198" y="52" width="20" height="20" />
-                  <rect x="226" y="52" width="20" height="20" />
-                  <rect x="254" y="52" width="20" height="20" />
-                  <rect x="282" y="52" width="20" height="20" />
-                  <rect x="310" y="52" width="20" height="20" />
-                  <rect x="338" y="52" width="20" height="20" />
-                  <rect x="366" y="52" width="20" height="20" />
-                </g>
-
-                <text x="30" y="130" class="fig-kicker">RED-TEAM PROMPTS BLOCKED</text>
-                <text x="490" y="130" class="fig-value fig-value-accent" text-anchor="end">9 / 9</text>
-                <g class="fig-squares fig-squares--accent">
-                  <rect x="30" y="148" width="20" height="20" />
-                  <rect x="58" y="148" width="20" height="20" />
-                  <rect x="86" y="148" width="20" height="20" />
-                  <rect x="114" y="148" width="20" height="20" />
-                  <rect x="142" y="148" width="20" height="20" />
-                  <rect x="170" y="148" width="20" height="20" />
-                  <rect x="198" y="148" width="20" height="20" />
-                  <rect x="226" y="148" width="20" height="20" />
-                  <rect x="254" y="148" width="20" height="20" />
-                </g>
-
-                <line x1="30" y1="222" x2="490" y2="222" class="fig-axis" />
-                <text x="30" y="248" class="fig-kicker">HYBRID RETRIEVAL</text>
-                <text x="490" y="248" class="fig-value" text-anchor="end">MRR 1.0</text>
-                <text x="30" y="276" class="fig-meta">BM25 + bge-small, fused with reciprocal rank fusion.</text>
-                <text x="30" y="300" class="fig-meta">Deterministic five-gate evidence check on every explanation.</text>
-              </svg>
-            </figure>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section--dark" id="publication">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-label"><span>04</span> Publication</p>
+          <p class="section-label"><span>03</span> Publication</p>
           <h2 class="section-title">A paper, and a working system.</h2>
         </header>
 
         <div class="pub-grid">
           <div class="pub-main">
-            <p class="pub-tag">Accepted · AIEI 2027</p>
+            <p class="pub-tag">Accepted · IEEE AIEI 2027</p>
             <h3 class="pub-title">Building Resource-Efficient Structured Event Extraction Systems with Small Language Models</h3>
             <p class="pub-authors">Jaii Mukundh A, Anuj Kumar, Suresh Srinivasan — FORMCEPT Technologies &amp; Solutions</p>
-            <p class="pub-venue">2027 IEEE International Conference on AI Engineering and Innovations (AIEI 2027) · Bangalore · 21–23 Jan 2027</p>
+            <p class="pub-venue">2027 IEEE International Conference on AI Engineering and Innovations · Bangalore · 21–23 Jan 2027</p>
             <p class="pub-abstract">
-              A two-stage pipeline combining high-recall DistilBERT triage, LoRA adaptation of
-              Qwen2.5-1.5B, FSM-constrained decoding, and selective hallucination validation for
-              enterprise event extraction — with a 17× inference-cost reduction over hosting a 70B
-              model.
+              Combines high-recall DistilBERT triage, LoRA-adapted Qwen2.5-1.5B, FSM-constrained decoding,
+              and selective hallucination validation for enterprise extraction — cutting inference cost ~17×
+              versus hosting a 70B model.
             </p>
             <div class="pub-actions">
-              <a class="btn btn-paper" href="paper.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
-              <a class="btn btn-ghost-light" href="https://www.aiengineering-conference.org/" target="_blank" rel="noopener">Conference site <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-paper" href="paper.pdf" target="_blank" rel="noopener noreferrer">
+                Read paper (PDF) <span aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn-ghost-light" href="https://www.aiengineering-conference.org/" target="_blank" rel="noopener noreferrer">
+                Conference site <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 
           <figure class="pub-figure">
             <picture>
               <source srcset="paper-page.webp" type="image/webp" />
-              <img src="paper-page.png" width="1000" height="1294" alt="First page of the AIEI 2027 paper" />
+              <img src="paper-page.png" width="1000" height="1294" decoding="async" alt="First page preview of the accepted IEEE AIEI 2027 paper" />
             </picture>
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section" id="toolkit">
+    <section class="section" id="about" tabindex="-1">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-label"><span>04</span> About &amp; Education</p>
+          <h2 class="section-title">The demo is the easy part.</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="about-lead">
+              I focus on what happens after the demo: reliable APIs, reproducible benchmarks,
+              grounded outputs, and infrastructure cheap enough to run at scale.
+            </p>
+            <p>
+              I'm pursuing a dual undergraduate track in Computer Science &amp; Engineering at MIT Manipal
+              and Data Science &amp; Applications at IIT Madras, working across full-stack backend systems,
+              cloud DevOps, and applied ML engineering.
+            </p>
+            <p>
+              Whether it's shipping a 47-endpoint RBAC platform with Celery workers, recovering drifted
+              models on Azure AKS, or making a 1.5B language model output 100% valid JSON on CPUs,
+              I care about clear invariants and measurable results.
+            </p>
+          </div>
+
+          <aside class="education" aria-label="Education">
+            <article class="edu-card">
+              <p class="edu-years">Jul 2024 — Jul 2028</p>
+              <h3>B.Tech, Computer Science &amp; Engineering</h3>
+              <p class="edu-school">Manipal Institute of Technology (MIT), Manipal</p>
+              <p class="edu-meta">CGPA 8.35 / 10.0</p>
+              <p class="edu-courses">DSA · Operating Systems · Database Systems (A) · Linear Algebra (A+) · Calculus (A) · AI</p>
+            </article>
+
+            <article class="edu-card">
+              <p class="edu-years">Jul 2024 — Aug 2028</p>
+              <h3>BS, Data Science &amp; Applications</h3>
+              <p class="edu-school">IIT Madras · Dual Degree (Diploma level)</p>
+              <p class="edu-meta">Foundation completed</p>
+              <p class="edu-courses">Python &amp; Data Structures (A) · Machine Learning Foundations (A) · Statistical Modeling</p>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="toolkit" tabindex="-1">
       <div class="wrap">
         <header class="section-head">
           <p class="section-label"><span>05</span> Toolkit</p>
-          <h2 class="section-title">What I work with.</h2>
+          <h2 class="section-title">What I build with.</h2>
         </header>
 
         <div class="toolkit-grid">
-          <div class="tool-col">
+          <div class="tool-card">
             <h3 class="tool-label">Languages</h3>
-            <ul>
+            <ul class="tag-list">
               <li>Python</li>
-              <li>SQL</li>
-              <li>TypeScript</li>
-              <li>JavaScript</li>
-              <li>C</li>
               <li>Java</li>
+              <li>JavaScript</li>
+              <li>SQL</li>
+              <li>C</li>
+              <li>Bash</li>
             </ul>
           </div>
 
-          <div class="tool-col">
-            <h3 class="tool-label">ML &amp; LLMs</h3>
-            <ul>
+          <div class="tool-card">
+            <h3 class="tool-label">ML, LLMs &amp; Retrieval</h3>
+            <ul class="tag-list">
               <li>PyTorch</li>
               <li>Hugging Face</li>
-              <li>PEFT (LoRA, QLoRA)</li>
+              <li>PEFT (LoRA / QLoRA)</li>
               <li>Quantization</li>
               <li>Outlines</li>
-              <li>RAG &amp; hybrid retrieval</li>
-            </ul>
-          </div>
-
-          <div class="tool-col">
-            <h3 class="tool-label">Data &amp; Evaluation</h3>
-            <ul>
+              <li>RAG &amp; Hybrid Search (BM25, RRF)</li>
               <li>scikit-learn</li>
-              <li>Pandas</li>
-              <li>NumPy</li>
-              <li>PSI / KS drift monitoring</li>
-              <li>Statistical modeling</li>
-              <li>Offline &amp; online evaluation</li>
+              <li>Pandas &amp; NumPy</li>
+              <li>PSI / KS Drift</li>
             </ul>
           </div>
 
-          <div class="tool-col">
-            <h3 class="tool-label">Systems &amp; MLOps</h3>
-            <ul>
+          <div class="tool-card">
+            <h3 class="tool-label">Backend &amp; Web</h3>
+            <ul class="tag-list">
+              <li>FastAPI</li>
+              <li>Flask</li>
+              <li>REST APIs</li>
+              <li>Node.js &amp; Express.js</li>
+              <li>Vue 3</li>
+              <li>Jinja2</li>
+              <li>SQLAlchemy</li>
+              <li>JWT Auth</li>
+              <li>HTML5 / CSS3</li>
+              <li>Bootstrap 5</li>
+            </ul>
+          </div>
+
+          <div class="tool-card">
+            <h3 class="tool-label">Cloud, Data &amp; Ops</h3>
+            <ul class="tag-list">
+              <li>Kubernetes (Azure AKS, HPA)</li>
+              <li>Docker</li>
+              <li>Terraform</li>
+              <li>GitHub Actions</li>
               <li>MLflow</li>
               <li>Feast</li>
-              <li>FastAPI</li>
-              <li>Kubernetes</li>
-              <li>Terraform</li>
-              <li>Docker</li>
-              <li>GitHub Actions</li>
-              <li>PostgreSQL</li>
+              <li>PostgreSQL &amp; MySQL</li>
+              <li>SQLite</li>
+              <li>Redis &amp; Celery</li>
+              <li>Pytest</li>
+              <li>Linux &amp; Git</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section contact" id="contact">
+    <section class="section contact" id="contact" tabindex="-1">
       <div class="wrap">
         <p class="section-label"><span>06</span> Contact</p>
 
@@ -544,22 +716,32 @@
           <div class="contact-main">
             <h2 class="contact-title">Have a hard problem?</h2>
             <p class="contact-lede">
-              I'm open to software engineering, ML, and AI roles, research collaborations, and
-              hard problems. Email is the fastest way to reach me.
+              Open to Software Engineering, Backend, Cloud/MLOps, and ML/AI internships or collaborations.
+              Email is the fastest way to reach me.
             </p>
-            <a class="email" href="mailto:ajaiimukundh@gmail.com">ajaiimukundh@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="email-row">
+              <a class="email" href="mailto:ajaiimukundh@gmail.com">
+                ajaiimukundh@gmail.com <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="btn btn-line btn-sm copy-email-btn" id="copy-email" data-email="ajaiimukundh@gmail.com">
+                Copy email
+              </button>
+              <span class="copy-status" id="copy-status" aria-live="polite"></span>
+            </div>
           </div>
 
-          <aside class="contact-aside" aria-label="Elsewhere">
-            <p class="rail-label">Elsewhere</p>
-            <a class="contact-row" href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener">
-              LinkedIn <span class="contact-arrow" aria-hidden="true">↗</span>
+          <aside class="contact-aside" aria-label="Links and résumé">
+            <a class="contact-row" href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="contact-row" href="https://github.com/JaiiMukundh" target="_blank" rel="noopener">
-              GitHub <span class="contact-arrow" aria-hidden="true">↗</span>
+            <a class="contact-row" href="https://github.com/JaiiMukundh" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
-            <a class="contact-row" href="resume.pdf" target="_blank" rel="noopener">
-              Résumé <span class="contact-arrow" aria-hidden="true">↗</span>
+            <a class="contact-row" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+              <span>Résumé</span>
+              <span class="contact-arrow" aria-hidden="true">PDF ↗</span>
             </a>
             <p class="contact-meta">Bengaluru, India · IST (UTC+5:30)</p>
           </aside>
@@ -571,7 +753,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>© <span id="year">2026</span> Jaii Mukundh A</p>
-      <p>Plain HTML, CSS, and JS. No frameworks.</p>
+      <p>Plain HTML, CSS, and JavaScript. No build step.</p>
       <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
