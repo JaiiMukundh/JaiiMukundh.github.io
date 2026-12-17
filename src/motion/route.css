@@ -1,0 +1,23 @@
+#experience.route-ready{background:#071730;color:white;padding-block:clamp(3.5rem,7vw,7rem)}
+#experience .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap-reverse;gap:.6rem;margin-bottom:2rem}
+#experience .section-num{order:2;color:#9fcaff}
+.india-layout{display:grid;grid-template-columns:1.24fr 1fr;gap:6vw;align-items:center}
+.india{margin:0;min-width:0}
+.india svg{display:block;width:100%;height:auto;overflow:hidden;background:radial-gradient(#17396c,transparent 74%)}
+.india figcaption{color:#a9bcd9;font-size:.75rem;margin-top:.6rem}
+.india-label,.india-land{transition:transform .94s cubic-bezier(.2,.65,.2,1),opacity .5s}
+.india-label{cursor:pointer;fill:white;font:600 26px var(--font-display)}
+.india-label circle{fill:#83fcff;stroke:#082976;stroke-width:3}
+.india-label path{stroke:white;fill:none;stroke-width:1.5}
+.india-label.muted{opacity:.56}
+.nation{fill:white;letter-spacing:8px;font:650 22px var(--font-display)}
+.cities{display:flex;gap:clamp(.8rem,2vw,2rem);border-bottom:1px solid #567ba4}
+.cities button{color:#bbd6fa;background:none;border:0;border-bottom:3px solid transparent;padding:.86rem 0;cursor:pointer;font:560 clamp(.84rem,1.2vw,1.1rem) var(--font-sans)}
+.cities button[aria-pressed=true]{color:white;border-color:#83fcff}
+.route-record{padding:1.65rem 0;border-bottom:1px solid #466583}
+.route-record h3{font:670 clamp(1.65rem,2.4vw,3rem)/1.04 var(--font-display);letter-spacing:-.045em;margin-block:.7rem}
+.route-record .exp-period,.route-record .exp-stack{color:#9bc9ff;font:480 .72rem/1.6 var(--font-mono)}
+.route-record .exp-company{color:#c1d7ff}
+.route-record .exp-detail ul{margin:1rem 0;padding-left:1.1rem;display:grid;gap:.5rem;color:#e2eaff;font-size:.94rem}
+@media(max-width:810px){.india-layout{grid-template-columns:100%}.india{width:min(100%,29rem);margin:auto}}
+@media(prefers-reduced-motion:reduce){.india-label,.india-land{transition:none}}

@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="6" fill="#f2eee4"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="4.5" fill="none" stroke="#16130e" stroke-width="1.5"/>
-  <text x="30" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#16130e" letter-spacing="-2">JM</text>
-  <rect x="45" y="39" width="6" height="6" fill="#b83a1e"/>
+  <path d="M6 0h58v58l-6 6H0V6z" fill="#0d1422"/>
+  <path d="M15 12h8v25h-8zM28 37l10-25h9v25h-8V24l-5 13z" fill="#f4f8fc"/>
+  <path d="M50 12h5v5h-5zM50 21h5v5h-5z" fill="#72c7ff"/>
+  <path d="M13 42h8v4q0 7-8 7H9v-6h4z" fill="#72c7ff"/>
+  <path d="M27 42h20v5H27z" fill="#1e4bff"/>
+  <path d="M39 49h14v4H39z" fill="#8291a8"/>
 </svg>
