@@ -29,27 +29,27 @@ export const SCENARIO_DATA = [
 ];
 
 export function createScenarioController({ scene, sun, hemi, seaUniforms }) {
-  let activeIndex = 0;
+  let activeIndex = 2;
 
   const state = {
-    dock: SCENARIO_DATA[0].dockTarget,
-    loading: SCENARIO_DATA[0].loadingTarget,
-    bloomStrength: SCENARIO_DATA[0].bloomStrength,
-    speedBias: SCENARIO_DATA[0].speedBias,
-    fogDensity: SKY_PRESETS[0].fogDensity,
-    sunIntensity: SKY_PRESETS[0].sunIntensity,
-    hemiIntensity: SKY_PRESETS[0].hemiIntensity,
-    envIntensity: SKY_PRESETS[0].envIntensity,
-    bgIntensity: SKY_PRESETS[0].bgIntensity,
+    dock: SCENARIO_DATA[2].dockTarget,
+    loading: SCENARIO_DATA[2].loadingTarget,
+    bloomStrength: SCENARIO_DATA[2].bloomStrength,
+    speedBias: SCENARIO_DATA[2].speedBias,
+    fogDensity: SKY_PRESETS[2].fogDensity,
+    sunIntensity: SKY_PRESETS[2].sunIntensity,
+    hemiIntensity: SKY_PRESETS[2].hemiIntensity,
+    envIntensity: SKY_PRESETS[2].envIntensity,
+    bgIntensity: SKY_PRESETS[2].bgIntensity,
     tweenProgress: 1,
   };
 
   const from = {
-    sunDir: SKY_PRESETS[0].sunDir.clone(),
-    sunColor: SKY_PRESETS[0].sunColor.clone(),
-    fogColor: SKY_PRESETS[0].fogColor.clone(),
-    hemiSky: SKY_PRESETS[0].hemiSky.clone(),
-    hemiGround: SKY_PRESETS[0].hemiGround.clone(),
+    sunDir: SKY_PRESETS[2].sunDir.clone(),
+    sunColor: SKY_PRESETS[2].sunColor.clone(),
+    fogColor: SKY_PRESETS[2].fogColor.clone(),
+    hemiSky: SKY_PRESETS[2].hemiSky.clone(),
+    hemiGround: SKY_PRESETS[2].hemiGround.clone(),
   };
 
   let activeTween = null;
@@ -81,10 +81,15 @@ export function createScenarioController({ scene, sun, hemi, seaUniforms }) {
     state.bloomStrength = data.bloomStrength;
     state.speedBias = data.speedBias;
     state.fogDensity = preset.fogDensity;
+    state.sunIntensity = preset.sunIntensity;
+    state.hemiIntensity = preset.hemiIntensity;
+    state.envIntensity = preset.envIntensity;
+    state.bgIntensity = preset.bgIntensity;
   }
 
   function transitionTo(idx, reducedMotion = false) {
     if (reducedMotion) {
+      activeTween?.kill();
       applyInstant(idx);
       return;
     }
@@ -95,7 +100,7 @@ export function createScenarioController({ scene, sun, hemi, seaUniforms }) {
 
     from.sunDir.copy(seaUniforms.uSunDir.value);
     from.sunColor.copy(seaUniforms.uSunColor.value);
-    from.fogColor.copy(scene.fog.color);
+    from.fogColor.copy(seaUniforms.uFogColor.value);
     from.hemiSky.copy(hemi.color);
     from.hemiGround.copy(hemi.groundColor);
 
@@ -137,7 +142,7 @@ export function createScenarioController({ scene, sun, hemi, seaUniforms }) {
     });
   }
 
-  applyInstant(0);
+  applyInstant(2);
 
   return {
     state,

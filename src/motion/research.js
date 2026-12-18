@@ -1,3 +1,4 @@
+import {createBook} from './book.js';
 import gsap from 'gsap';
 
 const PIPELINE_NODES = [
@@ -65,10 +66,27 @@ export function initResearch() {
   const close = document.getElementById('paper-dialog-close');
   if (!image || !sheet || !chapters) return;
 
+  const publication = document.getElementById('publication');
+  const inspect = document.getElementById('inspect-results');
+  const back = document.getElementById('back-cover');
+  const lab = document.getElementById('paper-lab');
+  function setView(detailed) {
+    if(book.opened) book.setOpen(false,page);
+    publication.classList.toggle('show-methods', detailed);
+    inspect.setAttribute('aria-expanded', String(detailed));
+    lab.hidden = !detailed;
+    if (!detailed) showPage(1);
+    (detailed ? back : inspect).focus({preventScroll:true});
+    if (!publication.closest('.chapter-deck')) {
+      publication.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  lab.hidden = true;
+  inspect.addEventListener('click', () => setView(true));
+  back.addEventListener('click', () => setView(false));
+
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   let page = 1;
-  let turn;
   const el = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -77,7 +95,7 @@ export function initResearch() {
   };
   const url = (n) => 'paper-pages/page-' + n + '.webp';
   const heading = el('div', 'folio-heading');
-  const headingLabel = el('span', 'folio-label', 'Research folio');
+  const headingLabel = el('span', 'folio-label', 'Research paper');
   const headingPage = el('span', 'folio-current');
   heading.append(headingLabel, headingPage);
   stage.classList.add('folio-reader');
@@ -85,18 +103,6 @@ export function initResearch() {
   sheet.after(chapters);
   const deck = el('div', 'folio-deck');
   sheet.append(deck);
-  const layers = [];
-  for (let i = 6; i >= 1; i--) {
-    const layer = el('div', 'folio-layer');
-    layer.setAttribute('aria-hidden', 'true');
-    layer.style.setProperty('--layer', i);
-    const pic = el('img', '');
-    pic.alt = '';
-    pic.loading = 'lazy';
-    layer.append(pic);
-    deck.append(layer);
-    layers.push({ layer, pic, offset: i });
-  }
   deck.append(image);
   // Coordinates measured on the 612 by 792 point pages of paper.pdf.
   // Page 5 presents the pipeline before the two smaller model baselines.
@@ -112,12 +118,9 @@ export function initResearch() {
     marker.style.top=((y-1)/792*100)+'%';
     marker.style.height=((page===5 && [101,119].includes(y)?12:8)/792*100)+'%';
   }
-  const hint = el('span', 'folio-hint', 'Select page to turn →');
-  hint.setAttribute('aria-hidden', 'true');
-  sheet.append(hint);
   sheet.setAttribute('role', 'button');
   sheet.setAttribute('tabindex', '0');
-  sheet.setAttribute('aria-label', 'Turn to the next research page');
+  sheet.setAttribute('aria-label', 'Open full-screen research paper reader');
   chapters.setAttribute('aria-label', 'Jump to research page');
   const chapterButtons = Array.from(chapters.querySelectorAll('button'));
   chapterButtons.forEach((button, i) => {
@@ -129,11 +132,15 @@ export function initResearch() {
   const dialogPrev = el('button', '', '←');
   const dialogNext = el('button', '', '→');
   const magnify = el('button', '', 'Magnify +');
+  const dialogPdf = el('a', 'folio-dialog-pdf', 'PDF ↗');
+  dialogPdf.href = 'paper.pdf';
+  dialogPdf.target = '_blank';
+  dialogPdf.rel = 'noopener noreferrer';
   [dialogPrev, dialogNext, magnify].forEach((button) => { button.type = 'button'; });
   dialogPrev.setAttribute('aria-label', 'Previous paper page');
   dialogNext.setAttribute('aria-label', 'Next paper page');
   magnify.setAttribute('aria-pressed', 'false');
-  dialogTools.append(dialogPrev, dialogNext, magnify);
+  dialogTools.append(dialogPrev, dialogNext, magnify, dialogPdf);
   if (dialogHead && close) dialogHead.insertBefore(dialogTools, close);
 
   const tabs = Array.from(document.querySelectorAll('[data-paper-tab]'));
@@ -143,12 +150,23 @@ export function initResearch() {
     panels.forEach((panel) => { panel.hidden = panel.dataset.paperPanel !== name; });
   }
 
+  const book=createBook({publication,stage,sheet,controls,url,select:showPage,zoom:openReader});
+  function toggleBook() {
+    book.setOpen(!book.opened,page);
+    render();
+  }
+  book.toggle.addEventListener('click',toggleBook);
+  function advance(direction){
+    showPage(book.opened ? book.first+2*direction : page+direction);
+  }
   function render() {
+    book.display(page);
     image.src = url(page);
     image.alt = 'Research paper, page ' + page + ' of 7: ' + CHAPTER_LABELS[page - 1];
     headingPage.textContent = CHAPTER_LABELS[page - 1].replace(/^\d+ · /, '');
     if (count) count.textContent = 'Page ' + page + ' / 7';
-    if (prev) prev.disabled = page === 1;
+    if(book.opened)headingPage.textContent=book.first===7?'Page 7':'Pages '+book.first+'–'+(book.first+1);
+    if (prev) prev.disabled = book.opened ? book.first===1 : page===1;
     if (next) next.disabled = page === 7;
     if (dialogImg) {
       dialogImg.parentElement.scrollTo(0,0);
@@ -158,90 +176,79 @@ export function initResearch() {
     if (caption) caption.textContent = 'Page ' + page + ' of 7 · ' + CHAPTER_LABELS[page - 1];
     dialogPrev.disabled = page === 1;
     dialogNext.disabled = page === 7;
-    chapterButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i + 1 === page)));
-    layers.forEach(({ layer, pic, offset }) => {
-      const following = page + offset;
-      layer.hidden = following > 7;
-      if (following <= 7) pic.src = url(following);
-    });
-    sheet.setAttribute('aria-label', page === 7 ? 'Turn to the previous research page' : 'Turn to the next research page');
-    hint.textContent = page === 7 ? '← Turn to previous page' : 'Select page to turn →';
+    chapterButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(book.opened ? [book.first,book.first+1].includes(i+1) : i+1===page)));
+    sheet.setAttribute('aria-label', 'Open book at page ' + page);
     selectTab(PAGE_TABS[page]);
     pointAtSource();
   }
 
   function showPage(target) {
     if (target < 1 || target > 7 || target === page) return;
-    const old = page;
-    const forward = target > old;
-    if (turn) {
-      turn.kill();
-      deck.querySelectorAll('.folio-turn').forEach((node) => node.remove());
-    }
     page = target;
     render();
-    if (!reduced.matches) {
-      const flap = el('img', 'folio-turn');
-      flap.src = url(forward ? old : target);
-      flap.alt = '';
-      flap.setAttribute('aria-hidden', 'true');
-      deck.append(flap);
-      const remove = () => flap.remove();
-      turn = gsap.fromTo(flap,
-        { rotateY: forward ? 0 : -155, opacity: 1 },
-        { rotateY: forward ? -155 : 0, duration: 0.66, ease: 'power2.inOut', onComplete: remove });
-    }
     [page - 1, page + 1].filter((n) => n >= 1 && n <= 7).forEach((n) => {
       const preload = new Image();
       preload.src = url(n);
     });
   }
 
+  function setMagnified(enlarged) {
+    magnify.setAttribute('aria-pressed', String(enlarged));
+    magnify.textContent = enlarged ? 'Fit page' : 'Magnify +';
+    dialog?.classList.toggle('is-magnified', enlarged);
+  }
+
+  function openReader() {
+    if (!dialog?.showModal) {
+      window.open(url(page), '_blank', 'noopener');
+      return;
+    }
+    if (dialog.open) return;
+    // On narrow screens fit-to-width makes the paper tiny, so open zoomed to column width.
+    setMagnified(window.matchMedia('(max-width: 640px)').matches);
+    dialog.showModal();
+    const body = dialog.querySelector('.paper-dialog-body');
+    if (body) {
+      body.scrollTo(0, 0);
+      // Start with the left paper column framed instead of clipping its margin.
+      if (dialog.classList.contains('is-magnified')) body.scrollLeft = Math.round(body.scrollWidth * 0.065);
+    }
+  }
+
   if (controls) controls.hidden = false;
-  prev?.addEventListener('click', () => showPage(page - 1));
-  next?.addEventListener('click', () => showPage(page + 1));
+  prev?.addEventListener('click', () => advance(-1));
+  next?.addEventListener('click', () => advance(1));
   chapterButtons.forEach((button, i) => button.addEventListener('click', () => showPage(i + 1)));
   stage.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      showPage(page + (event.key === 'ArrowRight' ? 1 : -1));
+      advance(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  sheet.addEventListener('click', () => showPage(page === 7 ? 6 : page + 1));
+  sheet.addEventListener('click', toggleBook);
+  publication.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && book.opened && !dialog.open){
+      toggleBook();
+      sheet.focus({preventScroll:true});
+    }
+  });
   sheet.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      showPage(page === 7 ? 6 : page + 1);
+      toggleBook();
     }
   });
-  if (fine.matches) {
-    const rotateX = gsap.quickTo(deck, 'rotateX', { duration: 0.4, ease: 'power2.out' });
-    const rotateY = gsap.quickTo(deck, 'rotateY', { duration: 0.4, ease: 'power2.out' });
-    sheet.addEventListener('pointermove', (event) => {
-      if (reduced.matches) return;
-      const rect = sheet.getBoundingClientRect();
-      rotateX(-(event.clientY - rect.top - rect.height / 2) / rect.height * 7);
-      rotateY((event.clientX - rect.left - rect.width / 2) / rect.width * 9);
-    });
-    sheet.addEventListener('pointerleave', () => { rotateX(0); rotateY(0); });
-  }
 
-  zoom?.addEventListener('click', () => {
-    if (dialog?.showModal) dialog.showModal();
-    else window.open(url(page), '_blank', 'noopener');
-  });
+  zoom?.addEventListener('click', openReader);
   dialogPrev.addEventListener('click', () => showPage(page - 1));
   dialogNext.addEventListener('click', () => showPage(page + 1));
   magnify.addEventListener('click', () => {
-    const enlarged = magnify.getAttribute('aria-pressed') !== 'true';
-    magnify.setAttribute('aria-pressed', String(enlarged));
-    magnify.textContent = enlarged ? 'Fit page' : 'Magnify +';
-    dialog?.classList.toggle('is-magnified', enlarged);
+    setMagnified(magnify.getAttribute('aria-pressed') !== 'true');
+    const body = dialog?.querySelector('.paper-dialog-body');
+    if (body) body.scrollTo(0, 0);
   });
   dialog?.addEventListener('close', () => {
-    dialog.classList.remove('is-magnified');
-    magnify.setAttribute('aria-pressed', 'false');
-    magnify.textContent = 'Magnify +';
+    setMagnified(false);
   });
   dialog?.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -261,19 +268,9 @@ export function initResearch() {
   const nodes = Array.from(document.querySelectorAll('[data-pipe-node]'));
   const stat = document.getElementById('pipe-node-stat');
   const detail = document.getElementById('pipe-node-detail');
-  const readout = document.querySelector('.pipe-readout');
-  const nodeLink = el('button', 'folio-link', 'View in folio ↗');
-  nodeLink.type = 'button';
-  let activeNode = 'chunk';
-  readout?.append(nodeLink);
-  nodeLink.addEventListener('click', () => {
-    showPage(NODE_PAGES[activeNode]);
-    stage.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'nearest' });
-  });
   nodes.forEach((button) => button.addEventListener('click', () => {
     const info = PIPELINE_NODES.find((node) => node.id === button.dataset.pipeNode);
     if (!info) return;
-    activeNode = info.id;
     nodes.forEach((node) => node.setAttribute('aria-pressed', String(node === button)));
     if (stat) stat.textContent = info.stat;
     if (detail) {
@@ -336,7 +333,7 @@ export function initResearch() {
 }
 
 function compareScores(){
-  const heading=document.querySelector('#publication .section-head');
+  const heading=document.querySelector('#publication .research-facts');
   const rows=document.querySelectorAll('[data-paper-panel="table"] tbody tr');
   if(!heading||rows.length<2)return;
   const figure=document.createElement('figure');

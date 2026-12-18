@@ -24,7 +24,7 @@ export function initRoute(){
       <g class="india-label" transform="translate(${mx} ${my})"><path d="M0 0L-28 -29H-48"/><circle r="7"/><text text-anchor="end" x="-54" y="-21">Manipal</text></g>
     </svg>
     <figcaption>India · <a href="https://github.com/datameet/maps/tree/master/Country" target="_blank" rel="noopener noreferrer">DataMeet boundaries ↗</a></figcaption></figure>
-    <div class="positions"><div class="cities" role="group" aria-label="Experience by city"><button>All India</button><button>Bengaluru</button><button>Manipal</button></div></div>`;
+    <div class="positions"><div class="cities" role="group" aria-label="Experience by city"><button>All India</button>${cities.slice(0, jobs.length).map(([name])=>`<button>${name}</button>`).join('')}</div></div>`;
   layout.lastElementChild.append(list);
   section.querySelector('.wrap').append(layout);
   const buttons=[...layout.querySelectorAll('button')];
@@ -41,6 +41,6 @@ export function initRoute(){
     });
   }
   buttons.forEach((b,i)=>b.onclick=()=>pick(i));
-  labels.forEach((g,i)=>g.onclick=()=>pick(i+1));
+  labels.forEach((g,i)=>{ if(i<jobs.length) g.onclick=()=>pick(i+1); else g.style.cursor='default'; });
   pick(0);
 }

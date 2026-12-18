@@ -6,7 +6,7 @@ export function createPerfGovernor(software=false) {
 
   function maxDpr() {
     const raw = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
-    if (tier === 'high') return Math.min(raw, 1.75);
+    if (tier === 'high') return Math.min(Math.max(raw, 1.35), 2);
     if (tier === 'medium') return Math.min(raw, 1.25);
     return 1.0;
   }
@@ -15,14 +15,14 @@ export function createPerfGovernor(software=false) {
     if (dtMs <= 0 || dtMs > 250) return;
     emaMs = emaMs * 0.92 + dtMs * 0.08;
 
-    if (tier === 'high' && emaMs > 20.5) {
+    if (tier === 'high' && emaMs > 39) {
       slowFrames++;
       if (slowFrames > 45) {
         tier = 'medium';
         slowFrames = 0;
         onTierChange(tier);
       }
-    } else if (tier === 'medium' && emaMs > 27.5) {
+    } else if (tier === 'medium' && emaMs > 52) {
       slowFrames++;
       if (slowFrames > 45) {
         tier = 'low';

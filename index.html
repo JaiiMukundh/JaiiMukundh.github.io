@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
   <title>Jaii Mukundh A. · Software, Cloud &amp; Applied ML</title>
   <meta name="description" content="Jaii Mukundh A. is a Bengaluru-based computer science and data science student building backend systems, cloud infrastructure, and applied ML pipelines." />
-  <meta name="theme-color" content="#f4f6f9" />
+  <meta name="theme-color" content="#15292b" />
 
   <meta property="og:title" content="Jaii Mukundh A. · Software, Cloud &amp; Applied ML" />
   <meta property="og:description" content="Backend engineering, cloud infrastructure, applied ML systems, and IEEE AIEI 2027 research." />
@@ -14,16 +14,20 @@
   <meta property="og:url" content="https://jaiimukundh.github.io/" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="sections.css" />
-  <link rel="stylesheet" href="chapters.css">
-  <link rel="stylesheet" href="src/motion/projects.css">
-  <link rel="stylesheet" href="src/motion/route.css">
-  <link rel="stylesheet" href="src/motion/research.css">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/schibsted-grotesk-vf.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261219a" />
+  <link rel="stylesheet" href="sections.css?v=20261219a" />
+  <link rel="stylesheet" href="src/motion/projects.css?v=20261219a">
+  <link rel="stylesheet" href="src/motion/route.css?v=20261219a">
+  <link rel="stylesheet" href="src/motion/research.css?v=20261219a">
+  <link rel="stylesheet" href="chapters.css?v=20261219a">
+  <link rel="stylesheet" href="theme.css?v=20261219a">
+  <link rel="stylesheet" href="edition.css?v=20261219a">
 
   <noscript>
     <style>
-      .site-header, .voyage, .freeze, .custom-cursor { display: none; }
+      .voyage, .freeze, .custom-cursor { display: none; }
       .hero { height: auto; }
       .hero-shell { position: relative; height: auto; }
       .hero-copy, .report, .port, .harbor { position: relative; opacity: 1; visibility: visible; transform: none; }
@@ -38,57 +42,6 @@
   <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
-  <!-- Minimal Borderless Floating Controls & Full-Screen Spatial Menu -->
-  <header class="site-header" id="nav">
-    <button
-      type="button"
-      class="menu-toggle"
-      id="menu-toggle"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="nav-overlay"
-    >
-      <span class="menu-label">Menu</span>
-      <span class="menu-lines" aria-hidden="true">
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-      </span>
-    </button>
-
-    <div class="nav-overlay" id="nav-overlay" data-lenis-prevent aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
-      <div class="nav-overlay-grid">
-        <nav class="nav-links" id="nav-links" aria-label="Primary">
-          <a href="#home"><span>00</span> Crossing</a>
-          <a href="#work"><span>01</span> Selected work</a>
-          <a href="#experience"><span>02</span> Experience</a>
-          <a href="#publication"><span>03</span> Research</a>
-          <a href="#about"><span>04</span> About &amp; stack</a>
-          <a href="#contact"><span>05</span> Contact</a>
-        </nav>
-
-        <aside class="nav-dossier" aria-label="Chapter overview and links">
-          <div class="nav-preview">
-            <p class="nav-preview-code" id="nav-preview-code">00 · Crossing</p>
-            <h2 class="nav-preview-title" id="nav-preview-title">Port Approach &amp; Event Extraction</h2>
-            <p class="nav-preview-body" id="nav-preview-body">
-              Follow the ship into port or open its cargo to jump to a project.
-            </p>
-          </div>
-
-          <div class="nav-direct">
-            <a class="nav-email" href="mailto:ajaiimukundh@gmail.com">ajaiimukundh@gmail.com ↗</a>
-            <div class="nav-externals">
-              <a href="https://linkedin.com/in/jaiim659433507" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a href="https://github.com/JaiiMukundh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Software / Cloud résumé ↗</a>
-              <a href="resume-ml.pdf" target="_blank" rel="noopener noreferrer">ML / LLM résumé ↗</a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </header>
-
   <main id="main-content" tabindex="-1">
     <!-- 00: MARITIME CROSSING -->
     <section class="hero" id="home" tabindex="-1" aria-labelledby="hero-heading">
@@ -97,38 +50,18 @@
 
         <div class="hero-copy">
           <p class="hero-role">Backend engineering <span>×</span> Applied ML · Bengaluru</p>
-          <div class="hero-title-lockup">
-            <h1 id="hero-heading" aria-label="Jaii Mukundh A.">
-              <span class="visually-hidden">Jaii Mukundh A.</span>
-              <svg class="signature" aria-hidden="true" viewBox="0 0 1082 108" fill="currentColor" fill-rule="evenodd">
-                <g transform="translate(1 4) skewX(-5) translate(9 0)">
-                  <path d="M32 0H62V65Q62 100 27 100H0V76H17Q32 76 32 62Z"/>
-                  <path d="M61 100L91 0H130L157 100H127L123 80H94L89 100ZM99 58H118L109 19Z"/>
-                  <path d="M161 0H190V100H161Z"/>
-                  <path d="M197 0H226V100H197Z"/>
-                  <path d="M251 100V0H290L306 54L322 0H361V100H333V44L317 100H295L279 44V100Z"/>
-                  <path d="M368 0H397V63Q397 77 411 77Q425 77 425 63V0H454V63Q454 101 411 101Q368 101 368 63Z"/>
-                  <path d="M461 0H490V41L518 0H552L515 47L551 100H516L490 57V100H461Z"/>
-                  <path d="M555 0H584V63Q584 77 598 77Q612 77 612 63V0H641V63Q641 101 598 101Q555 101 555 63Z"/>
-                  <path d="M648 100V0H677L709 54V0H736V100H708L675 46V100Z"/>
-                  <path d="M743 0H782Q830 0 830 47V53Q830 100 782 100H743ZM772 24V76H782Q800 76 800 53V47Q800 24 782 24Z"/>
-                  <path d="M836 0H865V37H893V0H922V100H893V62H865V100H836Z"/>
-                  <path d="M941 100L971 0H1010L1037 100H1007L1003 80H974L969 100ZM979 58H998L989 19Z"/>
-                  <path d="M1041 74H1068V100H1041Z"/>
-                </g>
-              </svg>
-            </h1>
-          </div>
+          <h1 id="hero-heading">Jaii Mukundh A</h1>
         </div>
 
         <div class="voyage">
           <button class="cargo-toggle" type="button" aria-expanded="false" aria-controls="cargo" hidden>Explore cargo ↗</button>
           <a href="#arrival">Follow the ship ↓</a>
-          <a href="#work">Skip to work ↘</a>
+          <a href="#publication">Skip to research ↘</a>
         </div>
 
         <nav id="cargo" class="cargo-index" aria-label="Choose a project from the ship" inert></nav>
-        <figure class="port" data-example="0" aria-label="Interactive maritime event extraction demonstration">
+        <a class="transit-skip" href="#publication">Skip to paper ↘</a>
+        <figure class="port" data-example="2" aria-label="Interactive maritime event extraction demonstration">
           <div class="harbor">
             <canvas aria-hidden="true"></canvas>
           </div>
@@ -143,13 +76,13 @@
 
             <div class="report-interactive">
               <div class="scenarios" role="group" aria-label="Choose a sample headline" hidden>
-                <button type="button" aria-pressed="true">Ship delayed</button>
+                <button type="button" aria-pressed="false">Ship delayed</button>
                 <button type="button" aria-pressed="false">Port closed</button>
-                <button type="button" aria-pressed="false">On schedule</button>
+                <button type="button" aria-pressed="true">On schedule</button>
               </div>
               <div class="caption" aria-live="polite">
-                <p>“Heavy fog <mark>delayed the vessel’s arrival</mark> by six hours.”</p>
-                <div class="caption-label">Example label <span aria-hidden="true">→</span> <strong>ShipmentDelay</strong></div>
+                <p>“Crews unloaded the ship <mark>on schedule</mark> this morning.”</p>
+                <div class="caption-label">Example label <span aria-hidden="true">→</span> <strong>NoEvent</strong></div>
               </div>
             </div>
           </div>
@@ -158,232 +91,32 @@
       <div id="arrival" aria-hidden="true"></div>
     </section>
 
-    <!-- 01: SELECTED WORK -->
-    <section class="section work-section" id="work" tabindex="-1" aria-labelledby="work-heading">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-num">01 / Projects</p>
-          <h2 class="section-title" id="work-heading" data-kinetic data-vel-type>Selected work</h2>
-        </header>
-
-        <div class="project-switch">
-          <button type="button" aria-label="Previous project" class="project-back" hidden>←</button>
-          <nav class="project-index" aria-label="Choose a project">
-          <a href="#case-01" data-atlas-select="0" aria-current="true"><span>01</span>Event extraction</a>
-          <a href="#case-02" data-atlas-select="1"><span>02</span>Market sentiment</a>
-          <a href="#case-03" data-atlas-select="2"><span>03</span>MLPlatform</a>
-          <a href="#case-04" data-atlas-select="3"><span>04</span>Exam booking</a>
-          <a href="#case-05" data-atlas-select="4"><span>05</span>RouteSentinel</a>
-          </nav>
-          <button type="button" aria-label="Next project" class="project-forward" hidden>→</button>
-        </div>
-        <div class="work-list">
-
-          <div class="case-stack" id="case-grid">
-            <!-- 01 -->
-            <article class="case-card" tabindex="-1" data-project-index="0" id="case-01">
-              <div class="case-top">
-                <p class="case-meta">Language models · Research</p>
-                <div class="case-links">
-                  <a href="https://github.com/formcept/whiteboard/tree/master/deep-learning/event-extraction" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                  <a href="paper.pdf" target="_blank" rel="noopener noreferrer">Paper PDF ↗</a>
-                </div>
-              </div>
-              <h3 class="case-title">Supply-chain event extraction</h3>
-              <p class="case-summary">
-                I trained a small model to turn news reports into event records. A classifier skips irrelevant passages before Qwen extracts the details.
-              </p>
-              <dl class="case-kpis">
-                <div><dt>Schema-valid JSON</dt><dd>100%</dd></div>
-                <div><dt>Overall F1</dt><dd>83.71%</dd></div>
-                <div><dt>Cost vs 70B (20% events)</dt><dd>~17×</dd></div>
-              </dl>
-              <details class="case-details">
-                <summary class="case-toggle">Architecture, benchmarks &amp; limits</summary>
-                <div class="case-details-body">
-                  <ul>
-                    <li>LoRA updates 18.46M parameters (1.2% of Qwen2.5-1.5B) and merges back into the base model, using 3.40 GB VRAM on one 16 GB NVIDIA T4 and &le; 4.01 GiB RAM on bfloat16 CPU.</li>
-                    <li>On 30 manually annotated documents, overall F1 rose from 46.81% to 83.71% (82.61% &plusmn; 1.60% across three seeds), Top-Level F1 reached 89.78%, and Argument-Level F1 reached 80.04%.</li>
-                    <li>DistilBERT triage runs in 8.17 ms/chunk (94.74% F1, 100% recall). Generalization is bounded by the 30-document test split and six overlaps in an archived Qwen split.</li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-
-            <!-- 02 -->
-            <article class="case-card" tabindex="-1" data-project-index="1" id="case-02">
-              <div class="case-top">
-                <p class="case-meta">HengSeng · Time-series research</p>
-                <div class="case-links">
-                  <a href="https://github.com/JaiiMukundh/hengseng-sentiment-price-prediction" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <h3 class="case-title">Sentiment and stock prices</h3>
-              <p class="case-summary">
-                I matched 11,403 posts and 197 news items with trading hours for ten stocks in Hong Kong and South Korea. Adding sentiment barely changed the forecast error. The difference could be down to chance.
-              </p>
-              <dl class="case-kpis">
-                <div><dt>Forecast error (MAPE)</dt><dd>2.654% vs 2.715%</dd></div>
-                <div><dt>Direction accuracy</dt><dd>60.8%</dd></div>
-                <div><dt>95% paired interval</dt><dd>Includes zero</dd></div>
-              </dl>
-              <details class="case-details">
-                <summary class="case-toggle">Method &amp; statistical caveat</summary>
-                <div class="case-details-body">
-                  <ul>
-                    <li>Normalizes timestamps to UTC and assigns post-close activity strictly to the next trading session before walk-forward PLS regression.</li>
-                    <li>Across 13 chronological test sessions, price plus sentiment scored 2.654% MAPE versus 2.715% for the no-change baseline.</li>
-                    <li>The paired 95% bootstrap interval includes zero. With 20 sessions of sentiment history, the gain is inconclusive. Includes offline CLI, CI, and 83 tests.</li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-
-            <!-- 03 -->
-            <article class="case-card" tabindex="-1" data-project-index="2" id="case-03">
-              <div class="case-top">
-                <p class="case-meta">Cloud infrastructure · MLOps</p>
-                <div class="case-links">
-                  <a href="https://github.com/JaiiMukundh/mlplatform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <h3 class="case-title">MLPlatform</h3>
-              <p class="case-summary">
-                I deployed a credit risk model on Azure Kubernetes. I pulled a pod offline during a test and checked whether anyone lost a prediction.
-              </p>
-              <dl class="case-kpis">
-                <div><dt>Drift ROC-AUC</dt><dd>0.671 → 0.835</dd></div>
-                <div><dt>Pod recovery</dt><dd>~10 s (0 drops)</dd></div>
-                <div><dt>HPA at 60 req/s</dt><dd>2 → 6 pods</dd></div>
-              </dl>
-              <details class="case-details">
-                <summary class="case-toggle">Architecture &amp; resilience drills</summary>
-                <div class="case-details-body">
-                  <ul>
-                    <li>Provisioned via Terraform and deployed through GitHub Actions OIDC CI/CD with asynchronous PostgreSQL prediction logging.</li>
-                    <li>Kubernetes replaced a deleted pod in ~10 seconds with zero failed probes; HPA scaled 2 to 6 replicas at 60 req/s with zero errors.</li>
-                    <li>Consecutive PSI/KS alerts triggered retraining and promoted a replacement model through an evaluation gate (0.6714 → 0.8349 ROC-AUC).</li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-
-            <!-- 04 -->
-            <article class="case-card" tabindex="-1" data-project-index="3" id="case-04">
-              <div class="case-top">
-                <p class="case-meta">Full-stack web</p>
-              </div>
-              <h3 class="case-title">Exam booking portal</h3>
-              <p class="case-summary">
-                Two students can request the last seat at the same time. I put the capacity check and the reservation in one SQLite transaction so only one booking goes through.
-              </p>
-              <dl class="case-kpis">
-                <div><dt>REST endpoints</dt><dd>47</dd></div>
-                <div><dt>SQLite tables</dt><dd>10</dd></div>
-                <div><dt>Account roles</dt><dd>3</dd></div>
-              </dl>
-              <details class="case-details">
-                <summary class="case-toggle">Architecture &amp; workflow</summary>
-                <div class="case-details-body">
-                  <ul>
-                    <li>47 Flask REST API endpoints with JWT Bearer-token RBAC and a Vue 3 + Bootstrap 5 frontend.</li>
-                    <li>10-table normalized SQLite schema enforcing transactional seat limits and one-active-booking guards against race conditions.</li>
-                    <li>Redis caching paired with Celery + Beat for daily reminders, monthly HTML reports, and CSV exports.</li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-
-            <!-- 05 -->
-            <article class="case-card" tabindex="-1" data-project-index="4" id="case-05">
-              <div class="case-top">
-                <p class="case-meta">Backend · Hybrid search</p>
-                <div class="case-links">
-                  <a href="https://github.com/JaiiMukundh/routesentinel-freighttiger" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                </div>
-              </div>
-              <h3 class="case-title">RouteSentinel</h3>
-              <p class="case-summary">
-                I built RouteSentinel to flag expensive freight routes. It finds similar routes for comparison and checks each generated explanation against the original numbers.
-              </p>
-              <dl class="case-kpis">
-                <div><dt>Hybrid MRR</dt><dd>1.0</dd></div>
-                <div><dt>Red-team pass</dt><dd>9 / 9</dd></div>
-                <div><dt>Passing tests</dt><dd>100</dd></div>
-              </dl>
-              <details class="case-details">
-                <summary class="case-toggle">Architecture &amp; verification</summary>
-                <div class="case-details-body">
-                  <ul>
-                    <li>Computes pooled cost-per-tonne-km anomalies across a CLI, FastAPI OpenAPI service, and Jinja2 inline-SVG dashboard.</li>
-                    <li>Fuses BM25 lexical and bge-small dense rankings with Reciprocal Rank Fusion (1.0 hybrid MRR) and SQLite persistence.</li>
-                    <li>Deterministic detection owns verdicts and numbers; 5 evidence gates verify LLM explanations (13/13 checks, 9/9 red-team across 3 runs).</li>
-                  </ul>
-                </div>
-              </details>
-            </article>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 02: EXPERIENCE -->
-    <section class="section exp-section" id="experience" tabindex="-1" aria-labelledby="exp-heading">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="section-num">02 / India</p>
-          <h2 class="section-title" id="exp-heading" data-kinetic data-vel-type>Experience</h2>
-        </header>
-
-        <div class="exp-list" data-stagger>
-          <article class="exp-row">
-            <div class="exp-meta">
-              <p class="exp-period">May – Jul 2026 · Bengaluru</p>
-              <h3>FORMCEPT</h3>
-              <p class="exp-company">Deep learning &amp; LLM engineering intern</p>
-            </div>
-            <div class="exp-detail">
-              <ul>
-                <li>I implemented convolution, LSTMs and multi-head attention in PyTorch, then built a MicroGPT training loop.</li>
-                <li>I fine-tuned and quantized small language models to extract events from supply chain news. Our paper was accepted at IEEE AIEI 2027.</li>
-              </ul>
-              <p class="exp-stack">PyTorch · LoRA / QLoRA · Quantization · Outlines · Transformers</p>
-            </div>
-          </article>
-
-          <article class="exp-row">
-            <div class="exp-meta">
-              <p class="exp-period">Oct 2024 – Oct 2025 · Manipal</p>
-              <h3>Manipal Information Security Team</h3>
-              <p class="exp-company">Backend &amp; web, working committee</p>
-            </div>
-            <div class="exp-detail">
-              <ul>
-                <li>Wrote Flask REST routes and SQLAlchemy workflows for internal hospital modules, enforcing role-based access rules and request validation.</li>
-                <li>Collaborated in code reviews, debugging, and schema audits aimed at mitigating SQL injection risks.</li>
-              </ul>
-              <p class="exp-stack">Python · Flask · REST APIs · SQLAlchemy · SQL Security</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03: RESEARCH -->
+    <!-- 01: RESEARCH -->
     <section class="section pub-section" id="publication" tabindex="-1" aria-labelledby="pub-heading">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-num">03 · Research · Accepted at IEEE AIEI 2027</p>
-          <h2 class="pub-title" id="pub-heading" data-kinetic>
-            Building Resource-Efficient Structured Event Extraction Systems with Small Language Models
+          <p class="section-num">01 · Research</p>
+          <p class="acceptance">Accepted at <strong>IEEE AIEI 2027</strong></p>
+          <h2 class="pub-title" id="pub-heading">
+            Building <span>Resource-Efficient</span> Structured Event Extraction Systems with <em>Small <span>Language Models</span></em>
           </h2>
-          <p class="pub-authors">Jaii Mukundh A, Anuj Kumar, Suresh Srinivasan · FORMCEPT Technologies &amp; Solutions · Bangalore · 21–23 Jan 2027</p>
+          <p class="pub-authors">
+            <span class="pub-authors-names"><strong>Jaii Mukundh A</strong>, Anuj Kumar, Suresh Srinivasan</span>
+          </p>
+          <div class="cover-actions">
+            <a href="paper.pdf" target="_blank" rel="noopener noreferrer">Full PDF ↗</a>
+            <button type="button" id="inspect-results" aria-controls="paper-lab" aria-expanded="false">Methods &amp; results →</button>
+          </div>
         </header>
-
         <div class="pub-grid">
-          <div class="pub-lab">
+          <div class="pub-lab" id="paper-lab">
+            <button type="button" id="back-cover">← Paper overview</button>
+            <aside class="research-facts">
+            <p class="pub-authors">
+              <span class="pub-authors-affil">FORMCEPT · Bengaluru</span>
+              <span class="pub-authors-venue">IEEE AIEI 2027 · Jan 21–23</span>
+            </p>
+            </aside>
             <div class="lab-tabs" role="group" aria-label="Research view">
               <button type="button" class="app-btn" data-paper-tab="arch" aria-pressed="true">Pipeline</button>
               <button type="button" class="app-btn" data-paper-tab="table" aria-pressed="false">Benchmarks (Table III)</button>
@@ -462,7 +195,7 @@
             </div>
           </div>
 
-          <figure class="pub-figure" id="paper-stage" aria-label="Research paper folio reader">
+          <figure class="pub-figure" id="paper-stage" aria-label="Research paper reader">
             <div class="paper-chapters" id="paper-chapters" role="group" aria-label="Jump to paper page">
               <button type="button" aria-pressed="true">01</button>
               <button type="button" aria-pressed="false">02</button>
@@ -473,7 +206,7 @@
               <button type="button" aria-pressed="false">07</button>
             </div>
             <div class="publication-sheet">
-              <img id="publication-page" src="paper-pages/page-1.webp" width="1160" height="1500" loading="lazy" decoding="async" alt="Research paper, page 1 of 7: Abstract and Introduction" />
+              <img id="publication-page" src="paper-pages/page-1.webp" width="1160" height="1500" loading="eager" decoding="async" alt="Research paper, page 1 of 7: Abstract and Introduction" />
             </div>
             <figcaption class="publication-toolbar">
               <div class="publication-controls" hidden>
@@ -482,7 +215,7 @@
                 <button type="button" id="publication-next" aria-label="Next paper page">→</button>
               </div>
               <div class="publication-tools">
-                <button type="button" id="paper-zoom-btn">Inspect ⤢</button>
+                <button type="button" id="paper-zoom-btn" aria-label="Open full-screen paper reader">Enlarge ⤢</button>
                 <a href="paper.pdf" target="_blank" rel="noopener noreferrer">PDF ↗</a>
               </div>
             </figcaption>
@@ -502,20 +235,189 @@
     </section>
 
 
+    <!-- 02: SELECTED WORK -->
+    <section class="section work-section" id="work" tabindex="-1" aria-labelledby="work-heading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num">02 · Projects</p>
+          <h2 class="section-title" id="work-heading" data-kinetic data-vel-type>Selected work</h2>
+        </header>
+
+        <div class="project-switch">
+          <nav class="project-index" aria-label="Choose a project">
+          <a href="#case-01" data-atlas-select="0" aria-current="true"><span>01</span>Event extraction</a>
+          <a href="#case-02" data-atlas-select="1"><span>02</span>MLPlatform</a>
+          <a href="#case-03" data-atlas-select="2"><span>03</span>Exam booking</a>
+          <a href="#case-04" data-atlas-select="3"><span>04</span>RouteSentinel</a>
+          </nav>
+          <div class="project-arrows">
+            <button type="button" aria-label="Previous project" class="project-back" hidden>←</button>
+            <button type="button" aria-label="Next project" class="project-forward" hidden>→</button>
+          </div>
+        </div>
+        <div class="work-list">
+
+          <div class="case-stack" id="case-grid">
+            <!-- 01 -->
+            <article class="case-card" tabindex="-1" data-project-index="0" id="case-01">
+              <div class="case-top">
+                <p class="case-meta">Language models · Research</p>
+                <div class="case-links">
+                  <a href="https://github.com/formcept/whiteboard/tree/master/deep-learning/event-extraction" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a href="paper.pdf" target="_blank" rel="noopener noreferrer">Paper PDF ↗</a>
+                </div>
+              </div>
+              <h3 class="case-title">Supply-chain event extraction</h3>
+              <p class="case-summary">
+                I trained Qwen to pull supply-chain disruptions from news reports.
+              </p>
+              <dl class="case-kpis">
+                <div><dt>Schema-valid JSON</dt><dd>100%</dd></div>
+                <div><dt>Overall F1</dt><dd>83.71%</dd></div>
+                <div><dt>Cost vs 70B (20% events)</dt><dd>~17×</dd></div>
+              </dl>
+              <details class="case-details">
+                <summary class="case-toggle">Architecture, benchmarks &amp; limits</summary>
+                <div class="case-details-body">
+                  <ul>
+                    <li>LoRA updates 18.46M parameters (1.2% of Qwen2.5-1.5B) and merges back into the base model, using 3.40 GB VRAM on one 16 GB NVIDIA T4 and &le; 4.01 GiB RAM on bfloat16 CPU.</li>
+                    <li>On 30 manually annotated documents, overall F1 rose from 46.81% to 83.71% (82.61% &plusmn; 1.60% across three seeds), Top-Level F1 reached 89.78%, and Argument-Level F1 reached 80.04%.</li>
+                    <li>DistilBERT triage runs in 8.17 ms/chunk (94.74% F1, 100% recall). Generalization is bounded by the 30-document test split and six overlaps in an archived Qwen split.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <!-- 02 -->
+            <article class="case-card" tabindex="-1" data-project-index="1" id="case-02">
+              <div class="case-top">
+                <p class="case-meta">Cloud infrastructure · MLOps</p>
+                <div class="case-links">
+                  <a href="https://github.com/JaiiMukundh/mlplatform" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+              <h3 class="case-title">MLPlatform</h3>
+              <p class="case-summary">
+                I took a credit-risk pod offline on Azure Kubernetes. Every prediction still came through.
+              </p>
+              <dl class="case-kpis">
+                <div><dt>Drift ROC-AUC</dt><dd>0.671 → 0.835</dd></div>
+                <div><dt>Pod recovery · 0 drops</dt><dd>~10 s</dd></div>
+                <div><dt>HPA at 60 req/s</dt><dd>2 → 6 pods</dd></div>
+              </dl>
+              <details class="case-details">
+                <summary class="case-toggle">Architecture &amp; resilience drills</summary>
+                <div class="case-details-body">
+                  <ul>
+                    <li>Provisioned via Terraform and deployed through GitHub Actions OIDC CI/CD with asynchronous PostgreSQL prediction logging.</li>
+                    <li>Kubernetes replaced a deleted pod in ~10 seconds with zero failed probes; HPA scaled 2 to 6 replicas at 60 req/s with zero errors.</li>
+                    <li>Consecutive PSI/KS alerts triggered retraining and promoted a replacement model through an evaluation gate (0.6714 → 0.8349 ROC-AUC).</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <!-- 03 -->
+            <article class="case-card" tabindex="-1" data-project-index="2" id="case-03">
+              <div class="case-top">
+                <p class="case-meta">Full-stack web <span class="case-status">(in progress)</span></p>
+              </div>
+              <h3 class="case-title">Exam booking portal</h3>
+              <p class="case-summary">
+                Two students, one seat. A single SQLite transaction prevents a double booking.
+              </p>
+              <dl class="case-kpis">
+                <div><dt>REST endpoints</dt><dd>47</dd></div>
+                <div><dt>SQLite tables</dt><dd>10</dd></div>
+                <div><dt>Account roles</dt><dd>3</dd></div>
+              </dl>
+              <details class="case-details">
+                <summary class="case-toggle">Architecture &amp; workflow</summary>
+                <div class="case-details-body">
+                  <ul>
+                    <li>47 Flask REST API endpoints with JWT Bearer-token RBAC and a Vue 3 + Bootstrap 5 frontend.</li>
+                    <li>10-table normalized SQLite schema enforcing transactional seat limits and one-active-booking guards against race conditions.</li>
+                    <li>Redis caching paired with Celery + Beat for daily reminders, monthly HTML reports, and CSV exports.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <!-- 04 -->
+            <article class="case-card" tabindex="-1" data-project-index="3" id="case-04">
+              <div class="case-top">
+                <p class="case-meta">Backend · Hybrid search</p>
+                <div class="case-links">
+                  <a href="https://github.com/JaiiMukundh/routesentinel-freighttiger" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+              </div>
+              <h3 class="case-title">RouteSentinel</h3>
+              <p class="case-summary">
+                RouteSentinel flags costly freight routes and checks each explanation against the invoice.
+              </p>
+              <dl class="case-kpis">
+                <div><dt>Hybrid MRR</dt><dd>1.0</dd></div>
+                <div><dt>Red-team pass</dt><dd>9 / 9</dd></div>
+                <div><dt>Passing tests</dt><dd>100</dd></div>
+              </dl>
+              <details class="case-details">
+                <summary class="case-toggle">Architecture &amp; verification</summary>
+                <div class="case-details-body">
+                  <ul>
+                    <li>Computes pooled cost-per-tonne-km anomalies across a CLI, FastAPI OpenAPI service, and Jinja2 inline-SVG dashboard.</li>
+                    <li>Fuses BM25 lexical and bge-small dense rankings with Reciprocal Rank Fusion (1.0 hybrid MRR) and SQLite persistence.</li>
+                    <li>Deterministic detection owns verdicts and numbers; 5 evidence gates verify LLM explanations (13/13 checks, 9/9 red-team across 3 runs).</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 03: EXPERIENCE -->
+    <section class="section exp-section" id="experience" tabindex="-1" aria-labelledby="exp-heading">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="section-num">03 · Bengaluru</p>
+          <h2 class="section-title" id="exp-heading" data-kinetic data-vel-type>Experience</h2>
+        </header>
+
+        <div class="exp-list" data-stagger>
+          <article class="exp-row">
+            <div class="exp-meta">
+              <p class="exp-period">May – Jul 2026 · Bengaluru</p>
+              <h3>FORMCEPT</h3>
+              <p class="exp-company">Deep learning &amp; LLM engineering intern</p>
+            </div>
+            <div class="exp-detail">
+              <ul>
+                <li>I built a MicroGPT training loop in PyTorch.</li>
+                <li>My work on extracting events from supply-chain news led to our paper at IEEE AIEI 2027.</li>
+              </ul>
+              <p class="exp-stack">PyTorch · LoRA / QLoRA · Quantization · Outlines · Transformers</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
     <!-- 04: ABOUT & STACK -->
     <section class="section about-section" id="about" tabindex="-1" aria-labelledby="about-heading">
       <div class="wrap">
         <header class="section-head">
-          <p class="section-num">04 / About</p>
+          <p class="section-num">04 · Profile</p>
           <h2 class="section-title" id="about-heading" data-kinetic data-vel-type>Education &amp; tools</h2>
         </header>
 
         <div class="about-grid" data-stagger>
           <div class="about-text">
             <p class="about-lead">I study computer science at MIT Manipal and data science at IIT Madras.</p>
-            <p>
-              At MIST, I wrote Flask routes and database queries for hospital software. At FORMCEPT, I built tests to see which details a small language model could reliably pick out of news reports.
-            </p>
+
             <div class="resume-rows" aria-label="Download résumés">
               <a href="resume.pdf" target="_blank" rel="noopener noreferrer">
                 <span>Software &amp; Cloud Engineering Résumé</span>
@@ -533,7 +435,7 @@
               <p class="edu-years">Jul 2024 – Jul 2028</p>
               <h3>B.Tech, Computer Science &amp; Engineering</h3>
               <p class="edu-school">Manipal Institute of Technology (MIT) · CGPA 8.35 / 10.0</p>
-              <p class="edu-courses">DSA · Operating Systems · Database Systems (A) · Linear Algebra (A+) · Calculus (A) · AI</p>
+              <p class="edu-courses">DSA · OS · Databases (A) · Linear Algebra (A+) · Calculus (A) · AI</p>
             </article>
             <article class="edu-card">
               <p class="edu-years">Jul 2024 – Aug 2028</p>
@@ -544,7 +446,8 @@
           </div>
         </div>
 
-        <div class="toolkit-block" id="toolkit">
+        <button type="button" class="tools-toggle" aria-expanded="false" aria-controls="toolkit">Tools by project ↗</button>
+        <div class="toolkit-block" id="toolkit" hidden>
           <div class="toolkit-head">
             <h3>Tools by project</h3>
             <div class="toolkit-filters" id="toolkit-filters" role="group" aria-label="Filter technologies by system">
@@ -552,7 +455,6 @@
               <button type="button" class="tk-btn" data-filter="ee" aria-pressed="false">Event extraction</button>
               <button type="button" class="tk-btn" data-filter="mlp" aria-pressed="false">MLPlatform</button>
               <button type="button" class="tk-btn" data-filter="rs" aria-pressed="false">RouteSentinel</button>
-              <button type="button" class="tk-btn" data-filter="hs" aria-pressed="false">Market sentiment</button>
               <button type="button" class="tk-btn" data-filter="exam" aria-pressed="false">Exam portal</button>
             </div>
           </div>
@@ -562,10 +464,6 @@
             <div class="tk-row" data-tech-systems="ee">
               <span class="tk-name">PyTorch, Transformers, LoRA, Outlines</span>
               <span class="tk-where">Extracting events from news</span>
-            </div>
-            <div class="tk-row" data-tech-systems="hs">
-              <span class="tk-name">Python, PLS regression, bootstrap intervals</span>
-              <span class="tk-where">Testing sentiment forecasts</span>
             </div>
             <div class="tk-row" data-tech-systems="mlp rs">
               <span class="tk-name">FastAPI</span>
@@ -602,7 +500,7 @@
       <div class="wrap contact-wrap">
         <div class="contact-grid">
           <div class="contact-main">
-            <p class="section-num">05 / Contact</p>
+            <p class="section-num">05 · Contact</p>
             <h2 class="contact-title" id="contact-heading" data-kinetic>Say hello.</h2>
             <p class="contact-lede">
               I’m open to internships in backend engineering, cloud infrastructure, and applied machine learning.
@@ -653,6 +551,6 @@
       document.head.append(assets);
     }
   </script>
-  <script src="harbor.bundle.js" defer></script>
+  <script src="harbor.bundle.js?v=20261219a" defer></script>
 </body>
 </html>

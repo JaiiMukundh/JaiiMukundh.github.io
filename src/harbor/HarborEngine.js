@@ -11,6 +11,8 @@ import {
 import { createEnvironment } from './env.js';
 import { createPostPipeline } from './post.js';
 import { createPerfGovernor } from './perf.js';
+import { createPilotLaunch } from './pilotLaunch.js';
+import { createQuayFittings } from './quayFittings.js';
 import { createShip } from './ship.js';
 import { createContainerSystem } from './containers.js';
 import { createOceanSystem, sampleGerstnerHeight } from './sea.js';
@@ -26,7 +28,7 @@ export function mountHarborEngine() {
 
   const gl = canvas.getContext('webgl2', {
     antialias: false,
-    powerPreference: 'default',
+    powerPreference: 'high-performance',
   });
   if (!gl) {
     hero.dataset.webglStatus = 'fallback';
@@ -37,17 +39,18 @@ export function mountHarborEngine() {
   const software=debug && /swiftshader|llvmpipe|software/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL));
   const perf = createPerfGovernor(software);
   const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: false });
-  renderer.setClearColor(0x8da0b8, 1);
+  renderer.setClearColor(0x8fa6c8, 1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.setPixelRatio(perf.maxDpr());
 
   const scene = new T.Scene();
-  scene.fog = new T.FogExp2(0x9fb0c4, 0.024);
+  scene.fog = new T.FogExp2(0xa2b6d4, 0.024);
 
-  const camera = new T.PerspectiveCamera(36, 1, 0.15, 220);
+  const camera = new T.PerspectiveCamera(36, 1, 0.15, 340);
 
-  const manager = new T.LoadingManager();
+  let needsRender = true;
+  const manager = new T.LoadingManager(() => { needsRender = true; });
   if (location.protocol === 'file:') {
     manager.setURLModifier(url => window.portfolioAssets?.[url] || url);
   }
@@ -65,29 +68,38 @@ export function mountHarborEngine() {
   ocean.uniforms.uSkyEquirect.value = envState.equirect;
   scene.add(ocean.mesh, ocean.spray);
 
-  const hemi = new T.HemisphereLight(0xd7e3f0, 0x28394e, 1.25);
+  const hemi = new T.HemisphereLight(0xdbe8f8, 0x1b2c4a, 1.25);
   scene.add(hemi);
 
   const sun = new T.DirectionalLight(0xeef4fb, 2.1);
   sun.position.set(-10, 14, -8);
   sun.castShadow = true;
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 48 });
-  sun.shadow.mapSize.set(perf.tier === 'low' ? 1024 : 2048, perf.tier === 'low' ? 1024 : 2048);
-  sun.shadow.normalBias = 0.015;
-  sun.shadow.bias = -0.0003;
+  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 8, bottom: -8, near: 1, far: 48 });
+  const shadowSize = perf.tier === 'low' ? 1024 : software ? 2048 : 4096;
+  sun.shadow.mapSize.setScalar(Math.min(shadowSize, renderer.capabilities.maxTextureSize));
+  sun.shadow.normalBias = 0.006;
+  sun.shadow.bias = -0.00014;
   scene.add(sun, sun.target);
 
   const ship = createShip(hullTex);
-  scene.add(ship.group);
+  const pilot = createPilotLaunch();
+  scene.add(ship.group, pilot.group, createQuayFittings());
 
   const containers = createContainerSystem(containerAtlas);
-  scene.add(containers.mesh);
-  const enterContainer=containerEntry(scene,containers);
+  scene.add(containers.mesh, containers.reflection);
+  const enterContainer=containerEntry(scene, texLoader);
+  // The interior camera layer shares the exterior lights. Removing lights
+  // from the scene would force a new shader variant during the move.
+  const exterior=0,interior=2;
 
   const term = createTerminal(quayTex);
   scene.add(term.group);
 
   const sunrise = blueHour(scene,ship.group,ocean);
+  // Only a subset of geometry is reflected, lit by the same sun and fill.
+  scene.traverse(object => {
+    if (object.isLight) {object.layers.enable(1);object.layers.enable(interior)}
+  });
   const post = createPostPipeline(renderer, Math.max(2, host.clientWidth), Math.max(2, host.clientHeight));
   const scenarioCtrl = createScenarioController({
     scene,
@@ -96,36 +108,37 @@ export function mountHarborEngine() {
     seaUniforms: ocean.uniforms,
   });
 
-  // Camera offsets are ship-relative. The bow can turn on a different
-  // schedule from the camera without crossing its near plane.
+  // Keep the coast behind the vessel across the whole crossing. A high
+  // three-quarter view shows the last strip of water until the lines settle.
   const cameraPath=new T.CatmullRomCurve3([
-    new T.Vector3(7.2,2.55,10.5),
-    new T.Vector3(8.7,1.66,5.1),
-    new T.Vector3(3.5,3.2,4.95),
-    new T.Vector3(-2.8,5.6,6.5),
-    new T.Vector3(-6.4,5.8,9.2),
-    new T.Vector3(-5.9,4.45,10.9)
+    new T.Vector3(5.85,3.55,14.45),
+    new T.Vector3(6.1,3.22,13.3),
+    new T.Vector3(5.9,3.85,12.7),
+    new T.Vector3(4.6,5.4,12.1),
+    new T.Vector3(3.1,6.4,11.25),
+    new T.Vector3(3.4,4.55,11.55)
   ]);
   const gazePath=new T.CatmullRomCurve3([
-    new T.Vector3(.95,1.69,-.2),
-    new T.Vector3(2.4,.96,0),
-    new T.Vector3(1.2,1.15,0),
-    new T.Vector3(-.85,1.08,-.3),
-    new T.Vector3(-.85,.72,-.55),
-    new T.Vector3(0,.38,-.32)
+    new T.Vector3(0,1.05,0),
+    new T.Vector3(.15,1.1,0),
+    new T.Vector3(.31,1.22,-.16),
+    new T.Vector3(.42,1.34,-.36),
+    new T.Vector3(.35,1.3,-.42),
+    new T.Vector3(.28,1.37,0)
   ]);
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let travel = 0;
   let visible = true;
   let paused = false;
-  let needsRender = true;
   let aspect = Math.max(0.4, (host.clientWidth || 1440) / (host.clientHeight || 900));
-  let scenarioStart = -5000;
+
+  let lastS=-1,lastD=-1,lastShadow=-Infinity,lastReflection=-Infinity;
+  let reflectionS=-1, reflectionDive=-1;
   let lastWallMs = performance.now();
   let clockOffset = 0;
 
-  const animateCargo=cargoIndex(hero,scene,camera,containers,()=>{needsRender=true});
+  cargoIndex(hero);
   const pointer = new T.Vector2();
   const smoothPointer = new T.Vector2();
   const toggleBtn = hero.querySelector('.freeze');
@@ -154,10 +167,13 @@ export function mountHarborEngine() {
     const w = Math.max(2, host.clientWidth);
     const h = Math.max(2, host.clientHeight);
     aspect = w / h;
-    const dpr = Math.min(perf.maxDpr(), Math.sqrt(2304000 / (w*h)));
+    const pixels=software?1100000:perf.tier==='high'?4608000:perf.tier==='medium'?2073600:1100000;
+    const dpr = Math.min(perf.maxDpr(), Math.sqrt(pixels / (w*h)));
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
-    post.setSize(w * dpr, h * dpr);
+    post.setSize(w * dpr, h * dpr, perf.tier);
+    ocean.resizeReflection(w * dpr, h * dpr);
+    lastReflection=-Infinity;
     ocean.sprayUniforms.uPixelRatio.value = dpr;
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
@@ -177,61 +193,73 @@ export function mountHarborEngine() {
   port.addEventListener('scenario', () => {
     const idx = Number(port.dataset.example || 0);
     if (paused && toggleBtn) toggleBtn.click();
-    scenarioStart = clockOffset;
+
     needsRender = true;
-    scenarioCtrl.transitionTo(idx, reduced.matches || window.innerHeight <= 520);
+    scenarioCtrl.transitionTo(idx, reduced.matches);
   });
 
   const tmpCam = new T.Vector3();
   const tmpTarget = new T.Vector3();
-  const tmpHook = new T.Vector3();
+
   const sunFollow = new T.Vector3();
+  const keyDirection = new T.Vector3();
+  const dawnDirection = new T.Vector3(-0.767, 0.23, -0.59).normalize();
+  const dawnColor = new T.Color(0xffc48e);
+  const centerPointer = new T.Vector2();
+
 
   function tick(nowMs) {
-    const rawDtMs = Math.min(160, Math.max(0, nowMs - lastWallMs));
+    const rawDtMs = Math.min(80, Math.max(0, nowMs - lastWallMs));
     lastWallMs = nowMs;
-    if (!visible || document.hidden || canvas.hidden) return;
+    if (!visible || document.hidden || canvas.hidden || hero.dataset.stageOccluded === '1') return;
+    const progress = Number(hero.dataset.dive||0);
     if ((paused || reduced.matches) && !needsRender) return;
     needsRender = false;
-    if (!paused && !reduced.matches) clockOffset += rawDtMs * 0.001;
+    if (!paused && !reduced.matches) clockOffset += Math.min(50,rawDtMs) * 0.001;
 
-    perf.sample(rawDtMs, (newTier) => {
+    if (software || travel > 0.2) perf.sample(rawDtMs, (newTier) => {
       resize();
-      sun.shadow.mapSize.set(newTier === 'low' ? 1024 : 2048, newTier === 'low' ? 1024 : 2048);
-      if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
+      if(newTier==='low'){
+        sun.shadow.mapSize.set(1024,1024);
+        if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+        lastShadow=-Infinity;
+      }
     });
 
-    const fixed = reduced.matches || window.innerHeight <= 520;
+    const fixed = reduced.matches;
     const s = fixed ? 0.78 : Math.max(0, Math.min(1, travel));
-    const sSmooth = s * s * (3 - 2 * s);
-    const seconds = fixed ? 0 : clockOffset + sSmooth * 2.2;
+    const seconds = fixed ? 0 : clockOffset;
 
     const st = scenarioCtrl.state;
-    const dock = st.dock;
-    const loading = st.loading;
+    const dive=fixed?0:progress;
+    const dock=T.MathUtils.lerp(st.dock,1,T.MathUtils.smootherstep(dive,0,.095));
     const activeIdx = scenarioCtrl.activeIndex;
 
     const lerpAlpha = 1 - Math.exp(-0.006 * rawDtMs);
-    smoothPointer.lerp(fixed ? new T.Vector2() : pointer, lerpAlpha);
+    smoothPointer.lerp(fixed ? centerPointer : pointer, lerpAlpha);
 
     const mobile = aspect < 0.86;
-    const dockZ = 0.08;
-    const openSeaZ = mobile ? 13.4 : 12.4;
-    const berthLerp = T.MathUtils.smoothstep(sSmooth, 0.0, 0.78);
-    const vz = openSeaZ + (2.4 - dock * (2.4 - dockZ) - openSeaZ) * berthLerp;
-    // Dynamic curved approach keeping whole vessel centered cleanly at frame 0 while banking into berth
-    const vx = -1.6 * Math.pow(1 - berthLerp, 1.45);
-    const heading = -0.22 * Math.pow(1 - berthLerp, 1.3) + Math.sin(berthLerp * Math.PI) * 0.48;
+    // Straighten offshore before translating laterally. This keeps even
+    // the forward shoulder outside the fenders during the heading change.
+    const approach=Math.min(1,s/.73);
+    const run=approach*(1+approach-approach*approach);
+    const rem=1-run;
+    const vx=-13*rem**3-25.5*rem**2*run-12*rem*run**2;
+    const outerZ=8.4*rem**3+14.55*rem**2*run+5.4*rem*run**2+1.8*run**3;
+    const dx=4.5*rem**2+9*rem*run+4*run**2;
+    const heading=Math.atan2(3.55*rem**2+6.1*rem*run,dx);
+    const berthLerp=T.MathUtils.smootherstep(s,.694,1);
+    const vz=T.MathUtils.lerp(outerZ,T.MathUtils.lerp(1.8,.105,dock),berthLerp);
 
-    const chop = 1.0 - 0.50 * berthLerp;
+    const chop=1-.66*T.MathUtils.smoothstep(s,.16,.92);
     const hBow = sampleGerstnerHeight(vx + Math.cos(heading) * 4.2, vz - Math.sin(heading) * 4.2, seconds, chop);
     const hStern = sampleGerstnerHeight(vx - Math.cos(heading) * 4.2, vz + Math.sin(heading) * 4.2, seconds, chop);
     const hPort = sampleGerstnerHeight(vx - Math.sin(heading) * 0.85, vz - Math.cos(heading) * 0.85, seconds, chop);
     const hStbd = sampleGerstnerHeight(vx + Math.sin(heading) * 0.85, vz + Math.cos(heading) * 0.85, seconds, chop);
 
     const heave = (hBow + hStern + hPort + hStbd) * 0.25;
-    const surgeBowLift = Math.sin(berthLerp * Math.PI) * 0.032;
-    const turnBank = -Math.sin(berthLerp * Math.PI) * 0.075;
+    const surgeBowLift = Math.sin(run * Math.PI) * 0.018;
+    const turnBank = -Math.sin(run * Math.PI) * 0.036;
     const pitch = Math.atan2(hBow - hStern, 8.4) * 0.85 + surgeBowLift;
     const roll = Math.atan2(hPort - hStbd, 1.7) * 0.70 + turnBank;
 
@@ -239,8 +267,10 @@ export function mountHarborEngine() {
     ship.group.rotation.set(roll, heading, pitch);
     ship.group.updateMatrixWorld(true);
 
-    const vesselSpeed = Math.max(st.speedBias, (1.0 - 0.88 * berthLerp) * 1.15);
+    const vesselSpeed=T.MathUtils.lerp(1.05,st.speedBias,T.MathUtils.smootherstep(s,.28,.74));
     ship.update(seconds, vesselSpeed);
+    pilot.update(seconds, s, vx, vz, heading, chop);
+    ocean.uniforms.uPilot.value.set(pilot.group.position.x, pilot.group.position.z);
 
     ocean.uniforms.uTime.value = seconds;
     ocean.uniforms.uChop.value = chop;
@@ -250,69 +280,70 @@ export function mountHarborEngine() {
     ocean.sprayUniforms.uTime.value = seconds;
     ocean.sprayUniforms.uSpeed.value = vesselSpeed;
 
-    const rawElapsed = Math.max(0, clockOffset - scenarioStart);
-    const cycle = fixed ? 0.34 : ((rawElapsed + 1.5) % 6.5) / 6.5;
-    const cranePickActive = activeIdx === 2 && sSmooth > 0.65 && cycle >= 0.14;
-    const termState = term.update(seconds, loading, activeIdx, cycle, cranePickActive);
+    const entryPose=term.update(seconds,activeIdx,ship.group.matrixWorld,dive);
+    containers.updateShipContainers(ship.group.matrixWorld);
 
-    containers.updateShipContainers(ship.group.matrixWorld, termState.liftedContainerMat);
+    const shot=s+.11*Math.sin(s*Math.PI);
+    cameraPath.getPoint(shot,tmpCam);
+    gazePath.getPoint(shot,tmpTarget);
+    const opening=1-T.MathUtils.smootherstep(s,0,.34);
+    tmpTarget.y+=opening*(mobile?2.28:2.02);
+    // Fit both ends of the hull on portrait and square screens.
+    const compact=1-T.MathUtils.smoothstep(aspect,.55,1.45);
+    tmpCam.z+=compact*(10.15-1.55*opening);
 
-    cameraPath.getPoint(s,tmpCam);
-    gazePath.getPoint(s,tmpTarget);
-    const orbit=Math.sin(Math.PI*s);
-    if(mobile){
-      tmpCam.z+=8.1-4.6*orbit;
-      tmpCam.y+=.9;
-      tmpTarget.y+=.44-1.8*s;
-      tmpTarget.x-=.1;
-    }
+    tmpCam.y+=compact*.78;
+    tmpTarget.y+=compact*(.74-1.23*s);
+
     tmpCam.add(ship.group.position);
     tmpTarget.add(ship.group.position);
 
     tmpCam.x += smoothPointer.x * (mobile ? 0.35 : 0.75);
     tmpCam.y -= smoothPointer.y * 0.32;
 
-    const hookTrack = fixed
-      ? 0
-      : T.MathUtils.smoothstep(sSmooth, 0.70, 0.88) * loading *
-        T.MathUtils.smoothstep(cycle, 0, 0.28) * (1 - T.MathUtils.smoothstep(cycle, 0.76, 1.0));
-    if (hookTrack > 0.001) {
-      tmpHook.copy(termState.spreaderWorldPos);
-      tmpHook.y -= mobile ? 1.0 : 0.5;
-      tmpTarget.lerp(tmpHook, hookTrack * 0.72);
-      const orbitCam = tmpHook.clone().add(new T.Vector3(Math.sin(0.5 + cycle * 0.8) * 3.8, 1.85, Math.cos(0.5 + cycle * 0.8) * 3.8));
-      tmpCam.lerp(orbitCam, hookTrack * 0.68);
-    }
-
-    const flyMid = Math.sin(Math.PI * Math.min(1, s * 1.15));
-    const divePeak = Math.sin(Math.PI * T.MathUtils.clamp((s - 0.22) / 0.46, 0, 1));
-    const baseFov = mobile ? Math.min(62, 42 / Math.max(0.56, aspect * 0.86)) : 36;
-    camera.fov = baseFov + divePeak * 13 + flyMid * 4 - T.MathUtils.smoothstep(s, 0.85, 1.0) * 6;
+    camera.fov=36+compact*26+3*Math.sin(Math.PI*s)**2;
     camera.updateProjectionMatrix();
     camera.position.copy(tmpCam);
     camera.lookAt(tmpTarget);
-    camera.rotateZ(0.105 * Math.sin(2.2 * Math.PI * s) * Math.max(flyMid, divePeak));
 
+    const dusk = sunrise(seconds, s, st);
+    term.updateCity(seconds, dusk);
     sunFollow.set(vx * (1 - berthLerp), 0.6, vz * (1 - berthLerp) - 1.2 * berthLerp);
     sun.target.position.copy(sunFollow);
-    sun.position.copy(sunFollow).addScaledVector(ocean.uniforms.uSunDir.value, 20);
+    keyDirection.copy(ocean.uniforms.uSunDir.value).lerp(dawnDirection, dusk).normalize();
+    sun.position.copy(sunFollow).addScaledVector(keyDirection, 20);
+    sun.color.copy(ocean.uniforms.uSunColor.value).lerp(dawnColor, dusk);
+    sun.intensity = st.sunIntensity * (1 - .25 * dusk);
+    hemi.intensity = st.hemiIntensity * (1 - 0.50 * dusk);
+    const inside = enterContainer(camera,tmpTarget,dive,entryPose);
+    // The liner fills the frustum once the camera crosses the doors.
+    // Cull the complete port and sea together during this close-up.
+    const outside = !inside;
+    camera.layers.set(outside?exterior:interior);
+    // Frame the ship and quay tightly for crisp shadows. At a standstill
+    // the directional shadow only needs updating at half the display rate.
+    const shadowDue=nowMs-lastShadow>=31||Math.abs(s-lastS)>.038||Math.abs(dive-lastD)>.031;
+    renderer.shadowMap.autoUpdate=false;
+    const updateShadow=outside&&shadowDue;
+    if(updateShadow){lastShadow=nowMs;lastS=s;lastD=dive}
+    const usePlanar=!software && perf.tier!=='low' && dive<.29;
+    ocean.uniforms.uUsePlanar.value=usePlanar?1-T.MathUtils.smoothstep(dive,.15,.29):0;
+    if (usePlanar && (nowMs-lastReflection>=31 || Math.abs(s-reflectionS)>.025 ||
+        Math.abs(dive-reflectionDive)>.025)) {
+      ocean.renderPlanarReflection(renderer, scene, camera);
+      lastReflection=nowMs;
+      reflectionS=s;
+      reflectionDive=dive;
+    }
 
-    const dusk = sunrise(seconds,s,st);
-    ocean.uniforms.uDusk.value=dusk;
-    sun.intensity=st.sunIntensity*(1-.62*dusk);
-    hemi.intensity=st.hemiIntensity*(1-.76*dusk);
-    animateCargo(rawDtMs,fixed||paused);
-    enterContainer(camera,tmpTarget,fixed?0:Number(hero.dataset.dive||0));
-    const usePlanar = perf.tier === 'high' && Number(hero.dataset.dive||0)<.2;
-    ocean.uniforms.uUsePlanar.value = usePlanar ? 1.0 : 0.0;
-    if (usePlanar) ocean.renderPlanarReflection(renderer, scene, camera);
-
-    post.render(scene, camera, perf.tier, seconds, st.bloomStrength, flyMid * 0.35);
+    renderer.shadowMap.needsUpdate=updateShadow;
+    post.render(scene, camera, perf.tier, seconds, st.bloomStrength, 0);
   }
 
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     hero.querySelector('.cargo-toggle').hidden=true;
+    if (toggleBtn) toggleBtn.hidden = true;
     canvas.hidden = true;
     hero.dataset.webglStatus = 'fallback';
     visible = false;

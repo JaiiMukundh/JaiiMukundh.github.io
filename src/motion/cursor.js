@@ -36,7 +36,7 @@ export function initCursor() {
   });
 
   // Subtle tactile magnetic pull on buttons & controls
-  document.querySelectorAll('.menu-toggle, .freeze, .scenarios button, .copy-email-btn, .btn-solid, .btn-line').forEach((el) => {
+  document.querySelectorAll('.freeze, .scenarios button, .copy-email-btn, .btn-solid, .btn-line').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;

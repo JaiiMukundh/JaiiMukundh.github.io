@@ -1,4 +1,8 @@
 import * as T from 'three';
+import { createFestoons, weatherCranePaint } from './craneFinish.js';
+import { buildGantry, buildJib, buildTrolley, buildSpreader, buildTractor } from './gantry.js';
+import { entryBay } from './containers.js';
+import { createDockLife } from './dockLife.js';
 
 function mergeParts(parts) {
   const pos = [], norm = [], uv = [];
@@ -56,96 +60,48 @@ function buildPartCollector() {
   return { buckets, box, cyl, push };
 }
 
-function buildSingleCraneFrameGeometry() {
+function craneSigns(craneXs) {
+  const n = craneXs.length;
+  const atlas = document.createElement('canvas');
+  atlas.width = 512;
+  atlas.height = 128 * n;
+  const ctx = atlas.getContext('2d');
   const parts = [];
-  const unitBox = new T.BoxGeometry(1, 1, 1);
-  const unitCyl = new T.CylinderGeometry(1, 1, 1, 8);
-  const add = (geo, pos, scale, rot = [0, 0, 0]) => {
-    const obj = new T.Object3D();
-    obj.position.set(...pos);
-    obj.rotation.set(...rot);
-    obj.scale.set(...scale);
-    obj.updateMatrix();
-    parts.push({ geometry: geo, matrix: obj.matrix.clone() });
-  };
-  const brace = (a, b, r) => {
-    const A = new T.Vector3(...a);
-    const B = new T.Vector3(...b);
-    const d = B.clone().sub(A);
-    const len = d.length();
-    const mid = A.add(B).multiplyScalar(0.5);
-    const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize());
-    const e = new T.Euler().setFromQuaternion(q);
-    add(unitBox, [mid.x, mid.y, mid.z], [r, len, r], [e.x, e.y, e.z]);
-  };
-
-  // Detailed Ship-to-Shore (STS) Gantry Crane: rails at z=-1.85 and z=-3.45
-  for (const side of [-0.62, 0.62]) {
-    for (const z of [-1.85, -3.45]) {
-      // Equalizer bogie sill beams + 8 steel rail wheels per crane
-      add(unitBox, [side, 0.52, z], [0.24, 0.14, 0.72]);
-      add(unitBox, [side, 0.62, z], [0.20, 0.16, 0.48]);
-      for (const dz of [-0.26, -0.10, 0.10, 0.26]) {
-        add(unitCyl, [side, 0.46, z + dz], [0.055, 0.14, 0.055], [0, 0, Math.PI / 2]);
-      }
-      // Tapered portal legs
-      add(unitBox, [side, 1.88, z], [0.15, 2.58, 0.15]);
-    }
-    // Portal X-bracing
-    brace([side, 0.72, -1.85], [side, 3.10, -3.45], 0.05);
-    brace([side, 0.72, -3.45], [side, 3.10, -1.85], 0.05);
-
-    // Double-girder lattice boom (z = -4.35 .. +1.85) + catwalk handrail
-    add(unitBox, [side, 3.16, -1.25], [0.14, 0.17, 6.2]);
-    add(unitBox, [side, 3.48, -1.25], [0.075, 0.075, 6.2]);
-    for (let j = 0; j < 11; j++) {
-      const z = -4.35 + j * 0.563;
-      brace([side, j % 2 ? 3.48 : 3.16, z], [side, j % 2 ? 3.16 : 3.48, z + 0.563], 0.036);
-    }
-
-    // Apex A-frame pylon + twin forestay/backstay rods
-    add(unitBox, [side, 3.85, -1.85], [0.13, 1.38, 0.13]);
-    brace([side, 4.52, -1.85], [side, 3.48, 1.80], 0.022);
-    brace([side, 4.52, -1.85], [side, 3.48, -4.30], 0.022);
-  }
-
-  for (const z of [-4.30, -3.45, -1.85, -0.55, 0.65, 1.80]) {
-    add(unitBox, [0, 3.16, z], [1.38, 0.16, 0.15]);
-    add(unitBox, [0, 3.48, z], [1.28, 0.06, 0.06]);
-  }
-  add(unitBox, [0, 4.52, -1.85], [1.40, 0.14, 0.16]);
-
-  // Catenary Festoon Power Cable Loop under boom
-  const festoonCurve = new T.CatmullRomCurve3([
-    new T.Vector3(0.45, 3.10, -3.6),
-    new T.Vector3(0.45, 2.75, -2.9),
-    new T.Vector3(0.45, 3.08, -2.2),
-    new T.Vector3(0.45, 2.72, -1.4),
-    new T.Vector3(0.45, 3.08, -0.6),
-  ]);
-  add(new T.TubeGeometry(festoonCurve, 22, 0.016, 6, false), [0, 0, 0], [1, 1, 1]);
-
-  // Landside caged access ladder
-  for (const dx of [-0.13, 0.13]) add(unitBox, [dx, 1.82, -3.56], [0.028, 2.45, 0.028]);
-  for (let y = 0.72; y < 3.0; y += 0.20) add(unitBox, [0, y, -3.56], [0.28, 0.022, 0.022]);
-
-  return mergeParts(parts);
+  craneXs.forEach((x,i) => {
+    const y = i * 128;
+    ctx.fillStyle = '#f7eede'; ctx.fillRect(0,y,512,128);
+    ctx.fillStyle = '#1b46e0'; ctx.fillRect(0,y,19,128);
+    ctx.fillStyle = '#0a1b3d'; ctx.font = 'bold 88px Arial';
+    ctx.fillText(String(i+1).padStart(2,'0'),34,y+99);
+    ctx.fillRect(164,y+22,4,82);
+    ctx.font = 'bold 38px Arial'; ctx.fillText('QUAYSIDE',187,y+60);
+    ctx.font = '24px monospace'; ctx.fillText('STS  /  65 t',188,y+96);
+    const g = new T.PlaneGeometry(1.09,.268);
+    const uv = g.attributes.uv;
+    for (let j=0;j<uv.count;j++) uv.setY(j,(n-1-i+.015+.97*uv.getY(j))/n);
+    parts.push({geometry:g,matrix:new T.Matrix4().makeTranslation(x,3.20,-1.87)});
+  });
+  const map = new T.CanvasTexture(atlas);
+  map.colorSpace = T.SRGBColorSpace; map.anisotropy = 4;
+  return new T.Mesh(mergeParts(parts),new T.MeshStandardMaterial({map,roughness:.72}));
 }
 
 export function createTerminal(quayTextures) {
   const group = new T.Group();
-  const craneXs = [-6.2, -2.45, 1.35, 5.15];
+  const craneXs = [-6.2, -2.45, entryBay.x, 5.15];
+  const extraCraneXs = [-39, -32, -20.6, -15.8, 12, 17.6, 30.4];
+  const outerCraneXs = [-97,-91,-68,-52,45,52,79,86];
+  const allCraneXs = [...extraCraneXs, ...craneXs].sort((a,b)=>a-b);
 
   const matConcrete = new T.MeshStandardMaterial({
     map: quayTextures.map,
     normalMap: quayTextures.normalMap,
     normalScale: new T.Vector2(0.75, 0.75),
-    color: 0xb7c0cc,
+    color: 0xbcc7d8,
     roughness: 0.88,
     metalness: 0.05,
   });
 
-  // Realistic industrial crane livery: galvanized steel panels, dark graphite bogies, deep maritime blue accents
   const matCraneBody = new T.MeshStandardMaterial({
     map: quayTextures.steelMap,
     normalMap: quayTextures.steelNor,
@@ -157,19 +113,19 @@ export function createTerminal(quayTextures) {
   });
 
   const matDistant = new T.MeshStandardMaterial({
-    color: 0x627084,
+    color: 0x56709a,
     roughness: 0.88,
     metalness: 0.12,
   });
 
   const matGraphite = new T.MeshStandardMaterial({
-    color: 0x1c232e,
+    color: 0x142238,
     roughness: 0.48,
     metalness: 0.58,
   });
 
   const matAccentBlue = new T.MeshStandardMaterial({
-    color: 0x1b499b,
+    color: 0x1b46e0,
     roughness: 0.42,
     metalness: 0.28,
   });
@@ -177,14 +133,14 @@ export function createTerminal(quayTextures) {
   const matWarehouse = new T.MeshStandardMaterial({
     map: quayTextures.corrDiff,
     normalMap: quayTextures.corrNor,
-    color: 0x738091,
+    color: 0x5c7598,
     roughness: 0.65,
     metalness: 0.35,
   });
 
   const matEmissive = new T.MeshStandardMaterial({
     color: 0xf4f7fb,
-    emissive: 0xd8e8fa,
+    emissive: 0xcfe4ff,
     emissiveIntensity: 2.6,
     roughness: 0.2,
   });
@@ -192,32 +148,43 @@ export function createTerminal(quayTextures) {
   const { buckets, box, cyl } = buildPartCollector();
 
   // Quay deck slab (extended wide to eliminate horizon slab edges) + tidal wall face + safety coping edge
-  box(matConcrete, 0, 0.16, -24.0, 180, 0.56, 45.6);
-  box(matGraphite, 0, -0.58, -1.36, 180, 1.0, 0.42);
-  box(matCraneBody, 0, 0.43, -1.32, 92, 0.04, 0.20);
+  box(matConcrete, 0, 0.16, -52.3, 668, 0.56, 102.2);
+  box(matGraphite, 0, -0.58, -1.36, 668, 1.0, 0.42);
+  box(matCraneBody, 0, 0.43, -1.32, 668, 0.04, 0.20);
 
-  // Far port peninsula, industrial logistics tanks & receding breakwater silhouettes
-  box(matDistant, -18, 0.55, -36, 44, 0.9, 14);
-  box(matDistant, 26, 0.72, -39, 52, 1.25, 16);
-  box(matDistant, 0, 1.45, -28.5, 42, 2.3, 6.4);
+  // Keep the waterfront streets and rail line visible behind the port.
+  // Only the tank farms interrupt the view between the warehouses.
   for (const sx of [-28, -24.5, -21, 21, 24.5]) {
     cyl(matDistant, sx, 1.65, -23.5, 1.35, 2.6);
   }
-  // Far left berth cranes receding into mist
-  for (const fx of [-24, -18.5, 16.5, 22]) {
-    box(matDistant, fx - 0.5, 2.1, -4.5, 0.18, 3.6, 0.18);
-    box(matDistant, fx + 0.5, 2.1, -4.5, 0.18, 3.6, 0.18);
-    box(matDistant, fx, 3.5, -3.2, 1.3, 0.22, 5.2);
+  // Bulk cargo berths interrupt the container quay. The bins share a
+  // raised loading gallery, a head house and a conveyor down to the sheds.
+  for(const [center,n,rise] of [[-26,4,3.9],[-10.6,3,2.75],[23,5,3.3]]){
+    const z=-3.76, top=.44+rise;
+    for(let j=0;j<n;j++){
+      const x=center+1.02*(j-(n-1)*.5);
+      cyl(matCraneBody,x,.44+rise/2,z,.483,rise);
+      for(const y of [top-.44,top-.15,top])cyl(matGraphite,x,y,z,.49,.038);
+      cyl(matDistant,x,top+.105,z,.19,.21);
+      for(const side of [-1,1])box(matGraphite,x+side*.32,top+.28,z,.04,.56,.055);
+    }
+    box(matWarehouse,center,top+.61,z,n+.36,.24,.39);
+    box(matConcrete,center-n*.5,top-.28,z,.62,2.38,.88);
+    box(matGraphite,center-n*.5,top+.93,z,.73,.09,1);
+    box(matEmissive,center-n*.5,top+.56,z+.45,.45,.12,.04);
+    for(const dz of [-.24,.24]){
+      box(matCraneBody,center,top+.9,z+dz,n,.03,.03);
+      for(let k=0;k<n*2;k++)box(matGraphite,center-n*.5+k*.5,top+.8,z+dz,.018,.22,.018);
+    }
   }
-
-  // Rubber quay fenders + double-bitt bollards + crane rails
-  for (let x = -14; x <= 14; x += 2.0) {
-    cyl(matGraphite, x, 0.22, -1.12, 0.11, 0.46);
+  // Rubber quay fenders + double-bitt bollards + full-length crane rails
+  for (let x = -330; x <= 330; x += 4.0) {
+    cyl(matGraphite, x, 0.47, -1.12, 0.11, 0.46);
     box(matGraphite, x, 0.46, -1.46, 0.18, 0.04, 0.18);
     cyl(matGraphite, x - 0.045, 0.52, -1.46, 0.035, 0.11);
     cyl(matGraphite, x + 0.045, 0.52, -1.46, 0.035, 0.11);
   }
-  for (const z of [-1.85, -3.45]) box(matGraphite, 0, 0.45, z, 38, 0.055, 0.09);
+  for (const z of [-1.85, -3.45]) box(matGraphite, 0, 0.45, z, 664, 0.055, 0.09);
 
   // Corrugated steel distribution warehouses (using Poly Haven corrugated_iron_02 PBR maps!)
   for (const wx of [-10.5, 9.8]) {
@@ -230,7 +197,8 @@ export function createTerminal(quayTextures) {
   }
 
   // High-Mast Floodlight Towers
-  const mastXs = [-11, -5.5, 0, 5.5, 11];
+  const mastXs = [];
+  for (let mx = -308; mx <= 308; mx += 11) mastXs.push(mx);
   for (const mx of mastXs) {
     const mz = -10.8;
     box(matGraphite, mx, 0.56, mz, 0.34, 0.28, 0.34);
@@ -250,52 +218,56 @@ export function createTerminal(quayTextures) {
     group.add(m);
   }
 
-  // 4x Instanced STS Cranes (Galvanized Off-White Frame + Machinery House + Deep Blue Cab/Spreader)
-  const craneFrames = new T.InstancedMesh(buildSingleCraneFrameGeometry(), matCraneBody, craneXs.length);
-  craneFrames.castShadow = true;
-  craneFrames.receiveShadow = true;
-  craneFrames.layers.enable(1);
-
-  const machHouses = new T.InstancedMesh(new T.BoxGeometry(1.06, 0.44, 0.98), matCraneBody, craneXs.length);
-  machHouses.castShadow = true;
-  const craneStripes = new T.InstancedMesh(new T.BoxGeometry(1.08, 0.10, 1.00), matAccentBlue, craneXs.length);
-  const craneCabs = new T.InstancedMesh(new T.BoxGeometry(0.38, 0.34, 0.48), matAccentBlue, craneXs.length);
-
+  // A vertex-colour finish lets the paint, zinc plates and dark running
+  // gear share a single draw per moving assembly.
+  const enamel = new T.MeshStandardMaterial({
+    vertexColors: true, roughness: .58, metalness: .24, envMapIntensity: .85,
+  });
+  weatherCranePaint(enamel);
+  const festoons = createFestoons(craneXs);
+  group.add(festoons.mesh);
   const dummy = new T.Object3D();
-  craneXs.forEach((cx, i) => {
-    dummy.position.set(cx, 0, 0);
-    dummy.rotation.set(0, 0, 0);
-    dummy.scale.set(1, 1, 1);
-    dummy.updateMatrix();
-    craneFrames.setMatrixAt(i, dummy.matrix);
+  function install(geometry, material, count, moves = false) {
+    const mesh = new T.InstancedMesh(geometry, material, count);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    if (moves) {
+      mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      mesh.frustumCulled = false;
+    }
+    group.add(mesh);
+    return mesh;
+  }
+  function staticCranes(geometry, positions, castShadow = true) {
+    const mesh = install(geometry, enamel, positions.length);
+    positions.forEach((x,i) => mesh.setMatrixAt(i, new T.Matrix4().makeTranslation(x,0,0)));
+    mesh.frustumCulled = !castShadow;
+    mesh.castShadow = castShadow;
+    // Keep gantries out of the water pass. Their dark legs break into
+    // isolated blocks on the rippled near water.
+  }
+  staticCranes(buildGantry(),craneXs);
+  staticCranes(buildJib(false),craneXs.slice(0,3));
+  staticCranes(buildJib(true),craneXs.slice(3));
+  staticCranes(buildGantry(),extraCraneXs,false);
+  staticCranes(buildJib(true),[-39,-20.6,12,30.4],false);
+  staticCranes(buildJib(false),[-32,-15.8,17.6],false);
+  const outlyingGantry=buildGantry(), outlyingJib=buildJib(true);
+  staticCranes(outlyingGantry,outerCraneXs.slice(0,4),false);
+  staticCranes(outlyingGantry,outerCraneXs.slice(4),false);
+  staticCranes(outlyingJib,outerCraneXs.slice(0,4),false);
+  staticCranes(outlyingJib,outerCraneXs.slice(4),false);
+  group.add(craneSigns(allCraneXs));
 
-    dummy.position.set(cx, 3.38, -2.55);
-    dummy.updateMatrix();
-    machHouses.setMatrixAt(i, dummy.matrix);
+  const life = createDockLife(quayTextures);
+  group.add(life.group);
 
-    dummy.position.set(cx, 3.22, -2.55);
-    dummy.updateMatrix();
-    craneStripes.setMatrixAt(i, dummy.matrix);
-
-    dummy.position.set(cx + 0.62, 2.94, -1.25);
-    dummy.updateMatrix();
-    craneCabs.setMatrixAt(i, dummy.matrix);
-  });
-  [craneFrames, machHouses, craneStripes, craneCabs].forEach((m) => {
-    m.instanceMatrix.needsUpdate = true;
-    group.add(m);
-  });
-
-  // Moving Trolleys, 4-fall Cables (16), Spreaders (4)
-  const trolleys = new T.InstancedMesh(new T.BoxGeometry(0.50, 0.22, 0.58), matGraphite, 4);
-  const cables = new T.InstancedMesh(new T.CylinderGeometry(0.012, 0.012, 1, 6), matGraphite, 16);
-  const spreaders = new T.InstancedMesh(new T.BoxGeometry(0.92, 0.08, 0.42), matAccentBlue, 4);
-  trolleys.castShadow = true;
-  spreaders.castShadow = true;
-  group.add(trolleys, cables, spreaders);
+  const trolleys = install(buildTrolley(),enamel,4,true);
+  const cables = install(new T.CylinderGeometry(.0085,.0085,1,8),matGraphite,16,true);
+  const spreaders = install(buildSpreader(),enamel,4,true);
 
   // Subtle Floodlight Cones (only visible in mist/dusk!)
-  const coneGeo = new T.ConeGeometry(2.1, 4.8, 18, 1, true);
+  const coneGeo = new T.ConeGeometry(2.1, 4.8, 10, 1, true);
   coneGeo.translate(0, -2.4, 0);
   const coneMat = new T.ShaderMaterial({
     uniforms: {
@@ -356,121 +328,106 @@ export function createTerminal(quayTextures) {
   barriers.visible = false;
   group.add(barriers);
 
-  // 3 Articulated Yard Container Trucks (Chassis + Cab + Wheels)
-  const truckChassis = new T.InstancedMesh(new T.BoxGeometry(1.05, 0.14, 0.34), matGraphite, 3);
-  const truckCabs = new T.InstancedMesh(new T.BoxGeometry(0.36, 0.28, 0.32), matCraneBody, 3);
-  const truckWheels = new T.InstancedMesh(new T.CylinderGeometry(0.085, 0.085, 0.36, 12), matGraphite, 9);
-  truckChassis.castShadow = true;
-  truckCabs.castShadow = true;
-  group.add(truckChassis, truckCabs, truckWheels);
-
-  let truckDist = 0;
-  let prevSec;
-  const cableOffsets = [[-0.34, -0.15], [0.34, -0.15], [-0.34, 0.15], [0.34, 0.15]];
-  const spreaderWorldPos = new T.Vector3();
-  const liftedContainerMat = new T.Matrix4();
-  const loadOffset = new T.Matrix4().makeTranslation(0, -0.195, 0);
+  const tractors = install(buildTractor(),enamel,6,true);
+  const cableOffsets = [[-.34,-.15],[.34,-.15],[-.34,.15],[.34,.15]];
+  const hook=new T.Vector3(),deckHook=new T.Vector3();
+  const entryMatrix=new T.Matrix4();
+  const contact=.22;
+  const coupling=new T.Matrix4().makeTranslation(0,-contact,0);
+  const deckRot=new T.Quaternion(),level=new T.Quaternion(),swayRot=new T.Quaternion();
+  const up = new T.Vector3(0,1,0), pitch = new T.Vector3(1,0,0);
+  const cableHead = new T.Vector3(), cableFoot = new T.Vector3(), line = new T.Vector3();
   const spreaderMat = new T.Matrix4();
+  let yardClock = 0, prevSec;
 
-  function update(seconds, loadingPhase, activeScenario, cycle, cranePickActive) {
-    if (prevSec === undefined) prevSec = seconds;
-    const dt = Math.max(0, Math.min(0.1, seconds - prevSec));
+  function update(seconds,activeScenario,vesselMatrix,dive) {
+    const dt = prevSec === undefined ? 0 : T.MathUtils.clamp(seconds - prevSec,0,.1);
     prevSec = seconds;
-
-    const truckSpeed = activeScenario === 1 ? 0 : activeScenario === 0 ? 0.35 : 1.25;
-    truckDist += dt * truckSpeed;
-
-    for (let i = 0; i < 3; i++) {
-      const dir = i === 1 ? -1 : 1;
-      const x = (((truckDist * dir + i * 8.5 + 42) % 28) + 28) % 28 - 14;
-      const z = i === 1 ? -4.4 : -3.95;
-      dummy.position.set(x, 0.56, z);
-      dummy.rotation.set(0, dir < 0 ? Math.PI : 0, 0);
-      dummy.scale.set(1, 1, 1);
+    const truckSpeed = activeScenario === 1 ? 0 : activeScenario === 0 ? .35 : 1.25;
+    yardClock += dt * truckSpeed;
+    for (let i = 0; i < 6; i++) {
+      const dir = i % 2 ? -1 : 1;
+      const x = T.MathUtils.euclideanModulo(yardClock * dir + i * 12.5 + 42, 75) - 37.5;
+      dummy.position.set(x,.575,dir < 0 ? -4.46 : -3.97);
+      dummy.rotation.set(0,dir < 0 ? Math.PI : 0,0);
+      dummy.scale.set(1,1,1);
       dummy.updateMatrix();
-      truckChassis.setMatrixAt(i, dummy.matrix);
-
-      dummy.position.set(x + dir * 0.34, 0.74, z);
-      dummy.updateMatrix();
-      truckCabs.setMatrixAt(i, dummy.matrix);
-
-      [-0.36, 0.08, 0.38].forEach((wx, wi) => {
-        dummy.position.set(x + dir * wx, 0.52, z);
-        dummy.rotation.set(Math.PI / 2, 0, 0);
-        dummy.updateMatrix();
-        truckWheels.setMatrixAt(i * 3 + wi, dummy.matrix);
-      });
+      tractors.setMatrixAt(i,dummy.matrix);
     }
-    truckChassis.instanceMatrix.needsUpdate = true;
-    truckCabs.instanceMatrix.needsUpdate = true;
-    truckWheels.instanceMatrix.needsUpdate = true;
-
+    tractors.instanceMatrix.needsUpdate = true;
     barriers.visible = activeScenario === 1;
-    coneMat.uniforms.uOpacity.value = activeScenario === 1 ? 0.22 : activeScenario === 0 ? 0.16 : 0.04;
+    cones.visible = activeScenario !== 2;
+    coneMat.uniforms.uOpacity.value = activeScenario === 1 ? .13 : .085;
+    life.update(seconds, activeScenario, dt);
 
-    const ease = (a, b) => T.MathUtils.smoothstep(cycle, a, b);
-    const lift = loadingPhase * (ease(0.14, 0.40) - ease(0.68, 0.96));
-    const reach = loadingPhase * (1 - ease(0.40, 0.68));
-    const bgPhase = activeScenario === 1 ? 0 : 1;
-
-    let hasLifted = false;
-    craneXs.forEach((cx, i) => {
-      const working = i === 1;
-      // Adjacent cranes (#1 and #3) operate smoothly on background berth whenever terminal isn't halted
-      const altCycle = ((seconds * 0.22 + i * 0.37) % 1 + 1) % 1;
-      const altLift = bgPhase * Math.sin(altCycle * Math.PI);
-      const altReach = bgPhase * (0.5 + 0.5 * Math.cos(altCycle * Math.PI * 2));
-
-      const tz = working
-        ? -2.55 + reach * 3.26
-        : (i === 0 || i === 2)
-          ? -2.55 + altReach * 2.25
-          : -2.55;
-      dummy.position.set(cx, 3.04, tz);
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      trolleys.setMatrixAt(i, dummy.matrix);
-
-      const cableLen = working
-        ? 0.76 + loadingPhase * (1.16 + 0.32 * ease(0.68, 0.96)) - lift * 1.10
-        : (i === 0 || i === 2)
-          ? 0.85 + altLift * 0.85
-          : 0.76;
-      const sway = working
-        ? 0.04 * lift * Math.sin(cycle * 20)
-        : (i === 0 || i === 2) ? 0.025 * Math.sin(seconds * 1.8 + i) : 0;
-
-      dummy.position.set(cx, 3.04 - cableLen, tz + Math.sin(sway) * 0.12);
-      dummy.rotation.set(sway, 0, 0);
-      dummy.scale.set(1, 1, 1);
-      dummy.updateMatrix();
-      spreaders.setMatrixAt(i, dummy.matrix);
-
-      if (working) {
-        spreaderWorldPos.copy(dummy.position);
-        spreaderMat.copy(dummy.matrix);
-        if (cranePickActive && cycle >= 0.14) {
-          liftedContainerMat.multiplyMatrices(spreaderMat, loadOffset);
-          hasLifted = true;
+    // Seat all four twistlocks before taking up the load. The same path
+    // runs backwards when the visitor scrolls out of the hold.
+    deckRot.setFromRotationMatrix(vesselMatrix);
+    deckHook.copy(entryBay);deckHook.y+=contact;deckHook.applyMatrix4(vesselMatrix);
+    const reach=T.MathUtils.smootherstep(dive,0,.098);
+    const descend=T.MathUtils.smootherstep(dive,.075,.20);
+    const lift=T.MathUtils.smootherstep(dive,.225,.367);
+    const attached=dive>=.20;
+    craneXs.forEach((cx,i) => {
+      // Adjacent trolleys follow staggered hoist and traverse cycles. A halt
+      // freezes them in place; it does not reset their cables or their loads.
+      const bg = 1 - Math.abs(T.MathUtils.euclideanModulo(yardClock*.19 + i*.58,2)-1);
+      const bgReach = T.MathUtils.smoothstep(bg,.25,.75);
+      const bgLift = T.MathUtils.smoothstep(bg,0,.26) - T.MathUtils.smoothstep(bg,.74,1);
+      const idleZ = i === 3 ? -2.85 : -2.82 + bgReach * 2.92;
+      hook.set(cx,i === 3 ? 2.59 : 1.61+.75*bgLift,idleZ);
+      dummy.quaternion.identity();
+      let sway = i === 3 ? 0 : .016*Math.sin(2*Math.PI*bgReach);
+      if(i===2){
+        sway=0;
+        hook.set(cx,2.47,T.MathUtils.lerp(-1.48,deckHook.z,reach));
+        hook.x=T.MathUtils.lerp(cx,deckHook.x,descend);
+        hook.y=T.MathUtils.lerp(2.47,deckHook.y,descend);
+        dummy.quaternion.copy(level).slerp(deckRot,descend);
+        if(attached){
+          // Vertical clearance first. The short trolley traverse and the
+          // settling swing are shared by all four cables and the load.
+          const across=T.MathUtils.smootherstep(dive,.302,.419);
+          hook.copy(deckHook).lerp(cableHead.set(cx,2.27,deckHook.z),lift);
+          hook.z-=.39*across;
+          sway=.034*Math.sin(across*2*Math.PI)*Math.sin(across*Math.PI);
+          dummy.quaternion.copy(deckRot).slerp(level,lift);
         }
       }
-
-      cableOffsets.forEach(([ox, oz], k) => {
-        dummy.position.set(cx + ox, 3.04 - cableLen * 0.5, tz + oz + Math.sin(sway) * 0.06);
-        dummy.rotation.set(sway, 0, 0);
-        dummy.scale.set(1, cableLen, 1);
+      const trolleyZ = hook.z;
+      festoons.update(i, trolleyZ);
+      hook.z += Math.sin(sway)*.9;
+      dummy.quaternion.multiply(swayRot.setFromAxisAngle(pitch,sway));
+      dummy.scale.set(1,1,1);
+      dummy.position.copy(hook);
+      dummy.updateMatrix();
+      spreaderMat.copy(dummy.matrix);
+      spreaders.setMatrixAt(i,spreaderMat);
+      if(i===2){
+        if(attached)entryMatrix.multiplyMatrices(spreaderMat,coupling);
+        else entryMatrix.makeTranslation(...entryBay.toArray()).premultiply(vesselMatrix);
+      }
+      dummy.rotation.set(0,0,0);
+      dummy.position.set(cx,3.09,trolleyZ);
+      dummy.updateMatrix();
+      trolleys.setMatrixAt(i,dummy.matrix);
+      for (let k=0;k<cableOffsets.length;k++) {
+        const [ox,oz] = cableOffsets[k];
+        cableHead.set(cx+ox,3.08,trolleyZ+oz);
+        cableFoot.set(ox,.059,oz).applyMatrix4(spreaderMat);
+        line.subVectors(cableHead,cableFoot);
+        const length = line.length();
+        dummy.position.copy(cableFoot).lerp(cableHead,.5);
+        dummy.quaternion.setFromUnitVectors(up,line.multiplyScalar(1/length));
+        dummy.scale.set(1,length,1);
         dummy.updateMatrix();
-        cables.setMatrixAt(i * 4 + k, dummy.matrix);
-      });
+        cables.setMatrixAt(i*4+k,dummy.matrix);
+      }
     });
-
     trolleys.instanceMatrix.needsUpdate = true;
     cables.instanceMatrix.needsUpdate = true;
     spreaders.instanceMatrix.needsUpdate = true;
-
-    return { spreaderWorldPos, liftedContainerMat: hasLifted ? liftedContainerMat : null };
+    return entryMatrix;
   }
-
-  return { group, update };
+  return {group,update,updateCity:life.updateCity};
 }

@@ -1,8 +1,8 @@
+import { initStages } from './motion/stages.js';
 import {initRoute} from './motion/route.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mountHarborEngine } from './harbor/HarborEngine.js';
 import { createScrollSystem } from './motion/lenisScroll.js';
-import { initNavigation } from './motion/navigation.js';
 import { initHeroMotion } from './motion/heroMotion.js';
 import { initTextMotion } from './motion/textMotion.js';
 import { initCursor } from './motion/cursor.js';
@@ -21,12 +21,12 @@ function boot() {
     document.querySelector('.cargo-toggle').hidden=true;
     document.querySelector('.freeze').hidden=true;
   }
+  const stages=initStages();
   const scrollSystem = createScrollSystem((nowMs) => {
     if (harbor) harbor.tick(nowMs);
-  });
+  }, stages);
 
-  initNavigation(scrollSystem);
-  initHeroMotion(scrollSystem);
+  initHeroMotion(scrollSystem, stages);
   initRoute();
   initTextMotion();
   initCursor();
@@ -42,7 +42,7 @@ function boot() {
     clearTimeout(refresh);
     refresh = setTimeout(() => ScrollTrigger.refresh(), 140);
   });
-  document.querySelectorAll('main > section').forEach(el => dimensions.observe(el));
+  [document.querySelector('.hero'),...stages.sections].forEach(el => dimensions.observe(el));
 }
 
 if (location.protocol === "file:" && !window.portfolioAssets) {

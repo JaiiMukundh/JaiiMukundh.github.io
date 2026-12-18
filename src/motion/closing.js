@@ -10,13 +10,20 @@ export function initClosingAndTypography(){
       status.textContent='Email address copied';
       copy.textContent='Copied ✓';
     }catch{
-      const range=document.createRange();
-      range.selectNodeContents(document.querySelector('.email'));
-      range.setEnd(range.endContainer.firstChild,value.length);
-      const selection=window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent='Address selected. Use your device’s Copy command.';
+      const tmp=document.createElement('textarea');
+      tmp.value=value;
+      tmp.setAttribute('readonly','');
+      tmp.style.cssText='position:fixed;opacity:0;pointer-events:none';
+      document.body.append(tmp);
+      tmp.select();
+      const copied=document.execCommand('copy');
+      tmp.remove();
+      if(copied){
+        status.textContent='Email address copied';
+        copy.textContent='Copied ✓';
+      }else{
+        status.textContent='Use mailto link or copy ajaiimukundh@gmail.com';
+      }
     }
     timer=setTimeout(()=>{copy.textContent='Copy email';status.textContent=''},2700);
   });

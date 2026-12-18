@@ -7,12 +7,12 @@ export const SKY_PRESETS = {
     sunDir: new T.Vector3(-0.62, 0.24, -0.74).normalize(),
     sunColor: new T.Color(0xeef4fb),
     sunIntensity: 2.1,
-    fogColor: new T.Color(0x9fb0c4),
-    fogDensity: 0.026,
+    fogColor: new T.Color(0xa2b6d4),
+    fogDensity: 0.021,
     bgIntensity: 0.85,
     envIntensity: 0.92,
-    hemiSky: new T.Color(0xd7e3f0),
-    hemiGround: new T.Color(0x28394e),
+    hemiSky: new T.Color(0xdbe8f8),
+    hemiGround: new T.Color(0x1b2c4a),
     hemiIntensity: 1.25,
   },
   // 1: FacilityHalt (overcast steel dusk)
@@ -20,7 +20,7 @@ export const SKY_PRESETS = {
     sunDir: new T.Vector3(-0.76, 0.14, -0.63).normalize(),
     sunColor: new T.Color(0xc4d8f2),
     sunIntensity: 1.75,
-    fogColor: new T.Color(0x3a4c66),
+    fogColor: new T.Color(0x34486c),
     fogDensity: 0.018,
     bgIntensity: 0.42,
     envIntensity: 0.65,
@@ -33,22 +33,22 @@ export const SKY_PRESETS = {
     sunDir: new T.Vector3(-0.48, 0.42, -0.77).normalize(),
     sunColor: new T.Color(0xfffaf2),
     sunIntensity: 3.1,
-    fogColor: new T.Color(0xc2d2e3),
-    fogDensity: 0.007,
+    fogColor: new T.Color(0xc4d7ec),
+    fogDensity: 0.017,
     bgIntensity: 1.05,
-    envIntensity: 1.15,
-    hemiSky: new T.Color(0xe4edf7),
-    hemiGround: new T.Color(0x243b55),
-    hemiIntensity: 1.15,
+    envIntensity: .93,
+    hemiSky: new T.Color(0xe6f0fb),
+    hemiGround: new T.Color(0x1b3459),
+    hemiIntensity: 1.02,
   },
 };
 
 function createProceduralFallbackEnv(width = 256, height = 128) {
   const data = new Float32Array(width * height * 4);
   const sun = SKY_PRESETS[2].sunDir;
-  const zen = new T.Color(0x4b6b94);
-  const hor = new T.Color(0xcad8e6);
-  const sea = new T.Color(0x13263d);
+  const zen = new T.Color(0x1b3f86);
+  const hor = new T.Color(0xc2d9f2);
+  const sea = new T.Color(0x071632);
 
   for (let y = 0; y < height; y++) {
     const v = (y + 0.5) / height;
