@@ -1,4 +1,4 @@
-/* CARGO EXPRESS — motion FX layer: terminal dust, comic focus lines, speed lines and the port-to-rail premiere */
+/* Portfolio — motion FX layer: terminal dust, comic focus lines, speed lines and the port-to-rail premiere */
 (() => {
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
   const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };

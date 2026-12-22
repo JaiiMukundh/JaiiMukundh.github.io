@@ -1,4 +1,4 @@
-/* CARGO EXPRESS — chapter state machine, gesture navigation, transitions and demos */
+/* Portfolio — cel-shaded supply-chain theme */
 const $ = s => document.querySelector(s);
 const sections = [...document.querySelectorAll('main > section')];
 const body = document.body, dialog = $('dialog'), pause = $('#pause'), step = $('#step'), sample = $('#sample');
@@ -8,13 +8,13 @@ let paused = reduced.matches, view = 0, current = 0, page = 1, frame = 0;
 let last = 0, run = null;
 
 const chapters = [
-  { name: 'Home', code: '00', stamp: 'ORIGIN', stampNote: 'PORT TERMINAL', note: 'Loaded at the port terminal — where every shipment begins.' },
-  { name: 'Research', code: '01', stamp: 'APPROVED', stampNote: 'IEEE AIEI 2027', note: 'How small language models turn supply-chain news into structured events.' },
-  { name: 'Projects', code: '02', stamp: 'DISPATCHED', stampNote: 'CARGO MANIFEST', note: 'Four systems for extracting events, serving predictions, booking seats and auditing freight.' },
-  { name: 'About', code: '03', stamp: 'VERIFIED', stampNote: 'FORMCEPT · 2026', note: 'My work at FORMCEPT and what I study at Manipal and IIT Madras.' },
-  { name: 'Contact', code: '04', stamp: 'DELIVERED', stampNote: 'FINAL DESTINATION', note: 'Email, GitHub and LinkedIn — final delivery.' }
+  { name: 'Home', code: '00', stamp: 'HELLO', stampNote: 'BENGALURU, IN', note: 'Backend systems, applied ML, and supply-chain research.' },
+  { name: 'Research', code: '01', stamp: 'ACCEPTED', stampNote: 'IEEE AIEI 2027', note: 'How small language models turn supply-chain news into structured events.' },
+  { name: 'Projects', code: '02', stamp: 'SELECTED', stampNote: 'PROJECTS · 01–04', note: 'Four projects across event extraction, prediction serving, booking and freight audits.' },
+  { name: 'About', code: '03', stamp: 'BENGALURU', stampNote: 'MIT MANIPAL · IIT MADRAS', note: 'My studies at MIT Manipal and IIT Madras, and my time at FORMCEPT.' },
+  { name: 'Contact', code: '04', stamp: 'SAY HELLO', stampNote: 'EMAIL · GITHUB · LINKEDIN', note: 'Email, GitHub and LinkedIn.' }
 ];
-const labels = ['Next stop · Research', 'Next stop · Projects', 'Next stop · About', 'Next stop · Contact', 'Back to terminal'];
+const labels = ['Next stop · Research', 'Next stop · Projects', 'Next stop · About', 'Next stop · Contact', 'Back home'];
 const clamp = n => Math.max(0, Math.min(1, n));
 const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };
 const glide = n => 1 - Math.pow(1 - clamp(n), 4);
@@ -34,7 +34,7 @@ function resetIntroStyles() {
 function fillIntro(i) {
   const c = chapters[i];
   intro.dataset.i = i;
-  intro.querySelector('.intro-copy small').innerHTML = 'CARGO EXPRESS <span>·</span> CHAPTER ' + c.code + ' / 04';
+  intro.querySelector('.intro-copy small').innerHTML = 'Jaii Mukundh A <span>·</span> CHAPTER ' + c.code + ' / 04';
   intro.querySelector('.intro-copy h2').textContent = c.name;
   intro.querySelector('.intro-copy p').textContent = c.note;
   intro.querySelector('.intro-num').textContent = c.code;
@@ -102,7 +102,7 @@ function go(i, fromNav = false) {
   }
   const special = view === 0 && i === 1;
   const legs = [];
-  if (special) legs.push(['premiere', 3450]);
+  if (special) legs.push(['premiere', 6000]);
   else legs.push(['slash', 520]);
   legs.push(['intro', special ? 1650 : 1500]);
   legs.push(['reveal', 780]);
@@ -203,9 +203,9 @@ function enter(phase, i) {
     const c = chapters[i];
     gate.hidden = false;
     gate.style.opacity = '1';
-    gate.querySelector('.slash-code small').textContent = 'CARGO EXPRESS · CHAPTER ' + c.code;
+    gate.querySelector('.slash-code small').textContent = 'CHAPTER ' + c.code + ' / 04';
     gate.querySelector('.slash-code strong').textContent = c.name.toUpperCase();
-    gate.querySelector('.slash-code span').textContent = c.stamp + ' · CODE ' + c.code;
+    gate.querySelector('.slash-code span').textContent = c.stampNote;
     intro.hidden = true;
     paint(phase, i, 0);
     label('Changing chapter', '→');
@@ -323,29 +323,29 @@ addEventListener('keydown', e => {
 /* ---------- projects ---------- */
 const items = [
   {
-    code: 'CEX-01', title: 'Supply-chain event extraction', status: 'SHIPPED',
+    code: '01', kind: 'Research', title: 'Supply-chain event extraction',
     tags: ['Qwen2.5-1.5B', 'LoRA / QLoRA', 'Outlines'],
-    desc: 'I trained Qwen to pull supply-chain disruptions from news reports.',
+    desc: 'Fine-tuned Qwen2.5-1.5B to extract supply-chain disruptions from news reports, with schema-validated output.',
     metric: '83.71% overall F1',
     url: 'https://github.com/formcept/whiteboard/tree/master/deep-learning/event-extraction'
   },
   {
-    code: 'CEX-02', title: 'MLPlatform', status: 'DELIVERED',
+    code: '02', kind: 'Systems', title: 'MLPlatform',
     tags: ['Azure Kubernetes', 'ML serving', 'Failover'],
-    desc: 'I took a credit-risk pod offline on Azure Kubernetes. Every prediction still came through.',
+    desc: 'Took a credit-risk serving pod offline on Azure Kubernetes to test failover. Traffic rerouted and predictions stayed online.',
     metric: 'Recovery in about 10 seconds',
     url: 'https://github.com/JaiiMukundh/mlplatform'
   },
   {
-    code: 'CEX-03', title: 'Exam booking portal', status: 'LOADING',
+    code: '03', kind: 'In progress', title: 'Exam booking portal',
     tags: ['Concurrency', 'Seat locking', 'In progress'],
-    desc: 'I’m building a booking system that handles two students requesting the last seat at the same time.',
+    desc: 'An exam seat-booking system that handles concurrent requests for the same seat without double-booking.',
     metric: 'In progress', url: ''
   },
   {
-    code: 'CEX-04', title: 'RouteSentinel', status: 'SHIPPED',
+    code: '04', kind: 'Applied ML', title: 'RouteSentinel',
     tags: ['Freight audit', 'LLM explanations', 'Pytest'],
-    desc: 'RouteSentinel flags costly freight routes and checks each explanation against the invoice.',
+    desc: 'Audits freight invoices, flags routes that cost more than benchmark, and checks LLM explanations against the invoice.',
     metric: '100 passing tests',
     url: 'https://github.com/JaiiMukundh/routesentinel-freighttiger'
   }
@@ -355,13 +355,13 @@ function project(n) {
   const p = items[current];
   const el = $('#project');
   el.innerHTML =
-    '<div class="cargo-meta"><span class="cargo-code">' + p.code + '</span><span class="cargo-status st-' + p.status.toLowerCase() + '">' + p.status + '</span><span class="cargo-manifest">MANIFEST 0' + (current + 1) + ' / 04</span></div>' +
+    '<div class="cargo-meta"><span class="cargo-code">' + p.code + ' / 04</span><span class="cargo-manifest">' + p.kind + '</span></div>' +
     '<h2 id="work-title">' + p.title + '</h2>' +
     '<p>' + p.desc + '</p>' +
     '<strong class="metric">' + p.metric + '</strong>' +
     '<div class="cargo-tags">' + p.tags.map(t => '<span>' + t + '</span>').join('') + '</div>' +
     (p.url ? '<div class="links"><a target="_blank" rel="noopener noreferrer" href="' + p.url + '">View on GitHub ↗</a></div>' : '');
-  $('#count').textContent = '0' + (current + 1) + ' / 04';
+  $('#count').textContent = p.code + ' / 04';
   demo(current);
   animate(sample, { transform: 'translateY(-10%) rotateY(-38deg) scale(.96)', opacity: 0 });
   animate(el, { transform: 'translateX(-3%)', opacity: 0 });
@@ -372,10 +372,10 @@ function demo(n) {
   sample.className = 'art' + (n === 2 ? ' ticket' : '');
   sample.dataset.code = items[n].code;
   sample.innerHTML = [
-    '<small>NEWS CLIPPING · WIRE</small><q>A strike at Chennai port delayed three outbound vessels.</q><output>Extract the disruption</output><button>Run example ↗</button>',
-    '<small>RECOVERY · SIMULATION</small><div class="pods"><b></b><b></b><b></b></div><output>3 pods online · Serving predictions</output><button>Take one offline ↗</button>',
-    '<small>EXAM BOOKING · PROTOTYPE</small><strong>Seat 24A &nbsp; / &nbsp; Available</strong><output>One seat. Two requests.</output><button>Book both at once ↗</button>',
-    '<small>FREIGHT AUDIT · EXAMPLE</small><svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 75 Q80 -30 155 45 T288 16"/><path stroke-dasharray="4 6" d="M12 75 L288 16"/><circle cx="12" cy="75" r="6"/><circle cx="288" cy="16" r="6"/></svg><output>Invoice ₹24,000 · Benchmark ₹20,000</output><button>Check variance ↗</button>'
+    '<small>Example headline</small><q>A strike at Chennai port delayed three outbound vessels.</q><output>Extract the disruption</output><button>Run example ↗</button>',
+    '<small>Failover test</small><div class="pods"><b></b><b></b><b></b></div><output>3 pods online · Serving predictions</output><button>Take one offline ↗</button>',
+    '<small>Seat booking</small><strong>Seat 24A &nbsp; / &nbsp; Available</strong><output>One seat. Two requests.</output><button>Book both at once ↗</button>',
+    '<small>Freight invoice</small><svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 75 Q80 -30 155 45 T288 16"/><path stroke-dasharray="4 6" d="M12 75 L288 16"/><circle cx="12" cy="75" r="6"/><circle cx="288" cy="16" r="6"/></svg><output>Invoice ₹24,000 · Benchmark ₹20,000</output><button>Check variance ↗</button>'
   ][n];
   const b = sample.querySelector('button');
   b.onclick = () => {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CARGO EXPRESS — supply-chain portfolio
+   Portfolio — supply-chain / rail palette
    ink indigo · paper cream · vermilion · teal · gold · amber
    ========================================================================== */
 
@@ -232,47 +232,25 @@ canvas#drift{position:fixed;inset:0;z-index:14;pointer-events:none}
 .home{display:block;overflow:hidden;padding:0;color:#fff3df}
 .hero-copy{
   position:absolute;left:var(--edge);top:51%;translate:0 -50%;
-  z-index:3;width:min(740px,58vw);color:#fff3df;
-}
-.kicker{
-  display:flex;align-items:center;gap:10px;
-  font:600 11px var(--ff-mono);letter-spacing:.15em;text-transform:uppercase;color:#ffe3b1;
-  text-shadow:0 1px 12px rgba(5,15,30,.65);
-}
-.kicker span{
-  background:var(--vermilion);color:#fff3df;padding:5px 9px;border-radius:5px;
-  font:700 11px var(--ff-mono);letter-spacing:.1em;
-  box-shadow:2px 2px 0 rgba(9,20,38,.5);
+  z-index:3;width:min(1080px,76vw);color:#fff3df;
 }
 .home h1{
-  margin:10px 0 8px;
-  font:600 clamp(54px,min(7.1vw,12.6vh),124px)/.96 var(--ff-display);
-  letter-spacing:-.045em;color:#fff6e6;
+  margin:0;
+  font:600 clamp(64px,min(10.6vw,19vh),178px)/.92 var(--ff-display);
+  letter-spacing:-.05em;color:#fff6e6;
   text-shadow:0 2px 0 rgba(10,24,44,.4),0 16px 44px rgba(5,16,34,.45);
 }
 .home h1 em{font-family:var(--ff-italic);font-style:italic;font-weight:500;letter-spacing:-.02em;color:#ffd27a}
-.h1-seal{
-  display:inline-block;vertical-align:.55em;
-  font:700 clamp(10px,.9vw,13px)/1 var(--ff-mono);letter-spacing:.08em;text-transform:uppercase;
-  color:#fff3df;background:var(--vermilion);
-  border:2px solid #fff3df;border-radius:6px;padding:4px 7px;margin-left:10px;
-  transform:rotate(-8deg);box-shadow:3px 3px 0 rgba(8,20,38,.55);
-  text-shadow:none;white-space:nowrap;
-}
+.h1-name{white-space:nowrap}
 .hero-role{
-  margin:0 0 10px;font:600 12px var(--ff-mono);letter-spacing:.13em;text-transform:uppercase;color:#ffe6b8;
+  margin:16px 0 22px;font:600 12.5px var(--ff-mono);letter-spacing:.13em;text-transform:uppercase;color:#ffe6b8;
   text-shadow:0 1px 10px rgba(5,15,30,.65);
 }
 .hero-role b{color:#ffd27a;font-size:1.1em}
-.hero-blurb{
-  margin:0 0 20px;max-width:47ch;
-  font:430 clamp(14px,min(1.22vw,2.15vh),19px)/1.56 var(--ff-body);
-  color:rgba(255,246,232,.93);text-shadow:0 1px 12px rgba(5,15,30,.7);
-}
 
-/* waybill card */
+/* at-a-glance card */
 .waybill{
-  position:relative;max-width:568px;margin:0;
+  position:relative;max-width:640px;margin:0;
   background:var(--paper);color:var(--ink);
   border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;
   box-shadow:6px 6px 0 var(--vermilion),11px 11px 0 rgba(7,18,35,.55);
@@ -291,38 +269,19 @@ canvas#drift{position:fixed;inset:0;z-index:14;pointer-events:none}
     currentColor 9px 11px,transparent 11px 13px,currentColor 13px 15px,transparent 15px 18px);
 }
 .waybill-head .barcode{width:86px;height:18px;margin-left:auto;color:var(--paper);flex:none}
-.waybill-route{display:flex;align-items:flex-start;gap:8px;padding:12px 14px;flex-wrap:nowrap}
+.waybill-route{display:flex;align-items:flex-start;gap:18px;padding:12px 16px;flex-wrap:nowrap}
 .waybill-route span{display:flex;flex-direction:column;flex:1 1 0;min-width:0}
-.waybill-route small{font:500 8.5px var(--ff-mono);letter-spacing:.12em;color:#b0442f;margin-bottom:2px}
+.waybill-route small{font:500 8.5px var(--ff-mono);letter-spacing:.12em;color:#b0442f;margin-bottom:3px;text-transform:uppercase}
 .waybill-route b{font:600 13.5px/1.24 var(--ff-display);letter-spacing:-.015em;color:var(--ink);overflow-wrap:anywhere}
-.waybill-route i{font-style:normal;color:var(--vermilion);font-size:16px;line-height:1.4;flex:none}
 .waybill-foot{
-  display:flex;align-items:center;gap:8px;padding:8px 14px;
-  border-top:1.5px dashed rgba(20,33,58,.34);
-  font:500 10.5px var(--ff-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);
+  display:flex;align-items:center;gap:8px;width:100%;padding:9px 16px;
+  border-top:1.5px dashed rgba(20,33,58,.34);text-align:left;
+  font:500 10.5px var(--ff-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);
+  transition:background .2s;
 }
+.waybill-foot:hover{background:rgba(242,179,61,.24)}
+.waybill-foot>span{min-width:0}
 .waybill-foot em{margin-left:auto;font:600 10.5px var(--ff-mono);font-style:normal;letter-spacing:.06em;color:#b0442f;white-space:nowrap}
-.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(15,119,116,.22);flex:none;animation:pulse 1.8s ease-in-out infinite}
-
-.hero-side{
-  position:absolute;right:4vw;top:50%;translate:0 -50%;z-index:2;
-  display:flex;flex-direction:column;align-items:center;gap:18px;
-  pointer-events:none;
-}
-.hero-word{
-  font:700 clamp(64px,min(9.4vw,15.5vh),160px)/.9 var(--ff-display);
-  writing-mode:vertical-rl;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;
-  color:rgba(255,240,215,.08);-webkit-text-stroke:2px rgba(255,240,215,.6);
-  text-shadow:6px 6px 0 rgba(9,20,38,.28);
-}
-.hero-sticker{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  width:96px;height:96px;border-radius:50%;
-  background:var(--vermilion);color:#fff3df;
-  border:3px solid var(--paper);box-shadow:0 0 0 4px var(--vermilion),6px 6px 0 rgba(9,20,38,.45);
-  font:700 17px/1 var(--ff-display);letter-spacing:.05em;transform:rotate(10deg);
-}
-.hero-sticker small{font:600 7.5px var(--ff-mono);letter-spacing:.16em;color:#ffd9a8;margin-top:2px}
 
 /* ==========================================================================
    CHAPTER THEMES
@@ -407,10 +366,6 @@ canvas#drift{position:fixed;inset:0;z-index:14;pointer-events:none}
 /* ---------- PROJECTS ---------- */
 .cargo-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 12px;font:500 11px var(--ff-mono);letter-spacing:.07em;text-transform:uppercase}
 .cargo-code{color:var(--accent);font-weight:600}
-.cargo-status{padding:3px 8px;border:1.5px solid currentColor;border-radius:4px;font-size:10px;letter-spacing:.09em}
-.cargo-status.st-shipped{color:#7de3bb}
-.cargo-status.st-delivered{color:var(--accent)}
-.cargo-status.st-loading{color:#ff9c86}
 .cargo-manifest{margin-left:auto;color:var(--muted)}
 #project h2{margin:6px 0 12px}
 #project p{color:var(--muted);max-width:43ch}
@@ -503,7 +458,7 @@ section .controls button:hover{background:var(--accent);color:var(--ink);border-
 
 .manifest{
   position:relative;justify-self:center;width:min(100%,520px);
-  padding:clamp(22px,2.2vw,34px) clamp(20px,2.2vw,34px) 84px;
+  padding:clamp(22px,2.2vw,34px) clamp(20px,2.2vw,34px) 44px;
   background:var(--panel);color:var(--fg);
   border:2.5px solid var(--fg);border-radius:10px;
   box-shadow:10px 10px 0 var(--fg),17px 17px 0 var(--accent);
@@ -528,12 +483,6 @@ section .controls button:hover{background:var(--accent);color:var(--ink);border-
   transition:color .2s,gap .2s;
 }
 .line:hover{color:var(--accent);gap:10px}
-.manifest-stamp{
-  position:absolute;right:18px;bottom:18px;
-  padding:6px 11px;border:3px double var(--accent2);border-radius:8px;
-  color:var(--accent2);font:800 13px var(--ff-mono);letter-spacing:.12em;
-  rotate:-8deg;background:var(--panel);opacity:.92;white-space:nowrap;
-}
 
 /* ---------- CONTACT ---------- */
 .contact h2{font-size:clamp(46px,min(7.2vw,12vh),124px);margin:8px 0 10px}
@@ -563,7 +512,7 @@ section .controls button:hover{background:var(--accent);color:var(--ink);border-
 .parcel-mid small{font:500 9.5px var(--ff-mono);letter-spacing:.13em;color:#b0442f;margin-top:8px}
 .parcel-mid small:first-child{margin-top:0}
 .parcel-mid b{font:600 19px/1.25 var(--ff-display);letter-spacing:-.02em;color:var(--ink)}
-.parcel-mid b:last-of-type{font:500 12.5px var(--ff-mono);letter-spacing:.02em}
+.parcel-mid b:not(:first-of-type){font:500 12.5px/1.45 var(--ff-mono);letter-spacing:.01em;overflow-wrap:anywhere}
 .parcel-barcode{height:52px;margin:10px 20px 18px;color:var(--ink)}
 .parcel-seal{
   position:absolute;right:18px;top:62px;
@@ -732,7 +681,8 @@ dialog .controls button:disabled{opacity:.35}
   color:var(--paper);will-change:transform,opacity;
   --a:#f2b33d;--b:#d9432b;
   --num-size:clamp(150px,min(22vw,36vh),340px);
-  --sun-size:calc(var(--num-size) * 1.1);
+  --sun-size:calc(var(--num-size) * 1.16);
+  --sun-right:8vw;--sun-top:50%;
 }
 #intro[data-i="1"]{--a:#e2563d;--b:#f2b33d}
 #intro[data-i="2"]{--a:#57d3c8;--b:#f2b33d}
@@ -745,8 +695,8 @@ dialog .controls button:disabled{opacity:.35}
   mask-image:linear-gradient(100deg,transparent 26%,#000 100%);
 }
 .intro-sun{
-  position:absolute;top:50%;translate:0 -50%;z-index:1;
-  right:calc(8vw + var(--num-size) * .42 - var(--sun-size) * .5);
+  position:absolute;top:var(--sun-top);translate:0 -50%;z-index:1;
+  right:var(--sun-right);
   width:var(--sun-size);aspect-ratio:1;border-radius:50%;
   background:var(--a);opacity:0;
   box-shadow:0 0 0 14px color-mix(in srgb,var(--a) 22%,transparent),0 0 0 30px color-mix(in srgb,var(--a) 10%,transparent);
@@ -760,10 +710,12 @@ dialog .controls button:disabled{opacity:.35}
 .intro-lines{position:absolute;inset:0;z-index:2;color:#ffe0b4;opacity:.55;pointer-events:none}
 .intro-lines svg{display:block;width:100%;height:100%}
 .intro-num{
-  position:absolute;right:8vw;top:50%;translate:0 -50%;z-index:2;
-  font:700 var(--num-size)/.85 var(--ff-display);letter-spacing:-.06em;
+  position:absolute;top:var(--sun-top);translate:0 -50%;z-index:2;
+  right:var(--sun-right);width:var(--sun-size);height:var(--sun-size);
+  display:flex;align-items:center;justify-content:center;
+  font:700 var(--num-size)/1 var(--ff-display);letter-spacing:-.06em;
   color:var(--paper);
-  text-shadow:10px 10px 0 var(--b),17px 17px 0 rgba(4,10,22,.4);
+  text-shadow:8px 9px 0 var(--b),14px 14px 0 rgba(4,10,22,.4);
   opacity:0;will-change:transform,opacity;
 }
 .intro-copy{
@@ -811,7 +763,6 @@ dialog .controls button:disabled{opacity:.35}
 /* paused / reduced motion */
 body.is-paused .hero-speed svg,
 body.is-paused .gulls i,
-body.is-paused .live-dot,
 body.is-paused .pr-rec{animation-play-state:paused}
 
 @media (prefers-reduced-motion:reduce){
@@ -858,29 +809,20 @@ body.is-paused .pr-rec{animation-play-state:paused}
       linear-gradient(180deg,rgba(6,16,32,.62) 0%,rgba(7,18,35,.22) 26%,rgba(7,18,35,.5) 62%,rgba(5,14,28,.9) 100%),
       linear-gradient(90deg,rgba(7,18,35,.55),transparent 70%);
   }
-  .hero-side{right:4vw;top:17vh;translate:none;gap:10px;opacity:.9}
-  .hero-word{font-size:clamp(62px,17vh,126px);-webkit-text-stroke-width:2px;opacity:.5;text-shadow:4px 4px 0 rgba(9,20,38,.25)}
-  .hero-sticker{width:68px;height:68px;font-size:13px;border-width:2px;box-shadow:0 0 0 3px var(--vermilion),4px 4px 0 rgba(9,20,38,.4)}
-  .hero-sticker small{font-size:6px}
-  .kicker{font-size:9.5px;gap:8px;letter-spacing:.11em}
-  .kicker span{font-size:9.5px;padding:4px 7px}
-  .home h1{font-size:clamp(42px,12vw,78px);margin:8px 0 6px}
-  .h1-seal{font-size:9.5px;padding:3px 5px;margin-left:8px;border-width:1.5px;border-radius:5px;box-shadow:2px 2px 0 rgba(8,20,38,.55)}
-  .hero-role{font-size:10px;letter-spacing:.09em;margin-bottom:8px}
-  .hero-blurb{font-size:13.5px;line-height:1.5;margin-bottom:14px;max-width:none}
+  .home h1{font-size:clamp(48px,15.5vw,104px);line-height:.94;margin:0 0 2px}
+  .hero-role{font-size:10.5px;letter-spacing:.09em;margin:8px 0 12px}
   .waybill{max-width:100%;box-shadow:4px 4px 0 var(--vermilion),7px 7px 0 rgba(7,18,35,.55);rotate:none;transform:rotate(-.6deg)}
   .waybill-head{padding:7px 10px;gap:8px;font-size:8.5px;letter-spacing:.09em}
   .waybill-head .barcode{width:54px;height:14px}
-  .waybill-route{padding:10px;gap:5px}
-  .waybill-route small{font-size:7.5px}
-  .waybill-route b{font-size:11.5px}
-  .waybill-route i{font-size:12px}
-  .waybill-foot{padding:7px 10px;font-size:8.5px;gap:6px}
+  .waybill-route{padding:9px 10px;gap:7px}
+  .waybill-route small{font-size:7px;letter-spacing:.08em;margin-bottom:2px}
+  .waybill-route b{font-size:10.5px;line-height:1.24}
+  .waybill-foot{padding:7px 10px;font-size:8.5px;letter-spacing:.04em;gap:6px}
   .waybill-foot em{font-size:8.5px}
 
   /* chapters : single column, fit to viewport */
   section.chapter{
-    grid-template-columns:minmax(0,1fr);gap:14px;align-content:center;align-items:center;
+    grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:14px;align-content:center;align-items:center;
     padding:102px 6vw 80px;
   }
   section.chapter>.copy{max-width:none;width:100%}
@@ -904,7 +846,6 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .manuscript-stamp{font-size:10.5px;padding:4px 7px;right:-10px;bottom:8px;border-width:2.5px}
 
   .cargo-meta{font-size:9px;gap:6px;margin:6px 0 8px}
-  .cargo-status{font-size:8.5px;padding:2px 5px}
   #project h2{margin:4px 0 8px}
   #project .metric{font-size:16px;margin:0 0 8px}
   .cargo-tags{gap:6px}
@@ -928,7 +869,7 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .route-log span{font-size:11px}
   .route-log small{font-size:7px}
   .route-log i{font-size:10px}
-  .manifest{width:100%;padding:16px 15px 58px;box-shadow:6px 6px 0 var(--fg),10px 10px 0 var(--accent);rotate:-1deg}
+  .manifest{width:100%;padding:16px 15px 24px;box-shadow:6px 6px 0 var(--fg),10px 10px 0 var(--accent);rotate:-1deg}
   .manifest-head{font-size:8px;padding-bottom:8px}
   .manifest h3{font-size:28px;margin:10px 0 2px}
   .manifest .role{font-size:9.5px!important;margin-bottom:8px!important}
@@ -936,7 +877,6 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .manifest-tags{gap:5px;margin:10px 0 12px}
   .manifest-tags span{font-size:9px;padding:3px 6px}
   .line{font-size:13px}
-  .manifest-stamp{right:12px;bottom:14px;font-size:10.5px;padding:4px 7px;border-width:2.5px}
 
   .contact h2{font-size:clamp(42px,13vw,76px);margin:4px 0 6px}
   .contact .lead{font-size:15px!important;margin-bottom:6px!important}
@@ -948,7 +888,7 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .parcel-mid{padding:10px 14px 4px}
   .parcel-mid small{font-size:8px;margin-top:5px}
   .parcel-mid b{font-size:15px}
-  .parcel-mid b:last-of-type{font-size:10px}
+  .parcel-mid b:not(:first-of-type){font-size:10.5px;line-height:1.4}
   .parcel-barcode{margin:6px 14px 10px;height:32px}
   .parcel-seal{right:11px;top:44px;width:40px;height:40px;font-size:16px;border-width:2px;outline-offset:-5px}
   .parcel-word{font-size:26px;right:12px;bottom:42px}
@@ -959,10 +899,8 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .intro-copy small{font-size:10px;letter-spacing:.12em}
   .intro-copy h2{font-size:clamp(44px,13vw,80px)}
   .intro-copy p{font-size:13.5px;max-width:30ch}
-  #intro{--num-size:clamp(104px,27vh,220px)}
-  .intro-sun{top:63%;right:calc(5vw + var(--num-size) * .42 - var(--sun-size) * .5)}
-  .intro-num{right:6vw;top:63%}
-  .intro-stamp{right:6vw;top:auto;bottom:calc(37% + var(--num-size) * .55 + 12px);padding:8px 11px;border-width:3px;border-radius:8px}
+  #intro{--num-size:clamp(104px,27vh,220px);--sun-right:5vw;--sun-top:63%}
+  .intro-stamp{right:6vw;top:auto;bottom:calc(37% + var(--num-size) * .58 + 12px);padding:8px 11px;border-width:3px;border-radius:8px}
   .intro-stamp b{font-size:12px}
   .intro-stamp span{font-size:6.5px}
   .intro-route{left:6vw;bottom:calc(4.5vh + 46px);width:88vw}
@@ -1005,9 +943,8 @@ body.is-paused .pr-rec{animation-play-state:paused}
   #step span{width:26px;height:26px;font-size:13px}
   #step small{font-size:11px}
   .hero-copy{padding:94px 6vw 76px;justify-content:center}
-  .hero-blurb{font-size:13px;line-height:1.46;margin-bottom:12px}
+  .hero-role{font-size:10px;margin:6px 0 9px}
   .waybill{box-shadow:3px 3px 0 var(--vermilion),5px 5px 0 rgba(7,18,35,.5)}
-  .hero-side{top:15vh}
 
   section.chapter{padding:92px 5.5vw 70px;gap:10px}
   h2{font-size:clamp(24px,6.8vw,40px);margin:8px 0 9px}
@@ -1044,7 +981,7 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .route-log span{font-size:9.5px}
   .route-log small{font-size:6px}
   .route-log i{font-size:9px}
-  .manifest{padding:11px 12px 42px;box-shadow:4px 4px 0 var(--fg),7px 7px 0 var(--accent)}
+  .manifest{padding:11px 12px 18px;box-shadow:4px 4px 0 var(--fg),7px 7px 0 var(--accent)}
   .manifest-head{font-size:7px;padding-bottom:6px}
   .manifest h3{font-size:22px;margin:6px 0 1px}
   .manifest .role{font-size:8px!important;margin-bottom:5px!important}
@@ -1052,7 +989,6 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .manifest-tags{gap:4px;margin:6px 0 8px}
   .manifest-tags span{font-size:8px;padding:2px 5px}
   .line{font-size:11.5px}
-  .manifest-stamp{right:9px;bottom:10px;font-size:9px;padding:3px 6px;border-width:2px}
 
   .contact h2{font-size:clamp(36px,11vw,64px);margin:2px 0 6px}
   .contact .mail{font-size:clamp(14px,4.4vw,22px)}
@@ -1063,24 +999,22 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .parcel-mid{padding:7px 11px 3px}
   .parcel-mid small{font-size:7px;margin-top:4px}
   .parcel-mid b{font-size:13px}
-  .parcel-mid b:last-of-type{font-size:8.5px}
+  .parcel-mid b:not(:first-of-type){font-size:9px;line-height:1.35}
   .parcel-barcode{margin:4px 11px 7px;height:22px}
   .parcel-seal{right:9px;top:33px;width:32px;height:32px;font-size:13px}
   .parcel-word{font-size:20px;right:10px;bottom:32px}
-
-  .hero-word{font-size:clamp(52px,15vh,100px)}
-  .hero-sticker{width:58px;height:58px;font-size:11px}
 }
 
 @media (max-width:980px) and (max-height:620px){
-  .hero-side{display:none}
-  .hero-blurb{font-size:12.5px;margin-bottom:10px}
+  section.chapter{padding-top:86px;padding-bottom:60px}
+  .work .links{margin-top:6px}
+  .work .controls{margin-top:6px}
   .waybill-head{padding:5px 9px}
   .waybill-route{padding:7px 9px}
   .waybill-foot{padding:5px 9px}
   .about .manifest p{font-size:11px!important}
   .about .manifest-tags{display:none}
-  .about .manifest{padding-bottom:34px}
+  .about .manifest{padding-bottom:16px}
   .contact .parcel{display:none}
 }
 
@@ -1096,14 +1030,13 @@ body.is-paused .pr-rec{animation-play-state:paused}
   #step{padding:3px 10px 3px 4px}
   #step span{width:26px;height:26px}
   .hero-copy{position:absolute;left:5vw;top:53%;translate:0 -50%;width:min(660px,58vw);display:block;min-height:0;padding:0}
-  .home h1{font-size:min(7vw,13.5vh);margin:4px 0 2px}
-  .hero-blurb{font-size:12px;line-height:1.42;margin-bottom:8px}
+  .home h1{font-size:min(7.6vw,15vh);line-height:.94;margin:0 0 2px}
+  .hero-role{font-size:9.5px;margin:5px 0 7px}
   .waybill{max-width:min(100%,500px)}
   .waybill-head{padding:4px 10px;font-size:8px}
   .waybill-route{padding:6px 10px}
   .waybill-route b{font-size:11px}
   .waybill-foot{padding:4px 10px;font-size:8px}
-  .hero-side{display:none}
   section.chapter{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3vw;align-content:center;padding:70px 5vw 54px}
   .paper .art{display:block;width:min(23vw,36vh)}
   .manuscript-stamp{font-size:9px;padding:3px 6px}
@@ -1132,14 +1065,13 @@ body.is-paused .pr-rec{animation-play-state:paused}
   #sample button{padding:4px 8px;font-size:10px}
   #sample .pods b{width:30px;height:26px}
   #sample.ticket strong{font-size:11px;padding:5px}
-  .about .manifest{padding:9px 10px 34px;box-shadow:4px 4px 0 var(--fg),6px 6px 0 var(--accent)}
+  .about .manifest{padding:9px 10px 18px;box-shadow:4px 4px 0 var(--fg),6px 6px 0 var(--accent)}
   .manifest-head{font-size:6.5px;padding-bottom:4px}
   .manifest h3{font-size:19px;margin:4px 0 1px}
   .manifest .role{font-size:7px!important;margin-bottom:3px!important}
   .manifest p{font-size:10px!important;line-height:1.34!important;margin-bottom:4px}
   .manifest-tags{display:none}
   .line{font-size:10px}
-  .manifest-stamp{font-size:8px;padding:2px 5px;right:7px;bottom:8px}
   .route-log{padding:5px 7px;gap:2px 4px;margin:6px 0 2px}
   .route-log span{font-size:8px}
   .route-log small{font-size:5.5px}
@@ -1154,16 +1086,14 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .parcel-mid{padding:5px 9px 2px}
   .parcel-mid small{font-size:6px;margin-top:2px}
   .parcel-mid b{font-size:10.5px}
-  .parcel-mid b:last-of-type{font-size:7.5px}
+  .parcel-mid b:not(:first-of-type){font-size:7.5px;line-height:1.35}
   .parcel-barcode{margin:3px 9px 5px;height:16px}
   .parcel-seal{right:7px;top:26px;width:26px;height:26px;font-size:10px}
   .parcel-word{display:none}
   .intro-copy{left:6vw;top:10vh;max-width:50vw}
   .intro-copy h2{font-size:min(8vw,15vh)}
   .intro-copy p{font-size:11px;max-width:34ch}
-  #intro{--num-size:min(26vh,150px)}
-  .intro-sun{top:58%;right:calc(6vw + var(--num-size) * .42 - var(--sun-size) * .5)}
-  .intro-num{top:58%;right:6vw}
+  #intro{--num-size:min(26vh,150px);--sun-right:6vw;--sun-top:58%}
   .intro-stamp{top:9vh;bottom:auto;right:5vw;padding:5px 8px}
   .intro-stamp b{font-size:9px}
   .intro-stamp span{display:none}
@@ -1183,7 +1113,6 @@ body.is-paused .pr-rec{animation-play-state:paused}
 }
 
 @media (max-width:420px){
-  .hero-side{display:none}
   .nav-code{display:none}
   nav button{padding:5px 0}
   nav button span:last-child{font-size:11px}
@@ -1196,15 +1125,18 @@ body.is-paused .pr-rec{animation-play-state:paused}
   #pause{padding:5px 8px;font-size:10px}
   #num{font-size:8.5px}
   #step small{font-size:10px}
+  .waybill-foot{font-size:7.5px;letter-spacing:.02em}
+  .waybill-foot em{font-size:7.5px}
 }
 
 @media (max-height:560px) and (min-width:981px){
   header{top:2vh}
   footer{bottom:2vh}
   .brand img{height:42px}
-  .hero-copy{top:52%;width:min(640px,56vw)}
-  .home h1{font-size:min(7vw,14vh);margin:6px 0 4px}
-  .hero-blurb{margin-bottom:12px;font-size:13.5px}
+  .hero-copy{top:52%;width:min(1080px,74vw)}
+  .home h1{font-size:clamp(56px,min(9.6vw,17vh),132px);line-height:.93;margin:0 0 2px}
+  .hero-role{margin:10px 0 14px;font-size:11px}
+  .waybill{max-width:600px}
   .waybill-head{padding:6px 12px}
   .waybill-route{padding:8px 12px}
   .waybill-foot{padding:6px 12px}
@@ -1230,7 +1162,7 @@ body.is-paused .pr-rec{animation-play-state:paused}
   #sample q{font-size:18px}
   #sample output{font-size:10px;padding-top:6px}
   #sample button{padding:6px 10px;font-size:11px}
-  .about .manifest{padding:16px 20px 60px;width:min(100%,470px)}
+  .about .manifest{padding:16px 20px 26px;width:min(100%,470px)}
   .manifest-head{font-size:8.5px;padding-bottom:8px}
   .manifest h3{font-size:30px;margin:9px 0 2px}
   .manifest .role{font-size:9.5px!important;margin-bottom:7px!important}
@@ -1238,7 +1170,6 @@ body.is-paused .pr-rec{animation-play-state:paused}
   .manifest-tags{gap:5px;margin:9px 0 11px}
   .manifest-tags span{font-size:9px;padding:3px 6px}
   .line{font-size:12px}
-  .manifest-stamp{right:14px;bottom:12px;font-size:10px;padding:4px 7px;border-width:2.5px}
   .route-log{padding:10px 12px;gap:5px 6px;margin:12px 0 4px}
   .route-log span{font-size:11px}
   .route-log small{font-size:7.5px}
