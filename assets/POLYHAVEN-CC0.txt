@@ -1,4 +1,0 @@
-Assets in this directory are sourced from Poly Haven (https://polyhaven.com/) under the CC0 1.0 Universal Public Domain Dedication:
-- coastal_sky_1k.hdr (aristea_wreck_puresky_1k.hdr)
-- corrugated_diff.jpg / corrugated_nor.jpg (corrugated_iron_02)
-- concrete_diff.jpg / concrete_nor.jpg (concrete_floor_02)
