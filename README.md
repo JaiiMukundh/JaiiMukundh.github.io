@@ -12,8 +12,8 @@ Static GitHub Pages deployment with no build step:
 - `style.css` — theme, responsive layouts, and transition styling. Self-hosted SIL OFL-1.1 Latin variable fonts in `fonts/`.
 - `motion.js` — ambient dust canvas, decorative line work, and the layered terminal-to-rail premiere (about 6 seconds).
 - `scene.js` — section state machine, gesture and keyboard navigation, transitions, project demos, paper reader, and email copy.
-- `assets/` — original SVG illustrations and header logo (`hero-scene.svg`, `premiere-*.svg`, `logo.png`, `logo-mark.svg`).
-- `favicon.svg` — JM monogram favicon.
+- `assets/` — original SVG illustrations (`hero-scene.svg`, `premiere-*.svg`).
+- `favicon.svg` — JM monogram, used as the favicon and the header logo.
 - `paper-pages/`, `paper.pdf`, `resume.pdf`, `resume-ml.pdf` — paper reader pages, IEEE AIEI 2027 paper, and résumés.
 
 ## Navigation
