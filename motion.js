@@ -22,7 +22,7 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0, h = 0, dpr = 1, motes = [], raf = 0, last = 0, paused = false;
     const rand = (a, b) => a + Math.random() * (b - a);
-    const target = () => (w < 700 ? 8 : 14);
+    const target = () => (w < 700 ? 6 : 10);
     function make(initial = false, temp = false) {
       const s = rand(1.3, 3.6);
       return {
@@ -35,7 +35,7 @@
     }
     function reset() { motes = Array.from({ length: target() }, () => make(true)); }
     function resize() {
-      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      dpr = 1;
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
@@ -131,26 +131,6 @@
     host.appendChild(svg);
   }
 
-  /* ---------- diagonal speed streaks ---------- */
-  function drawStreaks(host, { count = 18, seed = 5 } = {}) {
-    if (!host) return;
-    host.innerHTML = '';
-    const rnd = prng(seed);
-    const svg = el('svg', { viewBox: '0 0 1600 900', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
-    for (let i = 0; i < count; i++) {
-      const y = rnd() * 980 - 40;
-      const len = 260 + rnd() * 720;
-      const x = -200 + rnd() * 1300;
-      const line = el('line', {
-        x1: x.toFixed(0), y1: y.toFixed(0), x2: (x + len).toFixed(0), y2: (y + len * .09).toFixed(0),
-        stroke: 'currentColor', 'stroke-width': (2 + rnd() * 8).toFixed(1),
-        'stroke-linecap': 'round', opacity: (.12 + rnd() * .3).toFixed(2)
-      });
-      svg.appendChild(line);
-    }
-    host.appendChild(svg);
-  }
-
   /* ---------- premiere : container terminal -> departing freight express ---------- */
   function createPremiere(root) {
     if (!root) return { paint() {}, reset() {} };
@@ -163,7 +143,7 @@
       front: root.querySelector('.pr-streaks-front')
     };
     const bars = [...root.querySelectorAll('.pr-bar')];
-    const hud = [...root.querySelectorAll('.pr-hud, .pr-caption')];
+    const hud = [...root.querySelectorAll('.pr-hud')];
     const title = root.querySelector('.pr-title');
     const stamp = root.querySelector('.pr-stamp');
     const wipes = [...root.querySelectorAll('.pr-wipe i')];
@@ -220,30 +200,14 @@
   const drift = createDrift(document.getElementById('drift'));
   const premiereRoot = document.getElementById('premiere');
   const premiere = createPremiere(premiereRoot);
-  if (premiereRoot) premiere.reset();
+  if (premiereRoot) {
+    premiere.reset();
+    premiereRoot.querySelectorAll('img').forEach(img => { if (img.decode) img.decode().catch(() => {}); });
+  }
 
   /* prepare static decorative SVG layers */
-  drawBurst(document.querySelector('.intro-lines'), { count: 52, cx: .5, cy: .48, seed: 9, opacity: .3 });
-  drawBurst(document.querySelector('.slash-lines'), { count: 36, cx: 1.08, cy: .42, seed: 31, opacity: .4 });
-  drawStreaks(document.querySelector('.hero-speed'), { count: 14, seed: 3 });
-
-  /* subtle pointer parallax on the hero scene, rAF-throttled */
-  const world = document.getElementById('world');
-  if (world && matchMedia('(pointer:fine)').matches) {
-    let px = '', py = '', queued = false;
-    const apply = () => {
-      queued = false;
-      world.style.setProperty('--px', px);
-      world.style.setProperty('--py', py);
-    };
-    addEventListener('pointermove', ev => {
-      if (document.body.classList.contains('is-paused') || document.body.dataset.view !== '0') return;
-      const x = ev.clientX / innerWidth - .5, y = ev.clientY / innerHeight - .5;
-      px = (x * -16).toFixed(1) + 'px';
-      py = (y * -10).toFixed(1) + 'px';
-      if (!queued) { queued = true; requestAnimationFrame(apply); }
-    }, { passive: true });
-  }
+  drawBurst(document.querySelector('.intro-lines'), { count: 38, cx: .5, cy: .48, seed: 9, opacity: .28 });
+  drawBurst(document.querySelector('.slash-lines'), { count: 28, cx: 1.08, cy: .42, seed: 31, opacity: .38 });
 
   window.FX = { drift, premiere, clamp, smooth, glide, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches };
 })();

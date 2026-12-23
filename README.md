@@ -8,11 +8,11 @@ Personal portfolio for Jaii Mukundh A: backend engineering, applied ML, and IEEE
 
 Static GitHub Pages deployment with no build step:
 
-- `index.html` — markup for five sections: Home (port terminal), Research, Projects, About, Contact.
+- `index.html` — markup for five sections: Home (Across the Ghats), Research, Projects, About, Contact.
 - `style.css` — theme, responsive layouts, and transition styling. Self-hosted SIL OFL-1.1 Latin variable fonts in `fonts/`.
-- `motion.js` — ambient dust canvas, decorative line work, and the layered terminal-to-rail premiere (about 6 seconds).
+- `motion.js` — decorative line work, and the layered terminal-to-rail premiere (about 6 seconds).
 - `scene.js` — section state machine, gesture and keyboard navigation, transitions, project demos, paper reader, and email copy.
-- `assets/` — original SVG illustrations (`hero-scene.svg`, `premiere-*.svg`).
+- `assets/` — the Home railway illustration (`ghats.svg`) and layered transition artwork.
 - `favicon.svg` — JM monogram, used as the favicon and the header logo.
 - `paper-pages/`, `paper.pdf`, `resume.pdf`, `resume-ml.pdf` — paper reader pages, IEEE AIEI 2027 paper, and résumés.
 
@@ -21,7 +21,7 @@ Static GitHub Pages deployment with no build step:
 - Scroll or swipe: the first distinct gesture after arriving is ignored; the next distinct gesture moves to the next or previous section.
 - Arrow keys / Page Up / Page Down / Space: direct section navigation. Left and Right switch projects while on Projects.
 - Nav buttons, the step button, and the header logo jump directly to a section.
-- Pause (`Ⅱ Pause`) freezes transitions and ambient motion. `prefers-reduced-motion` starts paused with instant section changes.
+- Pause (play/pause control) freezes transitions and ambient motion. `prefers-reduced-motion` starts paused with instant section changes.
 - Research opens a 7-page paper reader (scroll / arrow keys to turn pages, zoom, PDF link).
 
 ## Content

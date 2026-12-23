@@ -10,11 +10,11 @@ let last = 0, run = null;
 const chapters = [
   { name: 'Home', code: '00', stamp: 'HELLO', stampNote: 'BENGALURU, IN', note: 'Backend systems, applied ML, and supply-chain research.' },
   { name: 'Research', code: '01', stamp: 'ACCEPTED', stampNote: 'IEEE AIEI 2027', note: 'How small language models turn supply-chain news into structured events.' },
-  { name: 'Projects', code: '02', stamp: 'SELECTED', stampNote: 'PROJECTS · 01–04', note: 'Four projects across event extraction, prediction serving, booking and freight audits.' },
-  { name: 'About', code: '03', stamp: 'BENGALURU', stampNote: 'MIT MANIPAL · IIT MADRAS', note: 'My studies at MIT Manipal and IIT Madras, and my time at FORMCEPT.' },
-  { name: 'Contact', code: '04', stamp: 'SAY HELLO', stampNote: 'EMAIL · GITHUB · LINKEDIN', note: 'Email, GitHub and LinkedIn.' }
+  { name: 'Projects', code: '02', stamp: 'SELECTED', stampNote: 'FOUR PROJECTS', note: 'Four projects across event extraction, prediction serving, booking and freight audits.' },
+  { name: 'About', code: '03', stamp: 'BENGALURU', stampNote: 'MIT MANIPAL, IIT MADRAS', note: 'My studies at MIT Manipal and IIT Madras, and my time at FORMCEPT.' },
+  { name: 'Contact', code: '04', stamp: 'SAY HELLO', stampNote: 'EMAIL, GITHUB, LINKEDIN', note: 'Email, GitHub and LinkedIn.' }
 ];
-const labels = ['Next stop · Research', 'Next stop · Projects', 'Next stop · About', 'Next stop · Contact', 'Back home'];
+const labels = ['Next: Research', 'Next: Projects', 'Next: About', 'Next: Contact', 'Back home'];
 const clamp = n => Math.max(0, Math.min(1, n));
 const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };
 const glide = n => 1 - Math.pow(1 - clamp(n), 4);
@@ -34,7 +34,7 @@ function resetIntroStyles() {
 function fillIntro(i) {
   const c = chapters[i];
   intro.dataset.i = i;
-  intro.querySelector('.intro-copy small').innerHTML = 'Jaii Mukundh A <span>·</span> CHAPTER ' + c.code + ' / 04';
+  intro.querySelector('.intro-copy small').textContent = 'Chapter ' + c.code + ' of 04';
   intro.querySelector('.intro-copy h2').textContent = c.name;
   intro.querySelector('.intro-copy p').textContent = c.note;
   intro.querySelector('.intro-num').textContent = c.code;
@@ -58,16 +58,16 @@ const introEls = {
 
 /* ---------- motion / pause ---------- */
 function motion() {
-  pause.textContent = paused ? '▶ Play' : 'Ⅱ Pause';
+  pause.innerHTML = '<i class="motion-icon ' + (paused ? 'play' : 'pause') + '" aria-hidden="true"></i><span>' + (paused ? 'Play' : 'Pause') + '</span>';
   pause.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion');
-  pause.title = 'Pause or resume the journey and ambient motion';
+  pause.title = 'Pause or resume transitions';
   body.classList.toggle('is-paused', paused);
 }
 pause.onclick = () => {
   paused = !paused;
   if (paused) { if (run) run.frozen = true; }
   else if (run) { run.frozen = false; run.stamp = performance.now(); }
-  FX.drift.setPaused(paused);
+  FX.drift.setPaused(paused || !!run);
   motion();
 };
 
@@ -165,28 +165,30 @@ function paintReveal(i, f) {
   if (i === 0) {
     intro.style.transform = 'translate3d(0,' + (-101 * a).toFixed(2) + '%,0)';
     intro.style.opacity = (1 - smooth(clamp(f / .7))).toFixed(3);
-    s.style.transform = 'scale(' + (1.06 - .06 * b).toFixed(4) + ')';
+    s.style.transform = 'translate3d(0,' + ((1 - b) * 1.6).toFixed(2) + 'vh,0)';
     s.style.opacity = clamp(f / .35).toFixed(3);
   } else if (i === 1) {
-    intro.style.transform = 'scale(' + (1 + a * .16).toFixed(3) + ')';
-    intro.style.opacity = (1 - smooth(clamp(f / .7))).toFixed(3);
-    s.style.transform = 'scale(' + (1.08 - .08 * b).toFixed(4) + ')';
-    if (copy) copy.style.translate = '0 ' + ((1 - b) * 46).toFixed(1) + 'px';
-    if (art) art.style.translate = ((1 - b) * 90).toFixed(1) + 'px 0';
+    intro.style.transform = 'translate3d(0,' + (-9 * a).toFixed(2) + 'vh,0)';
+    intro.style.opacity = (1 - smooth(clamp(f / .72))).toFixed(3);
+    s.style.transform = 'translate3d(0,' + ((1 - b) * 2).toFixed(2) + 'vh,0)';
+    s.style.opacity = clamp(f / .35).toFixed(3);
+    if (copy) copy.style.translate = '0 ' + ((1 - b) * 16).toFixed(1) + 'px';
+    if (art) art.style.translate = ((1 - b) * 32).toFixed(1) + 'px 0';
   } else if (i === 2) {
     intro.style.transform = 'translate3d(' + (-101 * a).toFixed(2) + '%,0,0)';
     s.style.transform = 'translate3d(' + (100 * (1 - a)).toFixed(2) + '%,0,0)';
-    if (art) art.style.translate = ((1 - glide(clamp((f - .4) / .6))) * 110).toFixed(1) + 'px 0';
+    if (art) art.style.translate = ((1 - glide(clamp((f - .4) / .6))) * 50).toFixed(1) + 'px 0';
   } else if (i === 3) {
-    intro.style.transform = 'scale(' + (1 + a * 1.15).toFixed(3) + ')';
-    intro.style.opacity = (1 - smooth(clamp(f / .68))).toFixed(3);
-    s.style.transform = 'scale(' + (.88 + .12 * b).toFixed(4) + ')';
-    if (copy) copy.style.translate = (-56 * (1 - b)).toFixed(1) + 'px 0';
-    if (art) art.style.translate = (56 * (1 - b)).toFixed(1) + 'px 0';
+    intro.style.transform = 'translate3d(0,' + (-8 * a).toFixed(2) + 'vh,0)';
+    intro.style.opacity = (1 - smooth(clamp(f / .7))).toFixed(3);
+    s.style.transform = 'translate3d(0,' + ((1 - b) * 2).toFixed(2) + 'vh,0)';
+    s.style.opacity = clamp(f / .35).toFixed(3);
+    if (copy) copy.style.translate = (-24 * (1 - b)).toFixed(1) + 'px 0';
+    if (art) art.style.translate = (24 * (1 - b)).toFixed(1) + 'px 0';
   } else {
     intro.style.transform = 'translate3d(0,' + (-101 * a).toFixed(2) + '%,0)';
     intro.style.opacity = (1 - smooth(clamp(f / .8))).toFixed(3);
-    s.style.transform = 'translateY(' + ((1 - b) * 18).toFixed(2) + '%)';
+    s.style.transform = 'translate3d(0,' + ((1 - b) * 2.4).toFixed(2) + 'vh,0)';
     s.style.opacity = clamp(f / .4).toFixed(3);
   }
   if (f >= 1) intro.style.opacity = 0;
@@ -199,6 +201,7 @@ function paint(phase, i, f) {
 }
 function enter(phase, i) {
   body.dataset.phase = phase;
+  FX.drift.setPaused(true);
   if (phase === 'slash') {
     const c = chapters[i];
     gate.hidden = false;
@@ -212,7 +215,6 @@ function enter(phase, i) {
   } else if (phase === 'premiere') {
     premiere.hidden = false;
     FX.premiere.reset();
-    FX.drift.burst();
     intro.hidden = true;
     label('In transit', '↘');
   } else if (phase === 'intro') {
@@ -252,6 +254,7 @@ function rest(i) {
   ignoreWheel = true;
   ignoreTouch = true;
   body.dataset.phase = 'idle';
+  FX.drift.setPaused(paused);
 }
 function tick(now) {
   requestAnimationFrame(tick);
@@ -337,8 +340,8 @@ const items = [
     url: 'https://github.com/JaiiMukundh/mlplatform'
   },
   {
-    code: '03', kind: 'In progress', title: 'Exam booking portal',
-    tags: ['Concurrency', 'Seat locking', 'In progress'],
+    code: '03', kind: '', title: 'Exam booking portal',
+    tags: ['Concurrency', 'Seat locking'],
     desc: 'An exam seat-booking system that handles concurrent requests for the same seat without double-booking.',
     metric: 'In progress', url: ''
   },
@@ -355,11 +358,13 @@ function project(n) {
   const p = items[current];
   const el = $('#project');
   el.innerHTML =
-    '<div class="cargo-meta"><span class="cargo-code">' + p.code + ' / 04</span><span class="cargo-manifest">' + p.kind + '</span></div>' +
     '<h2 id="work-title">' + p.title + '</h2>' +
     '<p>' + p.desc + '</p>' +
-    '<strong class="metric">' + p.metric + '</strong>' +
-    '<div class="cargo-tags">' + p.tags.map(t => '<span>' + t + '</span>').join('') + '</div>' +
+    (p.metric ? '<strong class="metric">' + p.metric + '</strong>' : '') +
+    '<div class="cargo-tags">' +
+      (p.kind ? '<span class="cargo-kind">' + p.kind + '</span>' : '') +
+      p.tags.map(t => '<span>' + t + '</span>').join('') +
+    '</div>' +
     (p.url ? '<div class="links"><a target="_blank" rel="noopener noreferrer" href="' + p.url + '">View on GitHub ↗</a></div>' : '');
   $('#count').textContent = p.code + ' / 04';
   demo(current);
@@ -372,25 +377,25 @@ function demo(n) {
   sample.className = 'art' + (n === 2 ? ' ticket' : '');
   sample.dataset.code = items[n].code;
   sample.innerHTML = [
-    '<small>Example headline</small><q>A strike at Chennai port delayed three outbound vessels.</q><output>Extract the disruption</output><button>Run example ↗</button>',
-    '<small>Failover test</small><div class="pods"><b></b><b></b><b></b></div><output>3 pods online · Serving predictions</output><button>Take one offline ↗</button>',
-    '<small>Seat booking</small><strong>Seat 24A &nbsp; / &nbsp; Available</strong><output>One seat. Two requests.</output><button>Book both at once ↗</button>',
-    '<small>Freight invoice</small><svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 75 Q80 -30 155 45 T288 16"/><path stroke-dasharray="4 6" d="M12 75 L288 16"/><circle cx="12" cy="75" r="6"/><circle cx="288" cy="16" r="6"/></svg><output>Invoice ₹24,000 · Benchmark ₹20,000</output><button>Check variance ↗</button>'
+    '<small>Example headline</small><q>A strike at Chennai port delayed three outbound vessels.</q><output>Extract the disruption</output><button>Run example</button>',
+    '<small>Failover test</small><div class="pods"><b></b><b></b><b></b></div><output>3 pods online. Serving predictions.</output><button>Take one offline</button>',
+    '<small>Seat booking</small><strong>Seat 24A / Available</strong><output>One seat. Two requests.</output><button>Book both at once</button>',
+    '<small>Freight invoice</small><svg viewBox="0 0 300 96" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 75 Q80 -30 155 45 T288 16"/><path stroke-dasharray="4 6" d="M12 75 L288 16"/><circle cx="12" cy="75" r="6"/><circle cx="288" cy="16" r="6"/></svg><output>Invoice ₹24,000 vs benchmark ₹20,000</output><button>Check variance</button>'
   ][n];
   const b = sample.querySelector('button');
   b.onclick = () => {
     if (b.dataset.done) { demo(n); return; }
-    b.dataset.done = '1'; b.textContent = 'Reset ↺';
+    b.dataset.done = '1'; b.textContent = 'Reset';
     if (paused) sample.classList.add('is-paused');
     if (!n) sample.querySelector('q').innerHTML = 'A <mark>strike at Chennai port</mark> delayed three outbound vessels.';
     if (n === 1) sample.querySelector('.pods b').classList.add('off');
     if (n === 2) { sample.querySelector('strong').textContent = 'Seat 24A / Reserved'; sample.classList.add('booked'); }
     if (n === 3) sample.classList.add('flagged');
     sample.querySelector('output').textContent = [
-      'Strike · Chennai port · 3 vessels delayed',
-      '2 online · Traffic rerouted · 0 drops',
+      'Strike at Chennai port. 3 vessels delayed.',
+      '2 pods online, traffic rerouted, 0 dropped requests',
       'First request confirmed. Second request declined.',
-      '₹4,000 above benchmark · +20%'
+      '₹4,000 above benchmark (+20%)'
     ][n];
     if (!paused && sample.animate) sample.animate([{ transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1)' : 'translateY(0) scale(1)' }, { transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1.025)' : 'translateY(-2px) scale(1.015)' }, { transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1)' : 'translateY(0) scale(1)' }], { duration: 300, easing: 'ease-out' });
   };

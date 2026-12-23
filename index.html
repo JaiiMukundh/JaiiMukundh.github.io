@@ -4,40 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Jaii Mukundh A — Backend Engineering &amp; Applied ML</title>
-<meta name="description" content="Jaii Mukundh A — software engineer and researcher working on backend systems, applied ML, and supply-chain event extraction.">
+<title>Jaii Mukundh A | Backend Engineering &amp; Applied ML</title>
+<meta name="description" content="Jaii Mukundh A, software engineer and researcher working on backend systems, applied ML, and supply-chain event extraction.">
 <meta name="theme-color" content="#14213a">
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-view="0" data-phase="idle">
 
-<!-- HERO WORLD : cel-shaded container port terminal illustration -->
-<div id="world" aria-hidden="true">
-  <img id="hero-art" src="assets/hero-scene.svg" alt="">
-  <div class="hero-glow"></div>
-  <div class="hero-tint"></div>
-  <div class="gulls"><i></i><i></i><i></i></div>
-  <div class="hero-speed" aria-hidden="true"></div>
-</div>
+<!-- GRAIN + GOLDEN-HOUR DRIFT -->
 <div class="grain" aria-hidden="true"></div>
 <canvas id="drift" aria-hidden="true"></canvas>
 
 <!-- MOTION PREMIERE : terminal -> research express run -->
 <div id="premiere" hidden aria-hidden="true">
   <div class="pr-stage">
-    <img class="pr-layer pr-sky" src="assets/premiere-sky.svg" alt="">
-    <img class="pr-layer pr-wide pr-bridge" src="assets/premiere-bridge.svg" alt="">
-    <img class="pr-layer pr-wide pr-streaks pr-streaks-back" src="assets/premiere-streaks-back.svg" alt="">
-    <img class="pr-layer pr-wide pr-train" src="assets/premiere-train.svg" alt="">
-    <img class="pr-layer pr-wide pr-fore" src="assets/premiere-fore.svg" alt="">
-    <img class="pr-layer pr-wide pr-streaks pr-streaks-front" src="assets/premiere-streaks-front.svg" alt="">
+    <img class="pr-layer pr-sky" src="assets/premiere-sky.webp" alt="">
+    <img class="pr-layer pr-wide pr-bridge" src="assets/premiere-bridge.webp" alt="">
+    <img class="pr-layer pr-wide pr-streaks pr-streaks-back" src="assets/premiere-streaks-back.webp" alt="">
+    <img class="pr-layer pr-wide pr-train" src="assets/premiere-train.webp" alt="">
+    <img class="pr-layer pr-wide pr-fore" src="assets/premiere-fore.webp" alt="">
+    <img class="pr-layer pr-wide pr-streaks pr-streaks-front" src="assets/premiere-streaks-front.webp" alt="">
   </div>
   <div class="pr-vignette"></div>
   <div class="pr-bars"><i class="pr-bar top"></i><i class="pr-bar bottom"></i></div>
   <div class="pr-hud pr-hud-tl"><span>01</span><strong>RESEARCH</strong></div>
-  <div class="pr-hud pr-hud-tr"><i class="pr-rec"></i> NEXT STOP</div>
-  <div class="pr-caption">Next stop — <b>Research</b></div>
+  <div class="pr-hud pr-hud-tr">Jaii Mukundh A</div>
   <div class="pr-title">
     <span class="pr-kicker">CHAPTER 01</span>
     <strong class="pr-word">Research</strong>
@@ -70,12 +62,12 @@
   </div>
   <div class="intro-stamp" aria-hidden="true"><b></b><span></span></div>
   <div class="intro-route" aria-hidden="true"></div>
-  <div class="intro-meta" aria-hidden="true"><span>Jaii Mukundh A · 2026</span><span class="intro-barcode"></span></div>
+  <div class="intro-meta" aria-hidden="true"><span>Jaii Mukundh A, 2026</span><span class="intro-barcode"></span></div>
 </aside>
 
 <header>
-  <button class="brand" data-to="0" aria-label="Jaii Mukundh A — Home">
-    <img src="favicon.svg" alt="" width="64" height="64">
+  <button class="brand" data-to="0" aria-label="Jaii Mukundh A, Home">
+    <span aria-hidden="true"></span>
   </button>
   <nav aria-label="Stops">
     <button data-to="0" aria-current="page"><span class="nav-code">00</span><span>Home</span></button>
@@ -88,40 +80,31 @@
 </header>
 
 <main>
-  <!-- 00 HOME : port terminal -->
+  <!-- 00 HOME -->
   <section class="home" aria-label="Home">
+    <div id="world" aria-hidden="true"><img src="assets/ghats.svg" alt="" fetchpriority="high"></div>
     <div class="hero-copy copy">
-      <h1>Jaii <span class="h1-name"><em>Mukundh</em> A</span></h1>
-      <p class="hero-role">Backend engineering <b>·</b> Applied ML</p>
-      <div class="waybill" aria-label="At a glance">
-        <div class="waybill-head"><span>At a glance</span><span class="barcode" aria-hidden="true"></span></div>
-        <div class="waybill-route">
-          <span><small>Based in</small><b>Bengaluru, India</b></span>
-          <span><small>Studying</small><b>MIT Manipal · IIT Madras</b></span>
-          <span><small>Focus</small><b>Backend systems · Applied ML</b></span>
-        </div>
-        <button class="waybill-foot" type="button" data-to="1">
-          <span>Paper accepted · IEEE AIEI 2027</span><em>Read it →</em>
-        </button>
-      </div>
+      <h1><span>Jaii</span> Mukundh A</h1>
+      <p class="hero-role">Backend engineering and <i>applied ML</i></p>
+      <button class="hero-paper" type="button" data-to="1">
+        <span>IEEE AIEI 2027</span> Read the paper ↗
+      </button>
     </div>
   </section>
 
   <!-- 01 RESEARCH -->
   <section hidden class="paper chapter" aria-labelledby="research-title">
-    <span class="deco-word" aria-hidden="true">Research</span>
     <span class="deco-sun" aria-hidden="true"></span>
     <article class="copy">
-      <div class="label"><b>01</b> Research</div>
       <h2 id="research-title">Building Resource-Efficient Structured Event Extraction Systems with <i>Small Language Models</i></h2>
       <p class="byline"><strong>Jaii Mukundh A</strong>, Anuj Kumar, Suresh Srinivasan</p>
       <div class="chips">
-        <span>Accepted · IEEE AIEI 2027</span><span>30 annotated reports</span><span>83.71% overall F1</span><span>Schema-validated outputs</span>
+        <span>30 annotated reports</span><span>83.71% overall F1</span><span>Schema-validated outputs</span>
       </div>
-      <div class="links"><button id="read">Read paper ↗</button><a href="paper.pdf" target="_blank" rel="noopener noreferrer">PDF ↓</a></div>
+      <div class="links"><button id="read">Read paper</button><a href="paper.pdf" target="_blank" rel="noopener noreferrer">PDF ↓</a></div>
     </article>
     <button class="manuscript art" aria-label="Open paper">
-      <span class="manuscript-tag">Paper · IEEE AIEI 2027</span>
+      <span class="manuscript-tag">IEEE AIEI 2027</span>
       <img src="paper-pages/page-1.webp" alt="First page of the IEEE AIEI 2027 paper">
       <span class="manuscript-stamp" aria-hidden="true">ACCEPTED</span>
     </button>
@@ -129,10 +112,8 @@
 
   <!-- 02 PROJECTS -->
   <section hidden class="work chapter" aria-label="Selected projects">
-    <span class="deco-word" aria-hidden="true">Projects</span>
     <span class="deco-sun" aria-hidden="true"></span>
     <article class="copy">
-      <div class="label"><b>02</b> Selected projects</div>
       <div id="project" aria-live="polite"></div>
       <div class="controls">
         <button id="prev" aria-label="Previous project">←</button>
@@ -145,37 +126,26 @@
 
   <!-- 03 ABOUT -->
   <section hidden class="about chapter" aria-label="About">
-    <span class="deco-word" aria-hidden="true">About</span>
     <span class="deco-sun" aria-hidden="true"></span>
     <article class="copy">
-      <div class="label"><b>03</b> About</div>
       <h2>Based in <i>Bengaluru.</i></h2>
       <p class="lead">I study computer science at MIT Manipal and data science at IIT Madras.</p>
-      <div class="route-log" aria-label="Path">
-        <span><small>Based in</small>Bengaluru</span><i>→</i>
-        <span><small>Computer science</small>MIT Manipal</span><i>→</i>
-        <span><small>Data science</small>IIT Madras</span><i>→</i>
-        <span><small>Intern</small>FORMCEPT</span><i>→</i>
-        <span><small>Paper</small>IEEE AIEI 2027</span>
-      </div>
       <div class="links"><a href="resume.pdf" target="_blank" rel="noopener noreferrer">Software résumé ↗</a><a href="resume-ml.pdf" target="_blank" rel="noopener noreferrer">ML résumé ↗</a></div>
     </article>
     <article class="art manifest">
       <div class="manifest-head"><span>Experience</span><strong>May – Jul 2026</strong></div>
       <h3>FORMCEPT</h3>
       <p class="role">Deep Learning &amp; LLM Engineering Intern</p>
-      <p>I built a MicroGPT training loop in PyTorch and worked on extracting supply-chain events from news, which became our IEEE AIEI 2027 paper.</p>
+      <p>Built a MicroGPT training loop in PyTorch, then engineered a resource-efficient structured supply-chain event extraction pipeline. Fine-tuned Qwen2.5-1.5B with LoRA/QLoRA and constrained decoding to turn raw news into schema-validated disruption events. The resulting paper was accepted at IEEE AIEI 2027 with 83.71% overall F1.</p>
       <div class="manifest-tags"><span>PyTorch</span><span>LoRA / QLoRA</span><span>Outlines</span><span>Transformers</span></div>
-      <button class="line" data-to="1">Read the research ↗</button>
+      <button class="line" data-to="1">Read the research</button>
     </article>
   </section>
 
   <!-- 04 CONTACT -->
   <section hidden class="contact chapter" aria-label="Contact">
-    <span class="deco-word" aria-hidden="true">Contact</span>
     <span class="deco-sun" aria-hidden="true"></span>
     <article class="copy">
-      <div class="label"><b>04</b> Contact</div>
       <h2>Say <i>hello.</i></h2>
       <p class="lead">Email is the fastest way to reach me.</p>
       <a class="mail" href="mailto:ajaiimukundh@gmail.com">ajaiimukundh@gmail.com <span>↗</span></a>
@@ -188,21 +158,19 @@
     <div class="art parcel" aria-hidden="true">
       <div class="parcel-top"><span>Jaii Mukundh A</span><strong>BENGALURU, IN</strong></div>
       <div class="parcel-mid">
-        <small>Email</small><b>ajaiimukundh@gmail.com</b>
-        <small>GitHub</small><b>github.com/JaiiMukundh</b>
-        <small>LinkedIn</small><b>linkedin.com/in/jaiim659433507</b>
+        <small>Role</small><b>Backend engineering and applied ML</b>
+        <small>Studies</small><b>MIT Manipal &amp; IIT Madras</b>
       </div>
       <div class="parcel-barcode"></div>
       <div class="parcel-seal">✓</div>
-      <span class="parcel-word">Contact</span>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="location"><span class="loc-icon" aria-hidden="true">⌖</span> <span>Bengaluru, IN</span> <time></time></div>
-  <button id="step"><span>↓</span> <small>Next stop · Research</small></button>
-  <div class="sound"><button id="pause" aria-label="Pause motion">Ⅱ Pause</button><span id="num">01 / 05</span></div>
+  <button id="step"><span>↓</span> <small>Next: Research</small></button>
+  <div class="sound"><button id="pause" aria-label="Pause motion"><i class="motion-icon pause" aria-hidden="true"></i><span>Pause</span></button><span id="num">01 / 05</span></div>
 </footer>
 
 <dialog aria-label="Research paper">
