@@ -308,7 +308,10 @@ addEventListener('keydown', e => {
   if (e.repeat) { e.preventDefault(); return; }
   if (run) { e.preventDefault(); return; }
   const d = /Left|Up/.test(key) ? -1 : 1;
-  if (view === 2 && /Left|Right/.test(key)) project(current + d);
+  if (view === 2 && /Left|Right/.test(key)) {
+    project(current + d);
+    if (line.contains(e.target)) stations[current].focus();
+  }
   else go(view + d);
   e.preventDefault();
 });
@@ -343,6 +346,11 @@ const items = [
     url: 'https://github.com/JaiiMukundh/routesentinel-freighttiger'
   }
 ];
+const line = $('.project-line');
+const stations = [...line.querySelectorAll('button')];
+stations.forEach((button, n) => {
+  button.onclick = () => { if (current !== n) project(n); };
+});
 function project(n) {
   current = (n + 4) % 4;
   const p = items[current];
@@ -356,13 +364,16 @@ function project(n) {
       p.tags.map(t => '<span>' + t + '</span>').join('') +
     '</div>' +
     (p.url ? '<div class="links"><a target="_blank" rel="noopener noreferrer" href="' + p.url + '">View on GitHub ↗</a></div>' : '');
-  $('#count').textContent = p.code + ' / 04';
+  line.style.setProperty('--station', current);
+  stations.forEach((button, index) => {
+    if (index === current) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
   demo(current);
   animate(sample, { translate: '0 -6%', rotate: 'y -22deg', scale: .96, opacity: 0 });
   animate(el, { translate: '-3% 0', opacity: 0 });
 }
-$('#prev').onclick = () => project(current - 1);
-$('#next').onclick = () => project(current + 1);
+
 function demo(n) {
   sample.className = 'art' + (n === 2 ? ' ticket' : '');
   sample.dataset.code = items[n].code;

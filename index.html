@@ -112,13 +112,19 @@
   <!-- 02 PROJECTS -->
   <section hidden class="work chapter" aria-label="Selected projects">
     <span class="deco-sun" aria-hidden="true"></span>
+    <div class="project-line" role="navigation" aria-label="Projects">
+      <svg viewBox="0 0 50 14" aria-hidden="true">
+        <path fill="#f5eddc" d="M1 2h34q7 0 14 10H1z"/>
+        <path fill="#d9432b" d="M1 9h46l2 3H1z"/>
+        <path fill="#14213a" d="M4 4h5v3H4zm8 0h5v3h-5zm8 0h5v3h-5zm12 0h7l4 3H32z"/>
+      </svg>
+      <button type="button" aria-controls="project sample"><b>01</b>Extraction</button>
+      <button type="button" aria-controls="project sample"><b>02</b>MLPlatform</button>
+      <button type="button" aria-controls="project sample"><b>03</b>Booking</button>
+      <button type="button" aria-controls="project sample"><b>04</b>RouteSentinel</button>
+    </div>
     <article class="copy">
       <div id="project" aria-live="polite"></div>
-      <div class="controls">
-        <button id="prev" aria-label="Previous project">←</button>
-        <span id="count"></span>
-        <button id="next" aria-label="Next project">→</button>
-      </div>
     </article>
     <div id="sample" class="art"></div>
   </section>
