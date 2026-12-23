@@ -14,7 +14,7 @@ Static GitHub Pages deployment with no build step:
 - `scene.js` — section state machine, gesture and keyboard navigation, transitions, project demos, paper reader, and email copy.
 - `assets/` — the Home railway illustration (`ghats.svg`) and layered transition artwork.
 - `favicon.svg` — JM monogram, used as the favicon and the header logo.
-- `paper-pages/`, `paper.pdf`, `resume.pdf`, `resume-ml.pdf` — paper reader pages, IEEE AIEI 2027 paper, and résumés.
+- `paper-pages/`, `paper.pdf` — paper reader pages and IEEE AIEI 2027 paper.
 
 ## Navigation
 
