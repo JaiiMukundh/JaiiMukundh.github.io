@@ -5,7 +5,7 @@ const body = document.body, dialog = $('dialog'), pause = $('#pause'), step = $(
 const intro = $('#intro'), gate = $('#slashgate'), premiere = $('#premiere');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reduced.matches, view = 0, current = 0, page = 1, frame = 0;
-let last = 0, run = null;
+let run = null;
 
 const chapters = [
   { name: 'Home', code: '00', stamp: 'HELLO', stampNote: 'BENGALURU, IN', note: 'Backend systems, applied ML, and supply-chain research.' },
@@ -16,21 +16,17 @@ const chapters = [
 ];
 const labels = ['Next: Research', 'Next: Projects', 'Next: About', 'Next: Contact', 'Back home'];
 const clamp = n => Math.max(0, Math.min(1, n));
-const smooth = n => { n = clamp(n); return n * n * (3 - 2 * n); };
-const glide = n => 1 - Math.pow(1 - clamp(n), 4);
-
+const projectTransitions = new Map();
 function animate(target, from, duration = 520) {
-  if (!paused && target && target.animate) target.animate([from, { opacity: 1 }], { duration, easing: 'cubic-bezier(.19,.75,.2,1)' });
+  projectTransitions.get(target)?.cancel();
+  if (paused || reduced.matches || !target.animate || sections[2].hidden) return;
+  const effect = target.animate([from, { opacity: 1, translate: '0 0', rotate: 'y 0deg', scale: 1 }],
+    { duration, easing: easeOut });
+  projectTransitions.set(target, effect);
+  effect.onfinish = () => projectTransitions.delete(target);
 }
 
 /* ---------- chapter surfaces ---------- */
-function resetSection(s) {
-  s.style.cssText = '';
-  s.querySelectorAll(':scope > .copy, :scope > .art').forEach(el => { el.style.cssText = ''; });
-}
-function resetIntroStyles() {
-  intro.querySelectorAll('.intro-num,.intro-sun,.intro-stamp,.intro-route,.intro-meta,.intro-copy > *').forEach(el => { el.style.cssText = ''; });
-}
 function fillIntro(i) {
   const c = chapters[i];
   intro.dataset.i = i;
@@ -65,8 +61,13 @@ function motion() {
 }
 pause.onclick = () => {
   paused = !paused;
-  if (paused) { if (run) run.frozen = true; }
-  else if (run) { run.frozen = false; run.stamp = performance.now(); }
+  if (run) {
+    run.stamp = null;
+    for (const effect of run.effects) {
+      if (paused && effect.playState === 'running') effect.pause();
+      else if (!paused && effect.playState === 'paused') effect.play();
+    }
+  }
   FX.drift.setPaused(paused || !!run);
   motion();
 };
@@ -83,200 +84,189 @@ function select(i) {
   document.querySelectorAll('nav button').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   $('#num').textContent = '0' + (i + 1) + ' / 05';
 }
-function cancelRun() {
-  run = null;
-  gate.hidden = true; gate.style.cssText = '';
-  premiere.hidden = true;
-  intro.hidden = true; intro.style.cssText = '';
-  resetIntroStyles();
-  body.dataset.phase = 'idle';
-}
 function go(i, fromNav = false) {
   if (dialog.open || i < 0 || i > 4) return;
   if (run && !fromNav) return;
   if (!run && view === i) return;
-  if (paused || reduced.matches) { cancelRun(); rest(i); return; }
-  if (run && fromNav) {
-    cancelRun();
-    sections.forEach((s, n) => { resetSection(s); s.hidden = n !== view; s.inert = true; });
+  if (paused || reduced.matches || !intro.animate) { rest(i); return; }
+  if (run) {
+    rest(view);
+    if (view === i) return;
   }
   const special = view === 0 && i === 1;
-  const legs = [];
-  if (special) legs.push(['premiere', 6000]);
-  else legs.push(['slash', 520]);
-  legs.push(['intro', special ? 1650 : 1500]);
-  legs.push(['reveal', 780]);
-  run = { i, legs, elapsed: 0, stamp: performance.now(), frozen: false, entered: false };
+  run = {i, special, effects: [], raf: 0, stamp: null};
   step.disabled = true;
   sections.forEach(s => { s.inert = true; });
+  FX.drift.setPaused(true);
+  if (special) startTrain();
+  else if (i === 2) {
+    // Fade the outgoing page to the site's navy, then keep Projects fixed
+    // behind its title. Never blend two moving full-screen surfaces.
+    body.dataset.phase = 'depart';
+    after(tween(sections[view], {opacity: 1}, {opacity: 0}, 240, 0, easeBoth), startIntro);
+  }
+  else startGate(i);
 }
 document.querySelectorAll('[data-to]').forEach(b => { b.onclick = () => go(+b.dataset.to, true); });
 function advance() { go((view + 1) % 5); }
 step.onclick = advance;
 
-/* ---------- transition painting ---------- */
-function paintGateIn(f) {
-  const a = smooth(clamp(f / .55)), b = smooth(clamp((f - .1) / .58)), c = smooth(clamp((f - .18) / .6));
-  gate.querySelector('.spa').style.transform = 'translate3d(' + ((1 - a) * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  gate.querySelector('.spb').style.transform = 'translate3d(' + (-(1 - b) * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  gate.querySelector('.spc').style.transform = 'translate3d(' + ((1 - c) * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  const lines = gate.querySelector('.slash-lines');
-  lines.style.opacity = (.3 + .7 * smooth(f)).toFixed(2);
-  const jump = clamp((f - .48) / .36);
-  const code = gate.querySelector('.slash-code');
-  code.style.opacity = smooth(jump).toFixed(2);
-  code.style.transform = 'translate(-50%,-50%) scale(' + (.86 + .14 * glide(jump)).toFixed(3) + ') rotate(' + ((1 - jump) * -4).toFixed(2) + 'deg)';
-  code.querySelector('strong').style.transform = 'translateY(' + ((1 - glide(jump)) * 30).toFixed(1) + 'px)';
+/* ---------- chapter transitions ----------
+   Start each group together on the document timeline. Only the train needs
+   a JS frame loop. Finished poses stay in place until their layer is hidden. */
+const easeOut = 'cubic-bezier(.22,.72,.22,1)';
+const easeBoth = 'cubic-bezier(.42,0,.58,1)';
+const panels = [...gate.querySelectorAll('.slash-panel')];
+const code = gate.querySelector('.slash-code');
+function tween(node, from, to, duration, delay = 0, easing = easeOut) {
+  const animation = node.animate([from, to], { duration, delay, easing, fill: 'both' });
+  run.effects.push(animation);
+  return animation;
 }
-function paintGateOut(f) {
-  if (gate.hidden) return;
-  const p = glide(clamp(f / .2));
-  gate.querySelector('.spa').style.transform = 'translate3d(' + (-p * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  gate.querySelector('.spb').style.transform = 'translate3d(' + (p * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  gate.querySelector('.spc').style.transform = 'translate3d(' + (-p * 118).toFixed(2) + 'vw,0,0) skewX(-9deg)';
-  gate.querySelector('.slash-code').style.opacity = (1 - clamp(f / .09)).toFixed(2);
-  if (f > .22) gate.hidden = true;
+function after(animation, next) {
+  const owner = run;
+  animation.onfinish = () => { if (run === owner) next(owner.i); };
 }
-function paintIntro(i, f) {
-  const k = glide(clamp((f - .02) / .3));
-  introEls.num.style.opacity = (k * .95).toFixed(3);
-  introEls.num.style.transform = 'translate3d(' + ((1 - k) * 10).toFixed(2) + 'vw,' + ((1 - k) * 3).toFixed(2) + 'vh,0) scale(' + (1.16 - .16 * k).toFixed(3) + ')';
-  const su = glide(clamp((f - .1) / .42));
-  introEls.sun.style.transform = 'scale(' + (.55 + .45 * su).toFixed(3) + ')';
-  introEls.sun.style.opacity = (.9 * su).toFixed(3);
-  [introEls.small, introEls.h2, introEls.p].forEach((node, j) => {
-    const u = glide(clamp((f - .08 - j * .065) / .3));
-    node.style.opacity = u.toFixed(3);
-    node.style.transform = 'translate3d(0,' + ((1 - u) * 26).toFixed(1) + 'px,0)';
+function stopEffects() {
+  if (!run) return;
+  cancelAnimationFrame(run.raf);
+  for (const effect of run.effects) {
+    effect.onfinish = null;
+    effect.cancel();
+  }
+  run = null;
+}
+
+function startTrain() {
+  body.dataset.phase = 'premiere';
+  premiere.hidden = false;
+  FX.premiere.reset();
+  label('In transit', '↘');
+  let elapsed = 0;
+  const owner = run;
+  function trainFrame(now) {
+    if (run !== owner) return;
+    if (!paused && !document.hidden) {
+      elapsed += Math.max(0, now - (owner.stamp ?? now));
+      owner.stamp = now;
+      FX.premiere.paint(clamp(elapsed / 6000));
+      if (elapsed >= 6000) { startIntro(owner.i); return; }
+    } else owner.stamp = null;
+    owner.raf = requestAnimationFrame(trainFrame);
+  }
+  owner.raf = requestAnimationFrame(trainFrame);
+}
+
+const panelPose = x => ({ transform: 'translate3d(' + x + 'vw,0,0) skewX(-9deg)' });
+function startGate(i) {
+  body.dataset.phase = 'slash';
+  const c = chapters[i];
+  code.querySelector('small').textContent = 'CHAPTER ' + c.code + ' / 04';
+  code.querySelector('strong').textContent = c.name.toUpperCase();
+  code.querySelector('span').textContent = c.stampNote;
+  gate.hidden = false;
+  label('Changing chapter', '→');
+  panels.forEach((panel, j) => {
+    tween(panel, panelPose(j === 1 ? -118 : 118), panelPose(0), 410, j * 62, easeBoth);
   });
-  const st = clamp((f - .36) / .05);
-  const ss = 2.15 - 1.15 * glide(clamp((f - .36) / .1));
-  introEls.stamp.style.opacity = st.toFixed(2);
-  introEls.stamp.style.transform = 'rotate(-8deg) scale(' + ss.toFixed(3) + ')';
-  const ru = glide(clamp((f - .3) / .35));
-  introEls.route.style.opacity = ru.toFixed(3);
-  introEls.route.style.transform = 'translate3d(0,' + ((1 - ru) * 16).toFixed(1) + 'px,0)';
-  introEls.meta.style.opacity = (ru * .8).toFixed(3);
+  tween(gate.querySelector('.slash-lines'), {opacity: 0}, {opacity: 1}, 420);
+  const title = tween(code,
+    {opacity: 0, transform: 'translate(-50%,-50%) scale(.86) rotate(-4deg)'},
+    {opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(0deg)'}, 310, 270);
+  tween(code.querySelector('strong'), {transform: 'translateY(30px)'}, {transform: 'translateY(0)'}, 310, 270);
+  after(title, startIntro);
 }
-function paintReveal(i, f) {
-  const s = sections[i];
-  const a = smooth(clamp(f / .88)), b = glide(clamp((f - .08) / .92));
-  const copy = s.querySelector(':scope > .copy'), art = s.querySelector(':scope > .art');
-  if (i === 0) {
-    intro.style.transform = 'translate3d(0,' + (-101 * a).toFixed(2) + '%,0)';
-    intro.style.opacity = (1 - smooth(clamp(f / .7))).toFixed(3);
-    s.style.transform = 'translate3d(0,' + ((1 - b) * 1.6).toFixed(2) + 'vh,0)';
-    s.style.opacity = clamp(f / .35).toFixed(3);
-  } else if (i === 1) {
-    intro.style.transform = 'translate3d(0,' + (-9 * a).toFixed(2) + 'vh,0)';
-    intro.style.opacity = (1 - smooth(clamp(f / .72))).toFixed(3);
-    s.style.transform = 'translate3d(0,' + ((1 - b) * 2).toFixed(2) + 'vh,0)';
-    s.style.opacity = clamp(f / .35).toFixed(3);
-    if (copy) copy.style.translate = '0 ' + ((1 - b) * 16).toFixed(1) + 'px';
-    if (art) art.style.translate = ((1 - b) * 32).toFixed(1) + 'px 0';
-  } else if (i === 2) {
-    intro.style.transform = 'translate3d(' + (-101 * a).toFixed(2) + '%,0,0)';
-    s.style.transform = 'translate3d(' + (100 * (1 - a)).toFixed(2) + '%,0,0)';
-    if (art) art.style.translate = ((1 - glide(clamp((f - .4) / .6))) * 50).toFixed(1) + 'px 0';
-  } else if (i === 3) {
-    intro.style.transform = 'translate3d(0,' + (-8 * a).toFixed(2) + 'vh,0)';
-    intro.style.opacity = (1 - smooth(clamp(f / .7))).toFixed(3);
-    s.style.transform = 'translate3d(0,' + ((1 - b) * 2).toFixed(2) + 'vh,0)';
-    s.style.opacity = clamp(f / .35).toFixed(3);
-    if (copy) copy.style.translate = (-24 * (1 - b)).toFixed(1) + 'px 0';
-    if (art) art.style.translate = (24 * (1 - b)).toFixed(1) + 'px 0';
+
+function openGate() {
+  tween(code, {opacity: 1}, {opacity: 0}, 170);
+  tween(gate.querySelector('.slash-lines'), {opacity: 1}, {opacity: 0}, 330);
+  panels.forEach((panel, j) => {
+    const exit = tween(panel, panelPose(0), panelPose(j === 1 ? 118 : -118), 400, (2-j)*35, easeBoth);
+    if (j === 0) after(exit, () => { gate.hidden = true; });
+  });
+}
+
+function startIntro(i) {
+  body.dataset.phase = 'intro';
+  premiere.hidden = true;
+  select(i);
+  fillIntro(i);
+  intro.hidden = false;
+  label('Opening ' + chapters[i].name.toLowerCase(), '→');
+  if (!gate.hidden) openGate();
+  sections.forEach((s, n) => { s.hidden = n !== i; });
+  if (i === 2) {
+    tween(introEls.num, {opacity: 0}, {opacity: .95}, 420, 120);
+    tween(introEls.sun, {opacity: 0}, {opacity: .9}, 420, 120);
+    tween(introEls.stamp, {opacity: 0, transform: 'rotate(-8deg)'},
+      {opacity: 1, transform: 'rotate(-8deg)'}, 330, 350);
   } else {
-    intro.style.transform = 'translate3d(0,' + (-101 * a).toFixed(2) + '%,0)';
-    intro.style.opacity = (1 - smooth(clamp(f / .8))).toFixed(3);
-    s.style.transform = 'translate3d(0,' + ((1 - b) * 2.4).toFixed(2) + 'vh,0)';
-    s.style.opacity = clamp(f / .4).toFixed(3);
+    tween(introEls.num,
+      {opacity: 0, transform: 'translate3d(10vw,3vh,0) scale(1.16)'},
+      {opacity: .95, transform: 'translate3d(0,0,0) scale(1)'}, 570, 40);
+    tween(introEls.sun, {opacity: 0, transform: 'scale(.55)'}, {opacity: .9, transform: 'scale(1)'}, 630, 150);
+    tween(introEls.stamp,
+      {opacity: 0, transform: 'rotate(-8deg) scale(2.15)'},
+      {opacity: 1, transform: 'rotate(-8deg) scale(1)'}, 270, 540);
   }
-  if (f >= 1) intro.style.opacity = 0;
+  [introEls.small, introEls.h2, introEls.p].forEach((node, j) => {
+    tween(node, {opacity: 0, transform: 'translateY(26px)'}, {opacity: 1, transform: 'translateY(0)'}, 470, 120 + j*95);
+  });
+  tween(introEls.route, {opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'translateY(0)'}, 525, 450);
+  // Hold the completed card for reading before revealing the destination.
+  const meta = tween(introEls.meta, {opacity: 0}, {opacity: .8}, 525, 450);
+  meta.effect.updateTiming({endDelay: run.special ? 675 : 525});
+  after(meta, reveal);
 }
-function paint(phase, i, f) {
-  if (phase === 'slash') paintGateIn(f);
-  else if (phase === 'premiere') FX.premiere.paint(f);
-  else if (phase === 'intro') { if (f < .3) paintGateOut(f); paintIntro(i, f); }
-  else if (phase === 'reveal') paintReveal(i, f);
-}
-function enter(phase, i) {
-  body.dataset.phase = phase;
-  FX.drift.setPaused(true);
-  if (phase === 'slash') {
-    const c = chapters[i];
-    gate.hidden = false;
-    gate.style.opacity = '1';
-    gate.querySelector('.slash-code small').textContent = 'CHAPTER ' + c.code + ' / 04';
-    gate.querySelector('.slash-code strong').textContent = c.name.toUpperCase();
-    gate.querySelector('.slash-code span').textContent = c.stampNote;
-    intro.hidden = true;
-    paint(phase, i, 0);
-    label('Changing chapter', '→');
-  } else if (phase === 'premiere') {
-    premiere.hidden = false;
-    FX.premiere.reset();
-    intro.hidden = true;
-    label('In transit', '↘');
-  } else if (phase === 'intro') {
-    if (!premiere.hidden) premiere.hidden = true;
-    select(i);
-    fillIntro(i);
-    intro.hidden = false;
-    intro.style.opacity = '';
-    intro.style.transform = '';
-    resetIntroStyles();
-    paint(phase, i, 0);
-    label('Opening ' + chapters[i].name.toLowerCase(), '→');
-  } else if (phase === 'reveal') {
-    gate.hidden = true;
-    const s = sections[i];
-    sections.forEach((sec, n) => { if (n !== i) sec.hidden = true; });
-    resetSection(s);
-    s.hidden = false; s.inert = false;
-    paint(phase, i, 0);
+
+function reveal(i) {
+  body.dataset.phase = 'reveal';
+  const s = sections[i];
+  const copy = s.querySelector(':scope > .copy');
+  const art = s.querySelector(':scope > .art');
+  const duration = 780;
+  let destination;
+  if (i === 2) {
+    // Keep the navy background stationary. Bring in the text first,
+    // then the example, without moving two viewport-sized layers.
+    const layers = [
+      [introEls.sun, .9], [introEls.num, .95], [introEls.meta, .8],
+      [introEls.stamp, 1], [introEls.route, 1], [intro.querySelector('.intro-copy'), 1]
+    ];
+    for (const [layer, opacity] of layers) {
+      tween(layer, {opacity}, {opacity: 0}, 240, 0, easeBoth);
+    }
+    tween(copy, {opacity: 0, translate: '0 8px'}, {opacity: 1, translate: '0 0'}, 390, 180);
+    destination = tween(art, {opacity: 0}, {opacity: 1}, 380, 250);
+  } else {
+    const exit = ['-101%', '-9vh', '', '-8vh', '-101%'][i];
+    tween(intro, {transform: 'translateY(0)', opacity: 1},
+      {transform: 'translateY(' + exit + ')', opacity: 0}, 690, 0, easeBoth);
+    destination = tween(s, {transform: 'translateY(2vh)'}, {transform: 'translateY(0)'}, duration);
+    if (i === 1 || i === 3) {
+      tween(copy, {translate: i === 1 ? '0 16px' : '-24px 0'}, {translate: '0 0'}, 710, 70);
+      tween(art, {translate: i === 1 ? '32px 0' : '24px 0'}, {translate: '0 0'}, 710, 70);
+    }
   }
+  after(destination, rest);
 }
+
 let ignoreWheel = true, ignoreTouch = true;
 function rest(i) {
+  stopEffects();
   select(i);
-  gate.hidden = true; gate.style.cssText = '';
-  premiere.hidden = true;
-  intro.hidden = true; intro.style.cssText = '';
-  resetIntroStyles();
+  gate.hidden = premiere.hidden = intro.hidden = true;
   sections.forEach((s, n) => {
-    resetSection(s);
     s.hidden = n !== i;
     s.inert = n !== i;
   });
   step.disabled = false;
   label(labels[i], i === 4 ? '↑' : '↓');
-  run = null;
   ignoreWheel = true;
   ignoreTouch = true;
   body.dataset.phase = 'idle';
   FX.drift.setPaused(paused);
 }
-function tick(now) {
-  requestAnimationFrame(tick);
-  if (document.hidden || dialog.open || (run && run.frozen)) {
-    last = now;
-    if (run && run.frozen) run.stamp = now;
-    return;
-  }
-  if (now - last < 9) return;
-  last = now;
-  if (!run) return;
-  const [phase, duration] = run.legs[0];
-  if (!run.entered) { enter(phase, run.i); run.entered = true; run.stamp = now; }
-  run.elapsed += now - run.stamp; run.stamp = now;
-  const f = duration ? clamp(run.elapsed / duration) : 1;
-  paint(phase, run.i, f);
-  if (f === 1) {
-    run.legs.shift(); run.entered = false; run.elapsed = 0;
-    if (!run.legs.length) rest(run.i);
-  }
-}
-
 /* ---------- gesture navigation : first distinct scroll / swipe is ignored, next one moves ---------- */
 let lastWheel = -1e9, touchY = null;
 addEventListener('wheel', e => {
@@ -368,8 +358,8 @@ function project(n) {
     (p.url ? '<div class="links"><a target="_blank" rel="noopener noreferrer" href="' + p.url + '">View on GitHub ↗</a></div>' : '');
   $('#count').textContent = p.code + ' / 04';
   demo(current);
-  animate(sample, { transform: 'translateY(-10%) rotateY(-38deg) scale(.96)', opacity: 0 });
-  animate(el, { transform: 'translateX(-3%)', opacity: 0 });
+  animate(sample, { translate: '0 -6%', rotate: 'y -22deg', scale: .96, opacity: 0 });
+  animate(el, { translate: '-3% 0', opacity: 0 });
 }
 $('#prev').onclick = () => project(current - 1);
 $('#next').onclick = () => project(current + 1);
@@ -397,7 +387,9 @@ function demo(n) {
       'First request confirmed. Second request declined.',
       '₹4,000 above benchmark (+20%)'
     ][n];
-    if (!paused && sample.animate) sample.animate([{ transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1)' : 'translateY(0) scale(1)' }, { transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1.025)' : 'translateY(-2px) scale(1.015)' }, { transform: sample.className.includes('ticket') ? 'rotate(0deg) scale(1)' : 'translateY(0) scale(1)' }], { duration: 300, easing: 'ease-out' });
+    if (!paused && !reduced.matches && sample.animate) {
+      sample.animate({scale: [1, n === 2 ? 1.025 : 1.015, 1]}, {duration: 300, easing: 'ease-in-out'});
+    }
   };
 }
 project(0);
@@ -468,4 +460,3 @@ rest(0);
 motion();
 if (paused) FX.drift.setPaused(true);
 resize();
-requestAnimationFrame(tick);

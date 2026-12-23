@@ -751,14 +751,20 @@ dialog .controls button:disabled{opacity:.35}
 }
 .intro-barcode{width:76px;height:16px;color:rgba(245,237,220,.75);flex:none}
 
+/* Projects uses its own stationary background throughout the title and reveal. */
+#intro[data-i="2"]{background:none;will-change:auto}
+@media(min-width:981px) and (min-aspect-ratio:1/1) and (min-height:561px){
+  #intro[data-i="2"]{--sun-right:calc(5vw + min(23vw,38vh) - var(--sun-size) / 2)}
+}
+#intro[data-i="2"] :is(.intro-lines,.intro-halftone){display:none}
+body[data-phase="intro"] .work > :is(.copy,.art){opacity:0}
+
 /* paused / reduced motion */
 body.is-paused .pr-rec{animation-play-state:paused}
-body[data-phase="premiere"] .home,
-body[data-phase="intro"] .home{visibility:hidden}
+body[data-phase="premiere"] .home{visibility:hidden}
 body:not([data-phase="idle"]) :is(.grain,#drift){display:none}
-body[data-phase="reveal"] section.chapter,
-body[data-phase="reveal"] section.chapter > .copy,
-body[data-phase="reveal"] section.chapter > .art{will-change:transform,opacity}
+body:is([data-phase="intro"],[data-phase="reveal"]) main > section:not([hidden]),
+body:is([data-phase="intro"],[data-phase="reveal"]) section.chapter > :is(.copy,.art){will-change:transform}
 .intro-copy,.intro-copy > *,.intro-route,.intro-meta{will-change:transform,opacity}
 
 @media (prefers-reduced-motion:reduce){
